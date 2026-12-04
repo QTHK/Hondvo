@@ -1160,7 +1160,7 @@ const I18N = {
 
   "hnav_nav_home": {"en":"Home"},
 
-  "hnav_nav_products": {"en":"Products & Services"},
+  "hnav_nav_products": {"en":"Products"},
 
   "hnav_nav_mold": {"en":"Mold Center"},
 

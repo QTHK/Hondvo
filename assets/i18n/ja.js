@@ -575,7 +575,7 @@ window.__I18N_PACK={lang:"ja",dict:{
   "hnav_cta_short":"お問合せ",
   "hnav_lang":"日本語",
   "hnav_nav_home":"ホーム",
-  "hnav_nav_products":"製品・サービス",
+  "hnav_nav_products":"製品",
   "hnav_nav_mold":"金型センター",
   "hnav_nav_qual":"資格・認証",
   "hnav_nav_faq":"よくある質問",

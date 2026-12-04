@@ -3844,6 +3844,9 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 @media (max-width:640px){
   .hnav .hnav-logo .mark{ height: 34px !important; }
   .hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 20px !important; }
+  /* 手机上 CTA 文案（俄语 "Связаться" 等）会把胶囊撑到 157px，压住 logo 字样
+     ⇒ 只留橙色图标块，胶囊收窄到 48px */
+  .hnav .hnav-cta-new .button__text{ display: none !important; }
 }
 
 /* ══ 44. 按 SMC 官网 2026-12-04 实测还原 ══════════════════════════════════
@@ -3886,12 +3889,21 @@ body{ background: #F3F3F3 !important; }
 .hnav .hnav-menu{ justify-self: end !important; }
 .hnav .hnav-logo .mark{ height: 50px !important; }
 .hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 29px !important; letter-spacing: .04em !important; }
-/* 页头加高到 142 后，13.5px 的菜单在 96px 的行里显小，提到 14px（SMC 是 15.9） */
+/* 内容容器封顶 1380 ⇒ 菜单可用宽度永远是 ~950，跟屏幕多宽无关。
+   俄/西/德/法在 14px 下要 1030~1212px（实测），必溢出；已同步缩短文案，
+   这里再收一档字号与内距（14→13.5、14→12），两者叠加后俄语约 870，留 60px 余量。 */
 .hnav .hnav-link{
-  font-size: 14px !important;
-  letter-spacing: .04em !important;
+  font-size: 13.5px !important;
+  letter-spacing: .03em !important;
+  padding: 10px 12px !important;
   text-transform: uppercase;
 }
+.hnav .hnav-link::after{ left: 12px !important; right: 12px !important; }
+/* CTA 文案被截成「Связаться с нами…」的根因不在标签本身，而在它的父级：
+   .button__text 写死 max-width:150px + 左右内距 36px ⇒ 内容区只有 114px，
+   俄语那行要 126px。这里放开到 230，让胶囊按内容长，不再截断。 */
+.hnav .hnav-cta-new .button__text{ max-width: 230px !important; }
+
 @media (max-width:1380px){
   .hnav .hnav-link{ font-size: 12.5px !important; padding: 9px 8px !important; }
   .hnav .hnav-link::after{ left: 8px !important; right: 8px !important; }

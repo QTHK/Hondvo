@@ -575,7 +575,7 @@ window.__I18N_PACK={lang:"zh",dict:{
   "hnav_cta_short":"联系",
   "hnav_lang":"中文",
   "hnav_nav_home":"首页",
-  "hnav_nav_products":"产品与服务",
+  "hnav_nav_products":"产品",
   "hnav_nav_mold":"模具中心",
   "hnav_nav_qual":"资质实力",
   "hnav_nav_faq":"常见问题",

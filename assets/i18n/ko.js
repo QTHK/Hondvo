@@ -575,7 +575,7 @@ window.__I18N_PACK={lang:"ko",dict:{
   "hnav_cta_short":"문의",
   "hnav_lang":"한국어",
   "hnav_nav_home":"홈",
-  "hnav_nav_products":"제품 & 서비스",
+  "hnav_nav_products":"제품",
   "hnav_nav_mold":"금형센터",
   "hnav_nav_qual":"자격 · 인증",
   "hnav_nav_faq":"자주 묻는 질문",
