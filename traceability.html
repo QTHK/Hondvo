@@ -113,33 +113,151 @@
     .step p{padding-right:0;}
     .lang-menu{right:auto;left:0;}
   }
-  /* 2026-12-03：返回官网。本页是独立页（不加载 index.html 的导航），
-     所以单独给一个返回入口；移动端改为文档流内，避免压住标题。 */
-  .back-site{
-    position:fixed;top:18px;left:18px;z-index:30;
-    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;
-    border:1px solid var(--line);border-radius:17px;background:#fff;
-    font-size:12.5px;color:var(--ink2);text-decoration:none;letter-spacing:.02em;
-    transition:border-color .18s,color .18s,box-shadow .18s;
+  /* ---------- 顶部导航（2026-12-04 新增）----------
+     本页是独立页，不加载 index.html 的 main.js / 导航组件，所以这里按主站
+     两段式 header 的实测尺寸复刻一份：工具条 46 + 主导航 96，容器 1380，
+     发丝线 #E7EAEE、菜单 13.5px 全大写、橙色 CTA 药丸。
+     左侧保留“返回入口”链接（原来 fixed 在左上角，压住标题；现在并进工具条）。
+     ⚠️ 菜单项与返回文案都由本页自己的 NAV 字典出（8 语），不走 i18n.js。 */
+  .tx-head{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);}
+  .tx-util{background:#F4F6F9;border-bottom:1px solid var(--line);}
+  .tx-wrap{
+    width:min(calc(100% - 2 * clamp(12px,2.8vw,40px)),1380px);
+    margin:0 auto;display:flex;align-items:center;
   }
-  .back-site:hover{border-color:#c3d0dd;color:var(--brand);box-shadow:0 2px 10px rgba(18,69,107,.07);}
-  @media (max-width:640px){.back-site{position:static;margin-bottom:18px;}}
+  .tx-util .tx-wrap{height:46px;justify-content:space-between;gap:16px;}
+  .tx-nav .tx-wrap{height:96px;gap:28px;}
+
+  .tx-back{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink2);
+    text-decoration:none;letter-spacing:.02em;white-space:nowrap;
+  }
+  .tx-back:hover{color:var(--brand);}
+  .tx-util-right{display:flex;align-items:center;gap:18px;margin-left:auto;}
+  .tx-cert,.tx-mail{
+    font-size:11.5px;letter-spacing:.08em;color:var(--mute);
+    text-decoration:none;white-space:nowrap;
+  }
+  .tx-cert{text-transform:uppercase;}
+  .tx-mail:hover{color:var(--brand);}
+
+  .tx-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--brand);}
+  .tx-logo img{height:50px;width:auto;display:block;}
+  .tx-logo span{font-size:29px;font-weight:600;letter-spacing:.04em;}
+
+  .tx-menu{margin-left:auto;display:flex;align-items:center;gap:2px;}
+  .tx-menu a{
+    position:relative;display:inline-block;padding:10px 12px;
+    font-size:13.5px;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;white-space:nowrap;
+  }
+  .tx-menu a::after{
+    content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;
+    background:#D87830;transform:scaleX(0);transform-origin:left;transition:transform .25s;
+  }
+  .tx-menu a:hover::after,.tx-menu a.on::after{transform:scaleX(1);}
+  .tx-menu a.on{color:var(--brand);}
+
+  .tx-cta{
+    position:relative;display:inline-flex;align-items:center;height:44px;
+    padding:0 20px 0 52px;border:1px solid var(--line);border-radius:100px;
+    background:#fff;color:var(--ink);font-size:13.5px;text-decoration:none;white-space:nowrap;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .tx-cta:hover{border-color:#d8dee5;box-shadow:0 8px 22px -14px rgba(16,26,36,.35);}
+  .tx-cta i{
+    position:absolute;left:4px;top:4px;width:36px;height:36px;border-radius:50%;
+    background:#C4671F;color:#fff;display:flex;align-items:center;justify-content:center;
+    font-style:normal;font-size:15px;
+  }
+
+  .tx-burger{
+    display:none;margin-left:auto;width:40px;height:40px;border:1px solid var(--line);
+    border-radius:8px;background:#fff;cursor:pointer;
+    flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  }
+  .tx-burger span{display:block;width:16px;height:1.6px;background:var(--ink);}
+  .tx-drawer{display:none;}
+
+  /* 语言控件并进工具条（原来绝对定位在标题右上角）。
+     ⚠️ 必须 position:relative：.lang-menu 是绝对定位，若 .lang 是 static
+        它会往上找到 .tx-head（sticky 也是定位元素），浮窗会跑到整条顶栏左边。 */
+  .tx-util .lang{position:relative;top:auto;right:auto;margin:0;}
+  .tx-util .lang-btn{height:28px;padding:0 10px;border-radius:14px;font-size:11.5px;}
+  .tx-util .lang-btn svg{display:none;}
+  .tx-util .lang-menu{top:34px;right:0;}
+
+  @media (max-width:1180px){
+    .tx-menu{display:none;}
+    .tx-burger{display:flex;}
+    .tx-util-right .tx-cert,.tx-util-right .tx-mail{display:none;}
+    .tx-nav .tx-wrap{height:72px;gap:12px;}
+    .tx-logo img{height:38px;}
+    .tx-logo span{font-size:22px;}
+    .tx-drawer{
+      position:absolute;left:0;right:0;top:100%;background:#fff;
+      border-bottom:1px solid var(--line);box-shadow:0 18px 40px rgba(16,26,36,.10);
+    }
+    .tx-head.open .tx-drawer{display:block;}
+    .tx-drawer a{
+      display:block;padding:14px 22px;font-size:14px;color:var(--ink);
+      text-decoration:none;border-top:1px solid var(--line);
+    }
+    .tx-drawer a.on{color:var(--brand);font-weight:650;}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<header class="tx-head" id="txHead">
 
-  <a class="back-site" href="./">← HONDVO</a>
+  <div class="tx-util">
+    <div class="tx-wrap">
 
-  <!-- 语言切换 -->
-  <div class="lang" id="lang">
-    <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
-      <span class="code" id="langCode">ZH</span>
-      <span class="cv"></span>
-    </button>
-    <div class="lang-menu" id="langMenu"></div>
+      <!-- 返回入口：按 ?from= 回到点进来的那一版块（默认资质实力），不是回首页 -->
+      <a class="tx-back" id="txBack" href="index.html#page-qualifications">&larr; <span id="txBackTxt">Qualifications</span></a>
+
+      <div class="tx-util-right">
+        <span class="tx-cert">ISO 13485 / ISO 9001 CERTIFIED</span>
+        <a class="tx-mail" href="mailto:info@hondvotechnology.com">info@hondvotechnology.com</a>
+
+        <!-- 语言切换 -->
+        <div class="lang" id="lang">
+          <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            <span class="code" id="langCode">ZH</span>
+            <span class="cv"></span>
+          </button>
+          <div class="lang-menu" id="langMenu"></div>
+        </div>
+      </div>
+
+    </div>
   </div>
+
+  <div class="tx-nav">
+    <div class="tx-wrap">
+
+      <a class="tx-logo" href="index.html#page-home">
+        <img src="images/logo-mark.webp" width="30" height="27" alt="HONDVO" decoding="async">
+        <span>HONDVO</span>
+      </a>
+
+      <nav class="tx-menu" id="txMenu" aria-label="Main navigation"></nav>
+
+      <a class="tx-cta" href="index.html#page-contact"><i>&#8594;</i><span id="txCtaTxt">Contact Us</span></a>
+
+      <button class="tx-burger" id="txBurger" type="button" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="tx-drawer" id="txDrawer"></div>
+
+</header>
+
+<div class="wrap">
 
   <div class="eyebrow" data-i18n="eye">追溯体系</div>
   <h1>
@@ -345,6 +463,69 @@ const LANGS = [
   {c:"ru", name:"Русский",   label:"RU"}
 ];
 
+/* ═══════════ 顶部导航文案（2026-12-04）═══════════
+   取值与官网 index.html 导航一致（hnav_nav_* 的 8 语），避免同一站在两处
+   出现两套叫法（例如 en 是 Products 不是 Products & Services）。 */
+const NAV = {
+  en:{home:"Home",products:"Products",mold:"Mold Center",qual:"Qualifications",about:"About Us",news:"News",contact:"Contact",faq:"FAQ",cta:"Contact Us",back:"Qualifications"},
+  zh:{home:"首页",products:"产品",mold:"模具中心",qual:"资质实力",about:"关于我们",news:"新闻动态",contact:"联系我们",faq:"常见问题",cta:"联系我们",back:"资质实力"},
+  ja:{home:"ホーム",products:"製品",mold:"金型センター",qual:"資格・認証",about:"会社概要",news:"ニュース",contact:"お問い合わせ",faq:"よくある質問",cta:"お問い合わせ",back:"資格・認証"},
+  ko:{home:"홈",products:"제품",mold:"금형센터",qual:"자격 · 인증",about:"회사 소개",news:"뉴스",contact:"문의",faq:"자주 묻는 질문",cta:"문의하기",back:"자격 · 인증"},
+  de:{home:"Start",products:"Produkte",mold:"Formen",qual:"Zertifikate",about:"Über uns",news:"News",contact:"Kontakt",faq:"FAQ",cta:"Kontakt",back:"Zertifikate"},
+  fr:{home:"Accueil",products:"Produits",mold:"Moules",qual:"Qualifications",about:"À propos",news:"Actualités",contact:"Contact",faq:"FAQ",cta:"Nous contacter",back:"Qualifications"},
+  es:{home:"Inicio",products:"Productos",mold:"Moldes",qual:"Cualificaciones",about:"Nosotros",news:"Noticias",contact:"Contacto",faq:"FAQ",cta:"Contáctenos",back:"Cualificaciones"},
+  ru:{home:"Главная",products:"Продукция",mold:"Пресс-формы",qual:"Сертификаты",about:"О нас",news:"Новости",contact:"Контакты",faq:"FAQ",cta:"Связаться с нами",back:"Сертификаты"}
+};
+
+const NAVITEMS = [
+  ["home","page-home"], ["products","page-products"], ["mold","page-mold"], ["qual","page-qualifications"],
+  ["about","page-about"], ["news","page-news"], ["contact","page-contact"], ["faq","page-faq"]
+];
+
+function renderNav(c){
+  const d = NAV[c] || NAV.en;
+  const html = NAVITEMS.map(function(it){
+    return '<a href="index.html#' + it[1] + '" data-k="' + it[0] + '">' + d[it[0]] + "</a>";
+  }).join("");
+  const menu = document.getElementById("txMenu");
+  const drawer = document.getElementById("txDrawer");
+  if (menu) menu.innerHTML = html;
+  if (drawer) drawer.innerHTML = html;
+  const cta = document.getElementById("txCtaTxt");
+  if (cta) cta.textContent = d.cta;
+  const back = document.getElementById("txBackTxt");
+  if (back) back.textContent = d.back;
+  /* 本页由“资质实力 → 体系追溯”进入，导航里高亮那一项 */
+  document.querySelectorAll("#txMenu a,#txDrawer a").forEach(function(a){
+    a.classList.toggle("on", a.getAttribute("data-k") === "qual");
+  });
+}
+
+/* 返回入口：?from= 决定回到哪一版块；没有参数时回落“资质实力”，绝不回首页 */
+(function initBack(){
+  let from = "qualifications";
+  try {
+    const q = new URLSearchParams(location.search).get("from");
+    if (q) from = q.replace(/^page-/, "").replace(/[^a-z0-9-]/gi, "");
+  } catch (e) {}
+  const a = document.getElementById("txBack");
+  if (a) a.href = "index.html#page-" + from;
+})();
+
+/* 手机端菜单抽屉 */
+(function initBurger(){
+  const head = document.getElementById("txHead");
+  const btn = document.getElementById("txBurger");
+  if (!head || !btn) return;
+  btn.addEventListener("click", function(){
+    const open = head.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  document.getElementById("txDrawer").addEventListener("click", function(e){
+    if (e.target.closest("a")) { head.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); }
+  });
+})();
+
 const $  = s => document.querySelector(s);
 const langWrap = $("#lang"), langMenu = $("#langMenu"), langCode = $("#langCode"), langBtn = $("#langBtn");
 
@@ -365,6 +546,7 @@ function apply(c){
   });
   langCode.textContent = (LANGS.find(l=>l.c===c)||{label:"EN"}).label;
   langMenu.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.c===c));
+  renderNav(c);                                                  /* 顶部导航跟着切语言 */
   try{ sessionStorage.setItem("hondvo_lang", c); }catch(e){}   /* 与官网同一键名，便于联动 */
   langWrap.classList.remove("open");
   langBtn.setAttribute("aria-expanded","false");

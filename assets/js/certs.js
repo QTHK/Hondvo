@@ -164,49 +164,56 @@
     pauseUntil = Date.now() + 4000;
   }
 
-  /* ══════════ 自动轮播：整位步进（2026-12-04 第三次调整）══════════
-     为什么不是原来的 2px/32ms 匀速漂移：
-       匀速漂移永远停不到卡片边界上，画面一直半格偏移 —— 用户看到的
-       "证书不居中"其实是这个造成的，当时只能把自动关掉换静止居中，
-       结果又变成"证书不自己滚"。
-     整位步进两个问题一起解决：每 4.2 秒前进一张（含 gap），smooth 动画，
-     停下时正好落在卡片边界 ⇒ 会自己滚，且每次停下都是整齐的一屏。 */
-  var AUTO_MS = 4200;
+  /* ══════════ 自动轮播：与「资质页·加工设备」轨道同一套机制（2026-12-04 最终口径）══════════
+     用户给了设备行的截图说「我要的是跟这里一样的滚动」。设备轨道的做法是：
+     rAF 按**时间**推进（62px/s，不受帧率影响）+ 内容复制一份 + 越过一个周期折回，
+     悬停暂停、移开继续 —— 见 main.js 的 eqRailStart()。证书这里照搬同一套。
 
-  function autoAdvance() {
+     三次调整的来龙去脉（别再改回去）：
+       ① 最早就是这套匀速推进，但用 setInterval 每 32ms 推 2px（≈62.5px/s）；
+       ② 因为「看着不居中」被关掉换静止；后来用户又说「为什么不自己滚」，
+          我改过一版「每 4.2s 前进一张」的整位步进 —— 用户明确否掉：不是那种滚动；
+       ③ 现在按用户指定，回到连续匀速，但把计时从 setInterval 换成 rAF + dt，
+          与设备轨道完全一致（帧率无关，不会在 144Hz 上跑快）。 */
+  var AUTO_SPEED = 62;      /* px/s —— 与 main.js 的 EQ_SPEED 同值 */
+
+  function autoTick(ts) {
+    if (!autoTimer) return;
     var grid = document.getElementById(GRID_ID);
-    if (!grid) return;
-    var kids = grid.children;
-    /* 步长取相邻两张的 offsetLeft 差（含 gap）：写死 340+20 会在不同断点错位 */
-    var step = (kids.length > 1)
-      ? (kids[1].offsetLeft - kids[0].offsetLeft)
-      : Math.round(grid.clientWidth * 0.8);
-    if (!step || step < 2) return;
+    if (!grid) { window.requestAnimationFrame(autoTick); return; }
 
-    if (!cycleW()) {
-      /* 没有循环副本（一份都放不下时才没有）：滚到头平滑回起点 */
-      var mx = grid.scrollWidth - grid.clientWidth;
-      if (mx <= 4) return;
-      if (grid.scrollLeft >= mx - 1) {
-        try { grid.scrollTo({ left: 0, behavior: 'smooth' }); }
-        catch (e) { grid.scrollLeft = 0; }
-        return;
-      }
+    if (paused || Date.now() < pauseUntil || document.hidden) {
+      autoTimer.last = null;                          /* 恢复时重新计时，避免一次跳一大段 */
+      window.requestAnimationFrame(autoTick);
+      return;
     }
-    try { grid.scrollBy({ left: step, behavior: 'smooth' }); }
-    catch (e) { grid.scrollLeft += step; }
+    var r = grid.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) { /* 不在视口内不推进，省电 */
+      autoTimer.last = null;
+      window.requestAnimationFrame(autoTick);
+      return;
+    }
+
+    if (autoTimer.last == null) autoTimer.last = ts;
+    /* 上限 120ms：标签页切回来时 rAF 的 dt 会很大，不夹住会"跳"一段 */
+    var dt = Math.max(0, Math.min(ts - autoTimer.last, 120));
+    autoTimer.last = ts;
+
+    autoTimer.acc += AUTO_SPEED * dt / 1000;
+    var step = Math.floor(autoTimer.acc);
+    if (step > 0) {
+      autoTimer.acc -= step;
+      grid.scrollLeft += step;
+      var c = cycleW();
+      if (c && grid.scrollLeft >= c) grid.scrollLeft -= c;   /* 两段内容相同，折回无接缝 */
+    }
+    window.requestAnimationFrame(autoTick);
   }
 
   function startAuto() {
     if (autoTimer || isReduceMotion()) return;
-    autoTimer = setInterval(function () {
-      var grid = document.getElementById(GRID_ID);
-      if (!grid || paused || Date.now() < pauseUntil) return;
-      if (document.hidden) return;                    /* 标签页在后台就别转 */
-      var r = grid.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight) return;   /* 不在视口内也别转 */
-      autoAdvance();
-    }, AUTO_MS);
+    autoTimer = { acc: 0, last: null };
+    window.requestAnimationFrame(autoTick);
   }
 
   function initScroll() {
@@ -259,11 +266,8 @@
     ensureLoop();   /* 静态卡片（拿不到产物时）也可能需要循环副本 */
     grid.scrollLeft = 0;   /* 2026-12-04：循环副本会让初始位置偏移（中文尤其明显），强制从最左开始 */
     syncNav();
-    /* 2026-12-04 三次调整的最终口径：
-       ① 最早是匀速漂移 ⇒ 永远半格偏移，看着"不居中"；
-       ② 改成静止 + 居中 ⇒ 就变成"证书不自己滚"（用户 12-04 提问）；
-       ③ 现在：整位步进（每 4.2s 前进一张，落点永远在卡片边界），
-          既会自己滚，停下时又是整齐的 —— 两个诉求同时满足。 */
+    /* 2026-12-04 最终口径：连续匀速 62px/s（与设备轨道同参），悬停暂停。
+       曾经试过「每 4.2s 前进一张」的整位步进 —— 用户明确否掉，要的就是设备行那种。 */
     startAuto();
   }
 

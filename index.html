@@ -1731,6 +1731,25 @@
         <div class="ci-row"><span data-lang-key="ct_email_label" class="ci-label">Email</span><span class="ci-val">info@hondvotechnology.com</span></div>
 
         <div class="ci-row"><span data-lang-key="ct_hours_label" class="ci-label">Working Hours</span><span class="ci-val" data-lang-key="ct_hours_val">Mon - Fri 8:00 - 17:30</span></div>
+      <!-- 谷歌地图（2026-12-04 市场部需求）：地址卡下方嵌入公司位置。
+           ⚠️ 用 <details> 做「点击载入」，不自动拉 iframe ——
+              Google 在境内直连不通，自动载入会是一块空白/报错页，
+              而本站访客以海外为主，点一次即可见真图；无 JS 依赖。 -->
+      <details class="ct-map">
+        <summary class="ct-map-poster">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <strong>Hondvo Technology &middot; Chang'an, Dongguan</strong>
+          <span>Click to load Google Maps</span>
+        </summary>
+        <iframe title="HONDVO on Google Maps"
+          src="https://www.google.com/maps?q=HONDVO%20Technology%20(Dongguan)%20Co.%2C%20Ltd.%2C%20790%20Chang%27an%20Jian%27an%20Road%2C%20Chang%27an%2C%20Dongguan%2C%20Guangdong%2C%20China&amp;hl=en&amp;z=15&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="ct-map-bar">
+          <span>Hondvo Technology &middot; Chang'an, Dongguan, Guangdong</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=HONDVO%20Technology%20(Dongguan)%20Co.%2C%20Ltd.%2C%20790%20Chang%27an%20Jian%27an%20Road%2C%20Chang%27an%2C%20Dongguan%2C%20Guangdong%2C%20China"
+             target="_blank" rel="noopener">Open in Google Maps &#8599;</a>
+        </div>
+      </details>
 
       </div>
 
@@ -1788,7 +1807,10 @@
 
       </div>
 
-    </div>
+    
+
+
+      </div>
 
   </div>
 
@@ -2147,7 +2169,8 @@
     var a = document.getElementById('qual-trace-link');
     if (!a) return;
     var lang = (document.documentElement.getAttribute('lang') || 'en').split('-')[0];
-    a.setAttribute('href', 'traceability.html?lang=' + encodeURIComponent(lang));
+    /* from=qualifications：追溯页据此把“返回”指回资质实力页，而不是首页 */
+    a.setAttribute('href', 'traceability.html?lang=' + encodeURIComponent(lang) + '&from=qualifications');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
   else sync();
