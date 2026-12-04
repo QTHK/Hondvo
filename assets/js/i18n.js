@@ -5,7 +5,7 @@
    ============================================================ */
 /* ═══════════ I18N SYSTEM (direct replacement) ═══════════ */
 
-/* ⚠️ 本字典由 HONDVO 后台「发布台」生成（2026-11-27T09:23:54.606Z）。
+/* ⚠️ 本字典由 HONDVO 后台「发布台」生成（2026-12-04T02:30:21.784Z）。
    如需修改文案请回到后台改 —— 直接编辑本文件会在下次发布时被覆盖。 */
 const I18N = {
 
@@ -187,7 +187,7 @@ const I18N = {
 
   "home_flow_4_t": {"en":"Validation & Delivery"},
 
-  "home_flow_4_s": {"en":"Cleanroom molding & sampling inspection before shipment","zh":"十万级洁净车间成型，抽样检验后出货"},
+  "home_flow_4_s": {"en":"Cleanroom assembly & sampling inspection before shipment"},
 
   "home_news_title": {"en":"News"},
 
@@ -205,9 +205,7 @@ const I18N = {
 
   "about_tech_title": {"en":"HONDVO Technology (Dongguan) Co., Ltd."},
 
-  "about_tech_desc": {"en":"Focused on the development of molds for medical consumables and medical devices.<br><br>HONDVO TECHNOLOGY CO., LTD. was established in December 2021 and is located in Chang'an, Dongguan. It focuses on providing medical device and consumables companies with one-stop services for the design, manufacture, and cleanroom injection molding of medical-grade injection molds. With extensive industry experience, it can provide customers with various precision molds and precision injection molding.<br><br>The company focuses on mold manufacturing for medical consumables, covering LSR (liquid silicone rubber) / overmolding precision molding and Class 100,000 cleanroom injection molding, providing high-clean, high-precision manufacturing solutions for medical devices and laboratories. Backed by its sister company HONDVO TOOLING LIMITED, it has over 100 precision machining equipment and testing instruments, a team of dozens of design, structure, development, and process engineers, and a Class 100,000 cleanroom production line, capable of meeting the strict cleanliness and consistency requirements of medical consumables.<br><br>The company has passed the ISO 13485 Medical Device Quality Management System certification and is steadily advancing on the path to ensuring product and service quality, safeguarding safety, and practicing green development.","zh":"专注于医疗耗材和医疗器械的产品模具开发。<br><br>HONDVO TECHNOLOGY CO., LTD. 注册成立于 2021 年 12 月，位于东莞市长安，专注于为医疗器械及耗材企业提供医疗级注塑模具的设计、制造与洁净无尘注塑生产一站式服务，行业经验非常丰富，能为客户实现各种精密产品开模与精密注塑成型。<br><br>公司专注于医疗耗材开模，覆盖 LSR 液态硅胶 / 包胶精密开模、十万级无尘注塑，为医疗器械与实验室领域提供高洁净、高精度的制造解决方案。公司背景实力强大，依托集团兄弟公司 HONDVO TOOLING LIMITED，拥有百余台精密设备及检测仪器、数十位设计 / 结构 / 开发 / 工艺工程师团队，并配备十万级无尘车间生产线，能满足医疗耗材对洁净度和一致性的严格要求。<br><br>公司已通过 ISO 13485 医疗器械质量管理体系认证，在保障产品质量与服务品质、守护安全、践行绿色发展的道路上稳步前行。"},
-
-  "about_tech_points": {"en":"1. 10,500 sqm modern facility with over 100 employees, covering the entire process from CAD/CAM design to mold manufacturing and production in-house.<br>2. Annual production capacity is about 300 sets. Injection molding machines: 50T–800T<br>3. Certified to ISO 9001 and ISO 13485; plastics & LSR Class 100,000 cleanroom.","zh":"1. 公司的现代化工厂面积为 10,500 平方米，拥有百余名员工，涵盖从 CAD/CAM 设计到模具制造与生产的全流程。<br>2. 年生产能力约为 300 套。注塑机：50T–800T<br>3. 已通过以下认证：ISO 9001、ISO 13485；塑料及 LSR 十万级无尘车间。"},
+  "about_tech_desc": {"en":"Leveraging the strong manufacturing capabilities of HONDVO TOOLING, we undertake R&D and mass production of a wide range of high-precision injection-molded products. Equipped with 21 injection molding machines — including SUMITOMO all-electric, TOYO hydraulic, and dedicated LSR (liquid silicone rubber) models — we deliver everything from precision structural parts, transparent optical components, and overmolded parts to liquid silicone parts in a one-stop process."},
 
   "about_tech_focus": {"en":"We are currently focused on the medical device sector, with our main products including:"},
 
@@ -1055,9 +1053,9 @@ const I18N = {
 
   "faq_a11": {"en":"We follow a structured six-step ECN process: (1) ECN application and approval, defining change reasons and before/after specifications with customer and Management Representative sign-off; (2) change evaluation and classification (e.g., Minor Change) covering mold feasibility, product-performance impact and affected controlled documents; (3) change verification via a small sample run and Verification Report; (4) document control and version updates; (5) training and pilot production; and (6) ECN closure and archiving of all records for full quality traceability."},
 
-  "faq_q12": {"en":"Do you have cleanroom molding capability? What class?","zh":"你们有洁净室注塑能力吗？什么等级？"},
+  "faq_q12": {"en":"Do you have cleanroom molding/assembly capability? What class?"},
 
-  "faq_a12": {"en":"Yes. A Class 8 (100,000) cleanroom environment is available for medical molding and packaging.","zh":"有。我们具备 Class 8（10 万级）洁净室环境，可用于医疗产品的注塑与包装。"},
+  "faq_a12": {"en":"Yes. A Class 8 (100,000) cleanroom environment is available for medical molding, assembly and packaging."},
 
   "faq_q13": {"en":"How do you protect IP and handle NDAs for proprietary tooling designs?"},
 
@@ -1219,7 +1217,7 @@ const I18N = {
 
   "hnav_qual_discover": {"en":"Environment & Validation"},
 
-  "hnav_qual_discover_items": {"en":"ISO Class 8 Cleanroom,IQ/OQ/PQ Validation System","zh":"ISO 8 级洁净车间,IQ/OQ/PQ 验证体系"},
+  "hnav_qual_discover_items": {"en":"ISO Class 8 Cleanroom,IQ/OQ/PQ Validation System"},
 
   "hnav_qual_manage": {"en":"Machining & Inspection Equipment"},
 
@@ -1327,7 +1325,7 @@ const I18N = {
 
   "slide_industries_0_0_desc": {"en":"IV infusion and enteral nutrition demand tight sealing, consistent flow and biocompatibility."},
 
-  "slide_industries_0_1_desc": {"en":"Nutrition bags and infusion sets molded in cleanrooms.","zh":"营养液袋与输注管路在洁净车间完成注塑环节。"},
+  "slide_industries_0_1_desc": {"en":"Nutrition bags and infusion sets molded and assembled in cleanrooms."},
 
   "slide_industries_1_0_desc": {"en":"Laboratory medicine relies on high-cleanliness consumables with no contamination during sampling."},
 
@@ -1363,136 +1361,123 @@ const I18N = {
 
   "slide_browse_3_1_tags": {"en":"Baby & maternal,Soft touch,Durable"},
 
-  /* ═══════════ 2026-12-03 市场部内容落地（新增键，预览期写在此处） ═══════════
-     ⚠️ 本文件是后台「一键上线」的产物。以下键的**权威副本在后台 translations 表**，
-        正式上线前必须先入库，否则下次发布会把这批键整体抹掉。
-     ⚠️ zh 以外的 6 语走后台 MT 流水线补齐，未补齐前按 e[l] || e.en 回落英文。 */
+  "about_tech_points": {"en":"1. 10,500 sqm modern facility with over 100 employees, covering the entire process from CAD/CAM design to mold manufacturing and production in-house.<br>2. Annual production capacity is about 300 sets. Injection molding machines: 50T–800T<br>3. Certified to ISO 9001 and ISO 13485; plastics & LSR Class 100,000 cleanroom."},
 
-  "mold_cap2_title": {"en":"Mold & Molding Capability","zh":"模具与注塑能力"},
+  "mold_cap2_title": {"en":"Mold & Molding Capability"},
 
-  "mold_cap2_sub": {"en":"Cavity range · Tonnage · Cleanroom class","zh":"腔数范围 · 机台吨位 · 洁净等级"},
+  "mold_cap2_sub": {"en":"Cavity range · Tonnage · Cleanroom class"},
 
-  "mold_kpi1_v": {"en":"64","zh":"64"},
+  "mold_kpi1_v": {"en":"64"},
 
-  "mold_kpi1_l": {"en":"Max cavities (consumable molds)","zh":"最大腔数（耗材模具）"},
+  "mold_kpi1_l": {"en":"Max cavities (consumable molds)"},
 
-  "mold_kpi2_v": {"en":"10","zh":"10"},
+  "mold_kpi2_v": {"en":"10"},
 
-  "mold_kpi2_l": {"en":"Sumitomo injection machines, 50–180 T","zh":"Sumitomo 注塑机，50–180 T"},
+  "mold_kpi2_l": {"en":"Sumitomo injection machines, 50–180 T"},
 
-  "mold_kpi3_v": {"en":"±0.01 mm","zh":"±0.01 mm"},
+  "mold_kpi3_v": {"en":"±0.01 mm"},
 
-  "mold_kpi3_l": {"en":"Critical-dimension tolerance","zh":"关键尺寸公差"},
+  "mold_kpi3_l": {"en":"Critical-dimension tolerance"},
 
-  "mold_kpi4_v": {"en":"5 M shots","zh":"500 万模次"},
+  "mold_kpi4_v": {"en":"5 M shots"},
 
-  "mold_kpi4_l": {"en":"Mold working life","zh":"模具使用寿命"},
+  "mold_kpi4_l": {"en":"Mold working life"},
 
-  "mold_kpi5_v": {"en":"ISO 8","zh":"ISO 8 级"},
+  "mold_kpi5_v": {"en":"ISO 8"},
 
-  "mold_kpi5_l": {"en":"Certified cleanroom","zh":"认证洁净车间"},
+  "mold_kpi5_l": {"en":"Certified cleanroom"},
 
-  "mold_cap2_t1": {"en":"Tooling technologies","zh":"制模技术"},
+  "mold_cap2_t1": {"en":"Tooling technologies"},
 
-  "mold_cap2_d1": {"en":"Multi-cavity up to 64 · 2K / multi-material · Insert & over-molding · LSR cold-runner valve-gate · In-house mold design & build","zh":"多腔至 64 腔 · 双色 / 多物料 · 嵌件与包胶 · LSR 冷流道针阀 · 自有模具设计与制造"},
+  "mold_cap2_d1": {"en":"Multi-cavity up to 64 · 2K / multi-material · Insert & over-molding · LSR cold-runner valve-gate · In-house mold design & build"},
 
-  "mold_cap2_t2": {"en":"Delivery document chain","zh":"交付文件链"},
+  "mold_cap2_t2": {"en":"Delivery document chain"},
 
-  "mold_cap2_d2": {"en":"Tool book · ESI & DFM → Mold design → Mold build → T1–Tn trials → FAIR (per cavity) → FAT & mold sign-off → IQ/OQ/PQ → PPAP Level 3 (PSW) → Mass production","zh":"模具档案 · ESI 与 DFM → 模具设计 → 模具制造 → T1–Tn 试模 → 逐腔 FAIR → FAT 与模具验收 → IQ/OQ/PQ → PPAP Level 3（PSW）→ 量产"},
+  "mold_cap2_d2": {"en":"Tool book · ESI & DFM → Mold design → Mold build → T1–Tn trials → FAIR (per cavity) → FAT & mold sign-off → IQ/OQ/PQ → PPAP Level 3 (PSW) → Mass production"},
 
-  "mold_cap2_t3": {"en":"Quality system","zh":"质量体系"},
+  "mold_cap2_t3": {"en":"Quality system"},
 
-  "mold_cap2_d3": {"en":"Operating ISO 13485 site · IQ/OQ/PQ validation · PPAP Level 3 with PSW · Per-cavity FAIR · USP Class VI / ISO 10993 material files available on request","zh":"ISO 13485 体系运行 · IQ/OQ/PQ 验证 · PPAP Level 3（含 PSW）· 逐腔 FAIR · 可按需提供 USP Class VI / ISO 10993 材料文件"},
+  "mold_cap2_d3": {"en":"Operating ISO 13485 site · IQ/OQ/PQ validation · PPAP Level 3 with PSW · Per-cavity FAIR · USP Class VI / ISO 10993 material files available on request"},
 
-  "mold_scope": {"en":"We provide precision mold development + cleanroom injection molding (ISO Class 8) only — no finished devices, no assembly / filling / packaging / sterilization.","zh":"我们仅提供精密模具开发与洁净注塑（ISO 8 级），不提供成品，不含组装 / 灌装 / 包装 / 灭菌。"},
+  "mold_scope": {"en":"We provide precision mold development + cleanroom injection molding (ISO Class 8) only — no finished devices, no assembly / filling / packaging / sterilization."},
 
-  "case_oneline_label": {"en":"One-line Summary","zh":"一句话描述"},
+  "case_oneline_label": {"en":"One-line Summary"},
 
-  "case_adv_label": {"en":"Key Advantages","zh":"核心优势"},
+  "case_adv_label": {"en":"Key Advantages"},
 
-  "case_spec_label": {"en":"Specifications","zh":"规格参数"},
+  "case_spec_label": {"en":"Specifications"},
 
-  "qual_det_title": {"en":"Inspection Capability","zh":"检测能力"},
+  "qual_det_title": {"en":"Inspection Capability"},
 
-  "qual_det_sub": {"en":"From mold cavity to finished-device function, verified in-house","zh":"从模具型腔到成品功能，全尺寸与关键功能验证均在厂内完成"},
+  "qual_det_sub": {"en":"From mold cavity to finished-device function, verified in-house"},
 
-  "qual_det_intro": {"en":"CMM, vision systems, appearance, surface, leak-tightness and Connection strength —From mold cavity to finished-device function, full-dimensional and key functional verification is performed in-house, with 100% in-line inspection on critical characteristics.","zh":"CMM 、视觉系统、外观、表面质量、密封性及连接强度；从模具型腔到成品功能，全尺寸与关键功能验证均在厂内完成，关键特性 100% 在线检测。，并具备可追溯性。"},
+  "qual_det_intro": {"en":"CMM, vision systems, appearance, surface, leak-tightness and Connection strength —From mold cavity to finished-device function, full-dimensional and key functional verification is performed in-house, with 100% in-line inspection on critical characteristics."},
 
-  "qual_det_cal_t": {"en":"Calibration","zh":"校准"},
+  "qual_det_cal_t": {"en":"Calibration"},
 
-  "qual_det_cal_d": {"en":"All gauges and test equipment on a recall schedule, traceable to national standards; calibration certificates retrievable by asset ID.","zh":"所有根据召回计划需进行校准的量具和测试设备均应可追溯至国家标准；校准证书可通过资产ID检索。"},
+  "qual_det_cal_d": {"en":"All gauges and test equipment on a recall schedule, traceable to national standards; calibration certificates retrievable by asset ID."},
 
-  "qual_det_msa_t": {"en":"MSA","zh":"MSA"},
+  "qual_det_msa_t": {"en":"MSA"},
 
-  "qual_det_msa_d": {"en":"Gage R&R ≤ 10% on critical-to-quality (CTQ) characteristics, repeated annually or on equipment change.","zh":"量具R&R在对质量至关重要的（CTQ）特性上应≤10%，且每年重复进行一次或在设备更换时进行校准"},
+  "qual_det_msa_d": {"en":"Gage R&R ≤ 10% on critical-to-quality (CTQ) characteristics, repeated annually or on equipment change."},
 
-  "qual_trace_cta": {"en":"View the full traceability flow","zh":"查看全程追溯流程"},
+  "qual_trace_cta": {"en":"View the full traceability flow"},
 
-  "qual_env_desc": {"en":"Hondvo operates dedicated ISO Class 8 cleanrooms for both medical-grade thermoplastic injection molding and high-precision LSR molding, with continuous real-time monitoring of particle count, temperature and humidity to guarantee full batch traceability and medical-compliant part quality.","zh":"公司为医疗级热塑性注塑与高精密液态硅胶（LSR）成型分别配置专用 ISO 8 级洁净车间，对悬浮粒子、温湿度实施连续实时监测，保障批次全程可追溯与医疗合规的零件品质。"},
+  "qual_env_desc": {"en":"Hondvo operates dedicated ISO Class 8 cleanrooms for both medical-grade thermoplastic injection molding and high-precision LSR molding, with continuous real-time monitoring of particle count, temperature and humidity to guarantee full batch traceability and medical-compliant part quality."},
 
-  "about_val1_title": {"en":"Customer first, people-oriented, learning and innovating","zh":"客户至上，以人为本，学习创新"},
+  "about_vision_title": {"en":"Vision"},
 
-  "about_val2_title": {"en":"Professional and efficient, hardworking and pragmatic, striving for excellence","zh":"专业高效，拼搏务实，精益求精"},
+  "about_vision_desc": {"en":"Promote technology, fashion, and healthy living, and become a global leader in the health field."},
 
-  "about_sp1_title": {"en":"Craftsmanship as the foundation, always striving for perfection","zh":"匠心为本，精益求精"},
+  "about_mission_title": {"en":"Mission"},
 
-  "about_sp2_title": {"en":"Honesty and responsibility, working together for mutual success","zh":"诚信担当，聚力共赢"},
+  "about_mission_desc": {"en":"We constantly strive for the happiness of all our employees both materially and spiritually; we work hard to provide our customers with products and services that exceed their expectations; and our dream of high-end precision mold manufacturing will never change!"},
 
-  "about_vision_title": {"en":"Vision","zh":"愿景"},
+  "about_vvip_title": {"en":"Your Dedicated VVIP Project Team"},
 
-  "about_vision_desc": {"en":"Promote technology, fashion, and healthy living, and become a global leader in the health field.","zh":"倡导科技、时尚、健康生活，成为全球健康领域领跑者"},
+  "about_vvip_sub": {"en":"20+ Years of Engineering Mastery"},
 
-  "about_mission_title": {"en":"Mission","zh":"使命"},
+  "about_vvip_c1": {"en":"Sales Interface"},
 
-  "about_mission_desc": {"en":"We constantly strive for the happiness of all our employees both materially and spiritually; we work hard to provide our customers with products and services that exceed their expectations; and our dream of high-end precision mold manufacturing will never change!","zh":"我们不断追求全体员工物质精神两方面的幸福；我们努力为客户提供超出期望值的产品和服务；我们致力于高端精密模具制造的梦想永不改变！"},
+  "about_vvip_c2": {"en":"Engineering"},
 
-  "about_vvip_title": {"en":"Your Dedicated VVIP Project Team","zh":"医疗项目 VVIP 专属团队"},
+  "about_vvip_c3": {"en":"Mold Manufacturing"},
 
-  "about_vvip_sub": {"en":"20+ Years of Engineering Mastery","zh":"20 年以上工程技术积累"},
+  "about_vvip_c4": {"en":"Quality Planning"},
 
-  "about_vvip_c1": {"en":"Sales Interface","zh":"销售对接"},
+  "about_vvip_c5": {"en":"Market Coordination"},
 
-  "about_vvip_c2": {"en":"Engineering","zh":"工程技术"},
+  "about_vvip_c6": {"en":"Customer Requirements"},
 
-  "about_vvip_c3": {"en":"Mold Manufacturing","zh":"模具制造"},
+  "about_vvip_p1_t": {"en":"Single Point of Contact"},
 
-  "about_vvip_c4": {"en":"Quality Planning","zh":"品质计划"},
+  "about_vvip_p1_d": {"en":"One project manager coordinates every request — requirements reach the right person directly."},
 
-  "about_vvip_c5": {"en":"Market Coordination","zh":"市场协同"},
+  "about_vvip_p2_t": {"en":"Dedicated Team"},
 
-  "about_vvip_c6": {"en":"Customer Requirements","zh":"客户需求"},
+  "about_vvip_p2_d": {"en":"The VVIP project team is configured exclusively for each customer."},
 
-  "about_vvip_p1_t": {"en":"Single Point of Contact","zh":"专属项目经理"},
+  "about_vvip_p3_t": {"en":"End-to-End Follow-up"},
 
-  "about_vvip_p1_d": {"en":"One project manager coordinates every request — requirements reach the right person directly.","zh":"项目经理统一对接，需求直达。"},
+  "about_vvip_p3_d": {"en":"Commercial, technical, tooling, quality and delivery — closed-loop follow-up."},
 
-  "about_vvip_p2_t": {"en":"Dedicated Team","zh":"专属团队"},
+  "about_belief_kicker": {"en":"What We Believe"},
 
-  "about_vvip_p2_d": {"en":"The VVIP project team is configured exclusively for each customer.","zh":"VVIP 项目组为客户独立配置。"},
+  "about_belief_title": {"en":"Vision, Mission & Spirit"},
 
-  "about_vvip_p3_t": {"en":"End-to-End Follow-up","zh":"全程对应"},
+  "home_cta_title": {"en":"Talk to a Medical Manufacturing Expert"},
 
-  "about_vvip_p3_d": {"en":"Commercial, technical, tooling, quality and delivery — closed-loop follow-up.","zh":"商务、技术、开模、品质、交付闭环跟进。"},
+  "home_cta_desc": {"en":"Looking for a partner for your next program? Send us your drawing or sample — a senior engineer responds within 24 hours."},
 
-  "about_belief_kicker": {"en":"What We Believe","zh":"我们的信念"},
+  "home_cta_btn1": {"en":"Contact Us"},
 
-  "about_belief_title": {"en":"Vision, Mission & Spirit","zh":"愿景 · 使命 · 弘欧精神"},
+  "home_cta_btn2": {"en":"View Capabilities"},
 
-  "home_cta_title": {"en":"Talk to a Medical Manufacturing Expert","zh":"与医疗制造专家直接对话"},
+  "home_band_kicker": {"en":"Cleanroom Manufacturing"},
 
-  "home_cta_desc": {"en":"Looking for a partner for your next program? Send us your drawing or sample — a senior engineer responds within 24 hours.","zh":"有下一个项目在找合作伙伴？把图纸或样品发给我们，资深工程师 24 小时内回复。"},
+  "home_band_title": {"en":"Molded and inspected inside ISO Class 8"},
 
-  "home_cta_btn1": {"en":"Contact Us","zh":"联系我们"},
-
-  "home_cta_btn2": {"en":"View Capabilities","zh":"查看制造能力"},
-
-  "home_band_kicker": {"en":"Cleanroom Manufacturing","zh":"洁净车间制造"},
-
-  "home_band_title": {"en":"Molded and inspected inside ISO Class 8","zh":"在 ISO 8 级洁净车间完成成型与检验"},
-
-  "home_band_link": {"en":"View qualifications","zh":"查看资质实力"},
-
-
+  "home_band_link": {"en":"View qualifications"}
 };
 
 /* ═══════════ SHARED FOOTER (injected into every .site-footer-mount) ═══════════ */
