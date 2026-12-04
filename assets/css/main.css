@@ -2289,6 +2289,11 @@
 
   .hero h1 .char { display: inline-block; opacity: 0; transform: translateY(18px); animation: charFadeIn 0.5s ease forwards; }
 
+  /* 2026-12-04：逐字拆分后每个 .char 都是 inline-block，浏览器会在任意两字之间断行
+     （390px 下 "Precision Manufacturing" 变成 "Manufacturi / ng"）。
+     用 .word 包住单词并禁止内部换行，断行只发生在词与词之间。 */
+  .hero h1 .word { display: inline-block; white-space: nowrap; }
+
   @keyframes charFadeIn { to { opacity: 1; transform: translateY(0); } }
 
 

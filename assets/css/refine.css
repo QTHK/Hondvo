@@ -2399,7 +2399,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
       rgba(5,18,33,.42) 100%) !important;
 }
 #page-home .hero h1{
-  font-size: clamp(34px, 4.6vw, 62px) !important;
+  font-size: clamp(30px, 3.75vw, 54px) !important;
   font-weight: 600 !important;
   letter-spacing: -.02em !important;
   line-height: 1.16 !important;
@@ -2446,6 +2446,12 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 #page-home .hero h1{
   line-height: 1.14 !important;
   margin: 0 !important;
+}
+/* 390px 下 "Precision Manufacturing" 会在单词中间断开（Manufacturi/ng）。
+   根因是某处给了 word-break/overflow-wrap，允许拆词 —— 这里复位成按词换行。 */
+#page-home .hero h1{
+  word-break: normal !important;
+  overflow-wrap: normal !important;
 }
 #page-home .hero h1 > * + *{ margin-top: 2px !important; }
 
@@ -3828,4 +3834,129 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 }
 @media (max-width:520px){
   .hnav .hut-cert{ display: none; }  /* 极窄屏只留语言 + 搜索 */
+}
+
+/* ══ 44. 按 SMC 官网 2026-12-04 实测还原 ══════════════════════════════════
+   先把一个误解纠正掉：SMC **没有「整页渐变」**。
+   实测（1440 宽，逐项取 computed style）：
+   · html / body 底色 = rgb(243,243,243) = #F3F3F3，纯色，无 background-image
+   · 你以为的那层「渐变」只是页头这一条：
+     linear-gradient(rgba(0,173,228,.13), rgba(0,173,228,0), rgba(0,173,228,0))，铺满 header（188px）
+   · 首页首屏是**独立圆角卡片**：1313×578（1440 下左右各留 63.5px）、圆角 30px、紧贴页头
+   · 卡片上的蓝橙**不是烘进图片的，是 CSS**：
+     linear-gradient(32deg, rgb(3,56,92) 0%, rgb(202,131,81) 100%) + opacity .4
+   · 搜索框：白底胶囊 197×27、圆角 125px、字号 12.5、放大镜在右，贴右边缘
+   · Logo：207×42，左边距 64px，纵向居中；菜单靠右，不居中
+   ⇒ 我们照此改：底色 #F3F3F3 + 页头淡蓝 wash + 首屏圆角卡 + 蓝橙叠层。 */
+
+/* —— 44.1 全站底色：从「蓝→白渐变」改成 SMC 的纯灰 —— */
+body{ background: #F3F3F3 !important; }
+#page-home, #page-products, #page-mold, #page-about, #page-qualifications,
+#page-news, #page-news-detail, #page-faq, #page-careers, #page-contact,
+#page-privacy, #page-terms{
+  background: #F3F3F3 !important;
+  background-image: none !important;
+}
+
+/* —— 44.2 页头：这条淡蓝 wash 才是 SMC 唯一的「背景渐变」—— */
+.hnav{
+  background: #F3F3F3 !important;
+  background-image: linear-gradient(rgba(0,173,228,.13), rgba(0,173,228,0) 100%) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+.hnav.scrolled{ box-shadow: none !important; }
+.hnav .hnav-util{
+  background: transparent !important;
+  border-bottom: 1px solid rgba(16,32,56,.06) !important;
+}
+
+/* —— 44.3 Logo 放大、菜单靠右（SMC 的菜单贴着 CTA，不是居中）—— */
+.hnav .hnav-inner{ grid-template-columns: auto 1fr auto !important; }
+.hnav .hnav-menu{ justify-self: end !important; }
+.hnav .hnav-logo .mark{ height: 34px !important; }
+.hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 21px !important; letter-spacing: .06em !important; }
+.hnav .hnav-link{
+  font-size: 13.5px !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase;
+}
+
+/* —— 44.4 搜索：白底胶囊（原橙色 28px 圆钮作废）—— */
+.hnav .hnav-search-pill{
+  display: inline-flex; align-items: center; justify-content: space-between;
+  gap: 8px;
+  width: 200px; height: 28px;
+  padding: 0 3px 0 13px;
+  background: #FFFFFF;
+  border: 0; border-radius: 999px;
+  font: inherit; font-size: 12.5px; font-weight: 400;
+  color: #98A2AE; text-align: left; cursor: pointer;
+  transition: box-shadow .2s ease, color .2s ease;
+}
+.hnav .hnav-search-pill:hover{
+  color: #6B7785;
+  box-shadow: 0 4px 14px -8px rgba(16,32,56,.55);
+}
+.hnav .hnav-search-pill .hsp-label{
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hnav .hnav-search-pill .hsp-ico{
+  width: 24px; height: 24px; flex: 0 0 auto;
+  display: grid; place-items: center;
+  color: #005482;
+}
+.hnav .hnav-search-pill .hsp-ico svg{
+  width: 15px; height: 15px;
+  stroke: currentColor; stroke-width: 1.9; stroke-linecap: round;
+}
+
+/* —— 44.5 首页首屏：整幅 100vh → 圆角卡片（SMC：1313×578 @1440、圆角 30）—— */
+#page-home{ padding-top: var(--nav-h, 115px) !important; }
+#page-home .hero{
+  margin: 0 clamp(20px, 4.4vw, 64px) !important;
+  /* home-dyn.css 给的是 width:100% + min-height:100vh + padding-bottom:40px，
+     不显式复位就会「左边留 64 却仍是满幅宽、高度被 100vh 撑住」。 */
+  width: auto !important;
+  min-height: 0 !important;
+  padding-bottom: 0 !important;
+  height: clamp(400px, 40vw, 600px) !important;
+  border-radius: 30px !important;
+  overflow: hidden !important;
+  justify-content: flex-start !important;
+  background: #03385C !important;
+}
+#page-home .hero .hero-content{
+  padding-left: clamp(24px, 7.35vw, 106px) !important;
+  padding-right: clamp(24px, 7.35vw, 106px) !important;
+  max-width: none !important;
+}
+/* 蓝橙叠层：SMC 原值 32deg / #03385C → #CA8351。
+   透明度说明：SMC 用的是 .4，但那是因为他们的首屏照本身偏暗（暗车间）；
+   我们这张是白墙洁净室、亮度高得多，照搬 .4 实测几乎看不出颜色（已截图验证）。
+   所以保留同一组色相，把 alpha 提到「亮图上仍读得出蓝橙」的程度，
+   再叠一层 100deg 的左侧暗幕保白字可读。 */
+#page-home .hero .hero-overlay{
+  background:
+    linear-gradient(32deg, rgba(3,56,92,.94) 0%, rgba(96,84,86,.62) 58%, rgba(202,131,81,.58) 100%),
+    linear-gradient(100deg, rgba(2,20,36,.52) 0%, rgba(2,20,36,.18) 44%, rgba(2,20,36,.02) 72%) !important;
+  opacity: 1 !important;
+}
+/* 叠层只有 40%，亮车间图上白字会发飘 —— 底部压一层极淡的暗角兜底 */
+#page-home .hero::after{
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(2,20,36,.10) 0%, rgba(2,20,36,0) 45%, rgba(2,20,36,.22) 100%);
+}
+/* ⚠️ 顺序必须是：图片(z0) < 蓝橙叠层/暗角(z1) < 文字与控件(z2)。
+   曾把 .hero-slides 也提到 z2，结果照片盖住叠层，整张图「白了」。 */
+#page-home .hero .hero-slides{ z-index: 0 !important; }
+#page-home .hero .hero-indicators,
+#page-home .hero .hero-content,
+#page-home .hero .hero-scroll-hint{ z-index: 2; }
+
+@media (max-width:1180px){
+  #page-home .hero{ margin: 0 12px !important; border-radius: 22px !important; height: clamp(360px, 86vw, 460px) !important; }
+  .hnav .hnav-search-pill{ width: 28px; height: 28px; padding: 0; justify-content: center; }
+  .hnav .hnav-search-pill .hsp-label{ display: none; }
+  .hnav .hnav-link{ font-size: 12.5px !important; }
 }

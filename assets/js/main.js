@@ -1299,26 +1299,36 @@ document.addEventListener('keydown', function(e){
 
     var inTag = false;
 
+    /* 2026-12-04：每个字都是 inline-block 的 .char ⇒ 浏览器可以在任意两个字之间断行，
+       390px 下 "Precision Manufacturing" 会被拆成 "Manufacturi / ng"。
+       所以再包一层 .word（display:inline-block + nowrap），让断行只发生在词之间。 */
+    var wordOpen = false;
+
+    function closeWord() { if (wordOpen) { result += '</span>'; wordOpen = false; } }
+
     for (var i = 0, delay = 0; i < html.length; i++) {
 
       var c = html[i];
 
-      if (c === '<') { inTag = true; result += c; continue; }
+      if (c === '<') { closeWord(); inTag = true; result += c; continue; }
 
       if (c === '>') { inTag = false; result += c; continue; }
 
       if (inTag) { result += c; continue; }
 
-      if (c === ' ') { result += ' '; continue; }
+      if (c === ' ') { closeWord(); result += ' '; continue; }
 
-      // 已经拆过就别再拆（避免嵌套 span.char）
-      if (c === '<' ) { result += c; continue; }
+      if (c === '&') { closeWord(); result += c; continue; }
+
+      if (!wordOpen) { result += '<span class="word">'; wordOpen = true; }
 
       result += '<span class="char" style="animation-delay:' + (delay * 0.025) + 's">' + c + '</span>';
 
       delay++;
 
     }
+
+    closeWord();
 
     heroH1.innerHTML = result;
 

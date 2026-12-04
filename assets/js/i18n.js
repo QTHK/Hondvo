@@ -459,6 +459,7 @@ const I18N = {
 
   "ct_placeholder_desc": {"en":"Please describe your product requirements, technical specifications, expected quantities, etc."},
 
+  "search_short": {"en":"Search"},
   "search_placeholder": {"en":"Search products, services, qualifications…"},
 
   "search_aria_label": {"en":"Search keywords"},
@@ -1151,9 +1152,9 @@ const I18N = {
 
   "hnav_brand": {"en":"HONDVO"},
 
-  "hnav_cta": {"en":"Get a Quote"},
+  "hnav_cta": {"en":"Contact Us"},
 
-  "hnav_cta_short": {"en":"Quote"},
+  "hnav_cta_short": {"en":"Contact"},
 
   "hnav_lang": {"en":"English"},
 
