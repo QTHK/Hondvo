@@ -282,7 +282,7 @@ window.__I18N_PACK={lang:"zh",dict:{
   "about_cases_title":"客户案例",
   "about_cases_sub":"医疗器械各领域真实交付案例，详情待补充",
   "about_team_title":"我们的团队",
-  "about_team_sub":"经验丰富的工程师与制造专家，详情待补充",
+  "about_team_sub":"深耕医疗器械模具与注塑领域的工程与制造专家",
   "about_dd_cases":"客户案例",
   "about_dd_team":"团队",
   "ft_about_cases":"客户案例",
