@@ -5,7 +5,7 @@
    ============================================================ */
 /* ═══════════ I18N SYSTEM (direct replacement) ═══════════ */
 
-/* ⚠️ 本字典由 HONDVO 后台「发布台」生成（2026-12-04T02:30:21.784Z）。
+/* ⚠️ 本字典由 HONDVO 后台「发布台」生成（2026-12-04T07:35:49.548Z）。
    如需修改文案请回到后台改 —— 直接编辑本文件会在下次发布时被覆盖。 */
 const I18N = {
 
@@ -205,8 +205,6 @@ const I18N = {
 
   "about_tech_title": {"en":"HONDVO Technology (Dongguan) Co., Ltd."},
 
-  "about_intro_lead": {"en":"Focused on the development of molds for medical consumables and medical devices"},
-  "about_intro_body": {"en":"HONDVO TECHNOLOGY CO., LTD. focuses on mold manufacturing for medical consumables, covering LSR (liquid silicon rubber)/overmolding precision molding, Class 100,000/Class 10,000 cleanroom injection molding and assembly, providing high-clean, high-precision manufacturing solutions for medical devices and laboratories. Relying on its sister company HONDVO TOOLING LIMITED, it has over 130 precision machining equipments and testing instruments, a team of more than 40 design, structure, development, and process engineers, and a 100,000-class cleanroom production line, capable of meeting the strict cleanliness and consistency requirements of medical consumables. HONDVO TECHNOLOGY CO., LTD. has passed the ISO13485 Medical Device Quality Management System certification and is steadily advancing on the path to ensuring product and service quality, safeguarding safety, and practicing green development."},
   "about_tech_desc": {"en":"HONDVO TECHNOLOGY CO., LTD. is a China-based company that was established in December 2021. It focuses on providing medical device and consumables companies with one-stop services for the design, manufacture, and cleanroom injection molding of medical-grade injection molds. With extensive industry experience, it can provide customers with various precision molds and precision injection molding."},
 
   "about_tech_focus": {"en":"We are currently focused on the medical device sector, with our main products including:"},
@@ -461,7 +459,6 @@ const I18N = {
 
   "ct_placeholder_desc": {"en":"Please describe your product requirements, technical specifications, expected quantities, etc."},
 
-  "search_short": {"en":"Search"},
   "search_placeholder": {"en":"Search products, services, qualifications…"},
 
   "search_aria_label": {"en":"Search keywords"},
@@ -576,7 +573,7 @@ const I18N = {
 
   "about_team_title": {"en":"Our Team"},
 
-  "about_team_sub": {"en":"Engineering and manufacturing specialists with deep experience in medical device tooling and molding","zh":"深耕医疗器械模具与注塑领域的工程与制造专家"},
+  "about_team_sub": {"en":"Engineering and manufacturing specialists with deep experience in medical device tooling and molding"},
 
   "about_dd_cases": {"en":"Case Studies"},
 
@@ -634,7 +631,7 @@ const I18N = {
 
   "team2_bio": {"en":"23 years of design experience; Master of Mechanical Engineering. Focused on high-precision, complex structural design, with deep expertise in two-shot molds and hot-runner system optimization, improving mold life and production efficiency through innovative design."},
 
-  "team3_name": {"en":"TBA","zh":"TBA"},
+  "team3_name": {"en":"TBA"},
 
   "team3_role": {"en":"Production Supervisor"},
 
@@ -1468,19 +1465,7 @@ const I18N = {
 
   "about_belief_title": {"en":"Vision, Mission & Spirit"},
 
-    "cta_a_title": {"en":"Have a part that needs a mold?"},
-  "cta_a_desc": {"en":"Send a 3D file or a 2D drawing. We review draft, gate, material and cleanroom requirements, then come back with a tooling and molding quote."},
-  "cta_a_btn1": {"en":"Send a Drawing"},
-  "cta_a_btn2": {"en":"See Capabilities"},
-  "cta_b_title": {"en":"Need the documents before you approve us?"},
-  "cta_b_desc": {"en":"ISO 13485 and ISO 9001 certificates, IQ/OQ/PQ validation reports and material certificates — request the compliance pack and we will send it the same working day."},
-  "cta_b_btn1": {"en":"Request Documents"},
-  "cta_b_btn2": {"en":"See Qualifications"},
-  "cta_c_title": {"en":"Still deciding? Ask a project engineer."},
-  "cta_c_desc": {"en":"Tell us the part, the annual volume and the standard it must meet. A project engineer replies within one working day."},
-  "cta_c_btn1": {"en":"Ask a Question"},
-  "cta_c_btn2": {"en":"Read the FAQ"},
-"home_cta_title": {"en":"Talk to a project engineer"},
+  "home_cta_title": {"en":"Talk to a project engineer"},
 
   "home_cta_desc": {"en":"Looking for a partner for your next program? Send us your drawing or sample — a project engineer replies within one working day."},
 
@@ -1492,7 +1477,37 @@ const I18N = {
 
   "home_band_title": {"en":"Molded and inspected inside ISO Class 8"},
 
-  "home_band_link": {"en":"View qualifications"}
+  "home_band_link": {"en":"View qualifications"},
+
+  "search_short": {"en":"Search"},
+
+  "cta_a_title": {"en":"Have a part that needs a mold?"},
+
+  "cta_a_desc": {"en":"Send a 3D file or a 2D drawing. We review draft, gate, material and cleanroom requirements, then come back with a tooling and molding quote."},
+
+  "cta_a_btn1": {"en":"Send a Drawing"},
+
+  "cta_a_btn2": {"en":"See Capabilities"},
+
+  "cta_b_title": {"en":"Need the documents before you approve us?"},
+
+  "cta_b_desc": {"en":"ISO 13485 and ISO 9001 certificates, IQ/OQ/PQ validation reports and material certificates — request the compliance pack and we will send it the same working day."},
+
+  "cta_b_btn1": {"en":"Request Documents"},
+
+  "cta_b_btn2": {"en":"See Qualifications"},
+
+  "cta_c_title": {"en":"Still deciding? Ask a project engineer."},
+
+  "cta_c_desc": {"en":"Tell us the part, the annual volume and the standard it must meet. A project engineer replies within one working day."},
+
+  "cta_c_btn1": {"en":"Ask a Question"},
+
+  "cta_c_btn2": {"en":"Read the FAQ"},
+
+  "about_intro_lead": {"en":"Focused on the development of molds for medical consumables and medical devices"},
+
+  "about_intro_body": {"en":"HONDVO TECHNOLOGY CO., LTD. focuses on mold manufacturing for medical consumables, covering LSR (liquid silicon rubber)/overmolding precision molding, Class 100,000/Class 10,000 cleanroom injection molding and assembly, providing high-clean, high-precision manufacturing solutions for medical devices and laboratories. Relying on its sister company HONDVO TOOLING LIMITED, it has over 130 precision machining equipments and testing instruments, a team of more than 40 design, structure, development, and process engineers, and a 100,000-class cleanroom production line, capable of meeting the strict cleanliness and consistency requirements of medical consumables. HONDVO TECHNOLOGY CO., LTD. has passed the ISO13485 Medical Device Quality Management System certification and is steadily advancing on the path to ensuring product and service quality, safeguarding safety, and practicing green development."}
 };
 
 /* ═══════════ SHARED FOOTER (injected into every .site-footer-mount) ═══════════ */
