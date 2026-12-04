@@ -1736,17 +1736,23 @@
 
         <div class="ci-row"><span data-lang-key="ct_hours_label" class="ci-label">Working Hours</span><span class="ci-val" data-lang-key="ct_hours_val">Mon - Fri 8:00 - 17:30</span></div>
       <!-- 谷歌地图（2026-12-04 市场部需求）：一张图同时标出模具公司与科技公司。
-           用 directions 形式的嵌入（saddr / daddr）—— 在没有 API key 的前提下，
-           这是唯一能在一张图上显示两个位置的做法；两点之间的连线就是路线。
-           ⚠️ 地址用中文串检索（Google 对中文地址的匹配比拼音准），hl 只影响界面语言。
-           ⚠️ 若以后拿到正式 key，应换成 Embed API 的 directions 模式以获得稳定配额。 -->
+           坐标由市场部提供（WGS84）：
+             A 弘欧模具（东莞）有限公司  22.774834, 113.739220
+             B 弘欧科技（东莞）有限公司  22.775268, 113.735361
+           ⚠️ 用 directions 形式（saddr/daddr + 坐标）而不是地址检索：
+              ① 无 API key 时这是唯一能在一张图上放两个标记的做法；
+              ② 坐标不经过地理编码，不存在"检索不到就落偏"的风险；
+              ③ 两点相距约 400m，嵌入会自动缩放到恰好框住两个点。
+           ⚠️ 市场部给的 <iframe .../maps/embed?pb=...> 是**无标记**的视图拷贝
+              （内部中心点与上面的坐标差 250–900m），故未采用。 -->
       <div class="ct-map">
         <iframe title="HONDVO locations on Google Maps" loading="lazy"
           referrerpolicy="no-referrer-when-downgrade" allowfullscreen
-          src="https://www.google.com/maps?saddr=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E4%B8%8A%E6%B2%99%E7%A4%BE%E5%8C%BA%E4%B8%AD%E5%8D%97%E4%B8%AD%E8%B7%AF%E5%8D%9A%E4%B8%9A%E5%B7%A5%E4%B8%9A%E5%9B%AD&amp;daddr=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E5%BB%BA%E5%AE%89%E8%B7%AF790%E5%8F%B7&amp;hl=en&amp;z=13&amp;output=embed"></iframe>
+          src="https://www.google.com/maps?saddr=22.774834,113.739220&amp;daddr=22.775268,113.735361&amp;dirflg=w&amp;hl=en&amp;output=embed"></iframe>
         <div class="ct-map-bar">
-          <span>2 locations &middot; Chang&rsquo;an, Dongguan</span>
-          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E4%B8%8A%E6%B2%99%E7%A4%BE%E5%8C%BA%E4%B8%AD%E5%8D%97%E4%B8%AD%E8%B7%AF%E5%8D%9A%E4%B8%9A%E5%B7%A5%E4%B8%9A%E5%9B%AD&amp;destination=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E5%BB%BA%E5%AE%89%E8%B7%AF790%E5%8F%B7" target="_blank" rel="noopener">Open in Google Maps &#8599;</a>
+          <span>A&nbsp;Tooling &middot; B&nbsp;Technology</span>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=22.774834,113.739220&amp;destination=22.775268,113.735361&amp;travelmode=walking"
+             target="_blank" rel="noopener">Open in Google Maps &#8599;</a>
         </div>
       </div>
 
