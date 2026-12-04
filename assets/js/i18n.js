@@ -1219,7 +1219,7 @@ const I18N = {
 
   "hnav_qual_discover": {"en":"Environment & Validation"},
 
-  "hnav_qual_discover_items": {"en":"Class 100,000 Cleanroom,IQ/OQ/PQ Validation System"},
+  "hnav_qual_discover_items": {"en":"ISO Class 8 Cleanroom,IQ/OQ/PQ Validation System","zh":"ISO 8 级洁净车间,IQ/OQ/PQ 验证体系"},
 
   "hnav_qual_manage": {"en":"Machining & Inspection Equipment"},
 
