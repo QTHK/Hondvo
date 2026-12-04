@@ -631,7 +631,7 @@ const I18N = {
 
   "team2_bio": {"en":"23 years of design experience; Master of Mechanical Engineering. Focused on high-precision, complex structural design, with deep expertise in two-shot molds and hot-runner system optimization, improving mold life and production efficiency through innovative design."},
 
-  "team3_name": {"en":"TBA"},
+  "team3_name": {"en":"TBA","zh":"TBA"},
 
   "team3_role": {"en":"Production Supervisor"},
 
