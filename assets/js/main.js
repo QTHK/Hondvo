@@ -4184,82 +4184,161 @@ document.addEventListener("hondvo:lang", function () {
   sync(0);
 })();
 
-/* ═══════════ 联系页地图（Leaflet + OpenStreetMap，2026-12-04）═══════════
-   为什么不用 Google Maps iframe：其 embed 在境内直连会返回
-   「www.google.com 关闭了连接」，用户在自己网络里看到的是一块报错图
-   （2026-12-04 实测截图）。OpenStreetMap 的瓦片在境内可达，且不需要 API key。
+/* ═══════════ 联系页地图（2026-12-04）═══════════════════════════════
+   目标：① 优先用 Google Maps（市场部要求，海外客户最熟）；
+        ② Google 在境内直连不通时不要留一张报错图 —— 探活失败自动回落 Leaflet + OSM；
+        ③ 图上固定显示公司信息卡（名称 + 地址），不依赖地图厂商是否渲染地名。
 
-   ⚠️ Leaflet 脚本与样式**内置**在 assets/vendor/leaflet/（145K + 15K），
-      不挂 CDN —— 国内 CDN 时通时不通，地图不能建在这种不确定性上。
-   ⚠️ 懒加载：只有滚动到地图附近才注入脚本并建图，首页/其它页不会白背这 160K。
-   ⚠️ 标记用 divIcon 自绘（白药丸 + 橙点）：名称必须显示在图上，
-      而 Leaflet 默认图标只有圆点。 */
+   ⚠️ **坐标系**：国内地图（高德 / 百度 / 微信位置）给的是 GCJ-02，"火星坐标"；
+      Google / OSM 用的是 WGS-84。同一组数字直接搬到另一套底图上会偏
+      500m 左右（本页实测：经度 531m、纬度 314m）。所以 markup 里存 GCJ，
+      渲染前统一换算成 WGS；需要改口径时只改一处的 convert 函数即可。
+   ⚠️ Leaflet 与 OSM 瓦片只作回落，脚本内置在 assets/vendor/leaflet/，不挂 CDN。 */
 (function () {
-  var els = [].slice.call(document.querySelectorAll('.ct-map-canvas'));
+  var els = [].slice.call(document.querySelectorAll('.ct-map-body'));
   if (!els.length) return;
 
-  var loading = false;
-  var queue = [];
-
-  function injectCss() {
-    if (document.getElementById('leaflet-css')) return;
-    var l = document.createElement('link');
-    l.id = 'leaflet-css';
-    l.rel = 'stylesheet';
-    l.href = 'assets/vendor/leaflet/leaflet.css';
-    document.head.appendChild(l);
+  /* ── GCJ-02 → WGS-84（国内坐标 → GPS 坐标） ── */
+  var PI = Math.PI, A = 6378245.0, EE = 0.00669342162296594323;
+  function tLat(x, y) {
+    var r = -100 + 2 * x + 3 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+    r += (20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2 / 3;
+    r += (20 * Math.sin(y * PI) + 40 * Math.sin(y / 3 * PI)) * 2 / 3;
+    r += (160 * Math.sin(y / 12 * PI) + 320 * Math.sin(y * PI / 30)) * 2 / 3;
+    return r;
+  }
+  function tLng(x, y) {
+    var r = 300 + x + 2 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+    r += (20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2 / 3;
+    r += (20 * Math.sin(x * PI) + 40 * Math.sin(x / 3 * PI)) * 2 / 3;
+    r += (150 * Math.sin(x / 12 * PI) + 300 * Math.sin(x / 30 * PI)) * 2 / 3;
+    return r;
+  }
+  function wgs2gcj(lng, lat) {
+    var dLat = tLat(lng - 105, lat - 35), dLng = tLng(lng - 105, lat - 35);
+    var rad = lat / 180 * PI, m = 1 - EE * Math.sin(rad) * Math.sin(rad), sm = Math.sqrt(m);
+    dLat = (dLat * 180) / ((A * (1 - EE)) / (m * sm) * PI);
+    dLng = (dLng * 180) / (A / sm * Math.cos(rad) * PI);
+    return [lng + dLng, lat + dLat];
+  }
+  function gcj2wgs(lng, lat) {
+    var w = [lng, lat];
+    for (var i = 0; i < 12; i++) {
+      var g = wgs2gcj(w[0], w[1]);
+      w[0] += lng - g[0];
+      w[1] += lat - g[1];
+    }
+    return w;
   }
 
-  function load(cb) {
+  /* ── Google 探活：no-cors 拿 favicon，2.5s 内没结果就判不可用 ── */
+  var googleState = null;
+  var googleWaiters = [];
+  function probeGoogle(cb) {
+    if (googleState !== null) { cb(googleState); return; }
+    googleWaiters.push(cb);
+    if (googleWaiters.length > 1) return;
+    var settled = false;
+    function done(ok) {
+      if (settled) return;
+      settled = true;
+      googleState = ok;
+      var list = googleWaiters.splice(0);
+      for (var i = 0; i < list.length; i++) list[i](ok);
+    }
+    var t = window.setTimeout(function () { done(false); }, 2500);
+    try {
+      fetch('https://www.google.com/favicon.ico', { mode: 'no-cors', cache: 'no-store' })
+        .then(function () { window.clearTimeout(t); done(true); })
+        .catch(function () { window.clearTimeout(t); done(false); });
+    } catch (e) { window.clearTimeout(t); done(false); }
+  }
+
+  function renderGoogle(el, lat, lng, label) {
+    if (el.getAttribute('data-rendered') === '1') return;
+    el.setAttribute('data-rendered', '1');
+    var lang = (document.documentElement.getAttribute('lang') || 'en').split('-')[0];
+    var f = document.createElement('iframe');
+    f.title = label + ' on Google Maps';
+    f.loading = 'lazy';
+    f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+    f.setAttribute('allowfullscreen', '');
+    f.src = 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=17&hl=' + lang + '&output=embed';
+    el.appendChild(f);
+  }
+
+  /* ── Leaflet 回落 ── */
+  var lfLoading = false, lfQueue = [];
+  function loadLeaflet(cb) {
     if (window.L) { cb(); return; }
-    queue.push(cb);
-    if (loading) return;
-    loading = true;
-    injectCss();
-    var s = document.createElement('script');
-    s.src = 'assets/vendor/leaflet/leaflet.js';
-    s.onload = function () {
-      var list = queue.splice(0);
-      for (var i = 0; i < list.length; i++) list[i]();
+    lfQueue.push(cb);
+    if (lfLoading) return;
+    lfLoading = true;
+    if (!document.getElementById('leaflet-css')) {
+      var l = document.createElement('link');
+      l.id = 'leaflet-css';
+      l.rel = 'stylesheet';
+      l.href = 'assets/vendor/leaflet/leaflet.css';
+      document.head.appendChild(l);
+    }
+    var sc = document.createElement('script');
+    sc.src = 'assets/vendor/leaflet/leaflet.js';
+    sc.onload = function () {
+      var q = lfQueue.splice(0);
+      for (var i = 0; i < q.length; i++) q[i]();
     };
-    s.onerror = function () { loading = false; };   /* 拿不到就保留淡网格占位 */
-    document.head.appendChild(s);
+    sc.onerror = function () { lfLoading = false; };
+    document.head.appendChild(sc);
+  }
+
+  function renderLeaflet(el, wlat, wlng, label) {
+    loadLeaflet(function () {
+      /* ⚠️ 用独立标记：build() 在发起探活前就写了 data-map-init，
+         这里若继续用它判重，回调永远直接 return（实测地图不出现）。 */
+      if (el.getAttribute('data-rendered') === '1') return;
+      el.setAttribute('data-rendered', '1');
+      var box = document.createElement('div');
+      box.style.cssText = 'position:absolute;inset:0';
+      el.insertBefore(box, el.firstChild);
+      var map = window.L.map(box, { scrollWheelZoom: false }).setView([wlat, wlng], 16);
+      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }).addTo(map);
+      var icon = window.L.divIcon({
+        className: 'ct-pin-wrap',
+        html: '<span class="ct-pin"><i></i>' + label + '</span><span class="ct-pin-dot"></span>',
+        iconSize: [0, 0], iconAnchor: [0, 0]
+      });
+      window.L.marker([wlat, wlng], { icon: icon, keyboard: false, title: label }).addTo(map);
+    });
   }
 
   function build(el) {
     if (el.getAttribute('data-map-init') === '1') return;
-    var lat = parseFloat(el.getAttribute('data-lat'));
-    var lng = parseFloat(el.getAttribute('data-lng'));
-    if (!isFinite(lat) || !isFinite(lng)) return;
     el.setAttribute('data-map-init', '1');
-
+    var glat = parseFloat(el.getAttribute('data-gcj-lat'));
+    var glng = parseFloat(el.getAttribute('data-gcj-lng'));
+    if (!isFinite(glat) || !isFinite(glng)) return;
+    var w = gcj2wgs(glng, glat);
+    var wlng = Math.round(w[0] * 1e6) / 1e6;
+    var wlat = Math.round(w[1] * 1e6) / 1e6;
     var label = el.getAttribute('data-label') || '';
-    var map = window.L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 16);
-
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(map);
-
-    var icon = window.L.divIcon({
-      className: 'ct-pin-wrap',
-      html: '<span class="ct-pin"><i></i>' + label + '</span><span class="ct-pin-dot"></span>',
-      iconSize: [0, 0],
-      iconAnchor: [0, 0]
+    el.setAttribute('data-wgs', wlat + ',' + wlng);
+    probeGoogle(function (ok) {
+      if (ok) renderGoogle(el, wlat, wlng, label);
+      else renderLeaflet(el, wlat, wlng, label);
     });
-    window.L.marker([lat, lng], { icon: icon, keyboard: false, title: label }).addTo(map);
   }
-
-  function boot(el) { load(function () { build(el); }); }
 
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (list) {
       for (var i = 0; i < list.length; i++) {
-        if (list[i].isIntersecting) { io.unobserve(list[i].target); boot(list[i].target); }
+        if (list[i].isIntersecting) { io.unobserve(list[i].target); build(list[i].target); }
       }
     }, { rootMargin: '300px' });
     for (var j = 0; j < els.length; j++) io.observe(els[j]);
   } else {
-    for (var k = 0; k < els.length; k++) boot(els[k]);
+    for (var k = 0; k < els.length; k++) build(els[k]);
   }
 })();
