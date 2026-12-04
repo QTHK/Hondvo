@@ -222,6 +222,49 @@
 <!-- ═══════════ NAV ═══════════ -->
 
 <nav class="hnav" id="nav" aria-label="Main navigation" data-aria-key="a11y_mainnav">
+
+  <!-- ── 第一段：顶部工具条（认证 + 联络 + 语言 + 搜索）──
+       第二期导航重构（三段式 header 的前两段；公告条缓一步）。
+       语言与搜索从 .hnav-tools 上移到这里，ID 全部保持不变，main.js 无需改动。 -->
+  <div class="hnav-util">
+    <div class="hnav-util-inner">
+
+      <div class="hnav-util-left">
+        <span class="hut-cert" data-lang-key="hero_desc">ISO 13485 / ISO 9001 certified</span>
+        <span class="hut-div" aria-hidden="true"></span>
+        <a class="hut-link" href="mailto:info@hondvotechnology.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.6 7 8.4 5.6L20.4 7"/></svg>
+          <span>info@hondvotechnology.com</span>
+        </a>
+        <a class="hut-link" href="tel:+8676981889275">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.9l1.4 3.8-2 1.4a11.4 11.4 0 0 0 5 5l1.4-2 3.8 1.4v2.9a2 2 0 0 1-2.2 2A16.3 16.3 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+          <span>+86 769 8188 9275</span>
+        </a>
+      </div>
+
+      <div class="hnav-util-right">
+        <div class="hnav-lang" id="hnav-lang">
+          <button class="hnav-lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
+            <span id="lang-label">EN</span>
+            <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 4 L5 7 L8 4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
+          </button>
+          <div class="hnav-lang-pop" id="lang-pop" role="menu"></div>
+        </div>
+
+        <!-- 搜索：工具条里收成 28px 圆钮，点击仍展开全宽搜索面板 -->
+        <div class="hnav-search" id="nav-search" role="search">
+          <button class="hnav-search-toggle" id="search-toggle" type="button" data-aria-key="search_aria_label" aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="15px" width="15px">
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#fff" d="M11.5 21C16.7467 21 21 16.7467 21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21Z"></path>
+              <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#fff" d="M22 22L20 20"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <div class="hnav-inner">
 
     <a href="#page-home" class="hnav-logo">
@@ -406,23 +449,7 @@
         </div>
       </a>
 
-      <div class="hnav-lang" id="hnav-lang">
-        <button class="hnav-lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">
-          <span id="lang-label">EN</span>
-          <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 4 L5 7 L8 4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>
-        </button>
-        <div class="hnav-lang-pop" id="lang-pop" role="menu"></div>
-      </div>
-
-      <!-- ===== 搜索框（方案 A·B：橙实底圆钮+白图标 → 点击展开全宽搜索面板 · 全文搜索跨页跳转） ===== -->
-      <div class="hnav-search" id="nav-search" role="search">
-        <button class="hnav-search-toggle" id="search-toggle" type="button" data-aria-key="search_aria_label" aria-expanded="false">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="22px" width="22px">
-            <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#fff" d="M11.5 21C16.7467 21 21 16.7467 21 11.5C21 6.25329 16.7467 2 11.5 2C6.25329 2 2 6.25329 2 11.5C2 16.7467 6.25329 21 11.5 21Z"></path>
-            <path stroke-linejoin="round" stroke-linecap="round" stroke-width="2" stroke="#fff" d="M22 22L20 20"></path>
-          </svg>
-        </button>
-      </div>
+      <!-- 语言选择与搜索已上移至顶部工具条（.hnav-util），此处不再重复 -->
 
       <!-- 全宽搜索面板（main.js 全文搜索：跨页索引+跳转） -->
       <div class="search-panel" id="search-panel" role="dialog" aria-label="Search">

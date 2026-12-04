@@ -3674,3 +3674,158 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   border-color: rgba(255,255,255,.22) !important;
   color: #fff !important;
 }
+
+/* ══ 43. 第二期：导航重构（SMC 三段式的前两段）════════════════════════════
+   段 1 = 顶部工具条 .hnav-util（认证行 + 联络 + 语言 + 搜索）
+   段 2 = 主导航行 .hnav-inner（logo / 菜单 / CTA），由「毛玻璃胶囊」改为整幅平铺
+   第三段公告条缓一步（需先有可维护的公告内容）。
+   高度：38 + 76 = 114px ⇒ 全站 .page 的顶部留白、抽屉、搜索面板一律改读 --nav-h。 */
+
+/* —— 外壳：去悬浮圆角与橙晕，改发丝线分隔 —— */
+.hnav{
+  background: #FFFFFF !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  border-bottom: 1px solid #E6EAEF !important;
+  box-shadow: none !important;
+}
+.hnav.scrolled{
+  box-shadow: 0 12px 32px -24px rgba(16,32,56,.55) !important;
+}
+
+/* —— 段 1：工具条 —— */
+.hnav .hnav-util{
+  height: 38px;
+  background: #F4F6F9;
+  border-bottom: 1px solid #E6EAEF;
+}
+.hnav .hnav-util-inner{
+  height: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+  padding: 0 28px;
+}
+.hnav .hnav-util-left{ display: flex; align-items: center; gap: 14px; min-width: 0; }
+.hnav .hut-cert{
+  font-size: 11px; font-weight: 600; letter-spacing: .10em; text-transform: uppercase;
+  color: #7C8794; white-space: nowrap;
+}
+.hnav .hut-div{ width: 1px; height: 12px; background: #D8DFE7; flex: 0 0 auto; }
+.hnav .hut-link{
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; color: #4E5B69; text-decoration: none; white-space: nowrap;
+  transition: color .18s ease;
+}
+.hnav .hut-link svg{
+  width: 13px; height: 13px; flex: 0 0 auto;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  opacity: .7;
+}
+.hnav .hut-link:hover{ color: #A34B10; }
+.hnav .hut-link:hover svg{ opacity: 1; }
+
+.hnav .hnav-util-right{ display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+
+/* 语言：工具条内收成极简文字胶囊（原 38px 白底描边钮在 38px 条里过重） */
+.hnav .hnav-util .hnav-lang{ height: 26px; }
+.hnav .hnav-util .hnav-lang-btn{
+  height: 26px; padding: 0 8px;
+  border: 1px solid transparent; border-radius: 6px; background: transparent;
+  font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #5B6472;
+}
+.hnav .hnav-util .hnav-lang-btn:hover{
+  background: rgba(16,32,56,.06); border-color: transparent; color: #1A1F2A;
+}
+.hnav .hnav-util .hnav-lang.open .hnav-lang-btn{
+  background: #FFFFFF; border-color: #D8DFE7; color: #A34B10;
+}
+.hnav .hnav-util .hnav-lang-btn svg{ width: 9px; height: 9px; }
+.hnav .hnav-util .hnav-lang-pop{ top: calc(100% + 8px); }
+
+/* 搜索：28px 橙圆钮（原 44px 会撑破工具条） */
+.hnav .hnav-util .hnav-search{
+  display: flex !important;
+  height: auto; margin-left: 0;
+}
+.hnav .hnav-util .hnav-search-toggle{
+  width: 28px; height: 28px; box-shadow: none;
+}
+.hnav .hnav-util .hnav-search-toggle:hover{
+  box-shadow: 0 6px 14px -8px rgba(197,87,26,.7);
+}
+
+/* —— 段 2：主导航行 —— */
+.hnav .hnav-inner{
+  height: 76px;
+  padding: 0 28px;
+  gap: 20px;
+  /* 原来 auto 1fr auto 会让菜单在「剩余空间」里居中 ⇒ 因右侧工具比 logo 宽，
+     整体偏左约 20px。改成 1fr auto 1fr，菜单以视口中线为基准。 */
+  grid-template-columns: 1fr auto 1fr;
+}
+.hnav .hnav-logo{ justify-self: start; }
+.hnav .hnav-tools{ justify-self: end; }
+/* 菜单：去掉毛玻璃胶囊底 / 橙晕 / 内衬，改为平铺文字 + 悬停下划线 */
+.hnav .hnav-menu{
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  gap: 2px !important;
+}
+.hnav .hnav-link{
+  padding: 10px 14px;
+  font-size: 14px; font-weight: 600;
+  color: #1A1F2A !important;
+  background: transparent !important;
+  border-radius: 8px;
+  transition: color .2s ease !important;
+}
+/* 下划线：从左侧展开，2px 品牌橙 */
+.hnav .hnav-link::after{
+  content: "";
+  position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px;
+  background: var(--brand, #D87830);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform .26s cubic-bezier(.22,1,.36,1);
+}
+.hnav .hnav-link:hover,
+.hnav .hnav-item.open .hnav-link{ color: #A34B10 !important; }
+.hnav .hnav-link:hover::after,
+.hnav .hnav-item.open .hnav-link::after{ transform: scaleX(1); }
+/* 文字两侧内距加大后，caret 与文字别贴太紧 */
+.hnav .hnav-link .caret{ margin-left: 2px; }
+
+/* 中屏（1181–1380）压字号，避免七项菜单横向溢出 */
+@media (max-width:1380px) and (min-width:1181px){
+  .hnav .hnav-inner{ padding: 0 18px; gap: 12px; }
+  .hnav .hnav-link{ padding: 9px 9px; font-size: 13px; }
+  .hnav .hnav-link::after{ left: 9px; right: 9px; }
+}
+
+/* —— 高度联动：全站页面顶部留白 / 抽屉 / 搜索面板 —— */
+.page{ padding-top: var(--nav-h, 114px) !important; }
+#page-home{ padding-top: 0 !important; }
+.hnav-drawer .sheet{ padding-top: calc(var(--nav-h, 114px) + 8px); }
+.search-panel{ max-height: calc(100vh - var(--nav-h, 114px)) !important; }
+
+/* —— 移动端 —— */
+@media (max-width:1180px){
+  .hnav .hnav-util{ height: 34px; }
+  .hnav .hnav-util-inner{ padding: 0 16px; }
+  /* 只留认证行：邮箱/电话剥成图标后没有文字托底，在窄条里像两个孤零零的符号 */
+  .hnav .hnav-util-left{ gap: 0; overflow: hidden; }
+  .hnav .hnav-util-left .hut-link,
+  .hnav .hnav-util-left .hut-div{ display: none; }
+  .hnav .hut-cert{
+    overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .hnav .hnav-inner{ height: 60px; padding: 0 16px; gap: 10px; }
+}
+@media (max-width:520px){
+  .hnav .hut-cert{ display: none; }  /* 极窄屏只留语言 + 搜索 */
+}
