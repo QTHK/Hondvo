@@ -1954,6 +1954,22 @@ document.addEventListener('DOMContentLoaded', function(){
       toggle.setAttribute('aria-expanded', box.classList.contains('open') ? 'true' : 'false');
     });
 
+    /* 2026-12-04：独立页（traceability.html）没有全文索引，它的搜索药丸跳到
+       index.html?search=1 —— 这里落地后自动把面板展开，用户点一下就能直接打字。
+       ⚠️ 判定读 index.html <head> 里预先落盘的 window.__hondvoOpenSearch：
+          i18n.js 的 switchLang 会把查询串 replaceState 成 `?lang=xx#hash`，
+          到这里 location.search 里的 search=1 已经没了。 */
+    try {
+      if (window.__hondvoOpenSearch) {
+        window.setTimeout(function(){
+          if (!box.classList.contains('open')) {
+            openSearch();
+            toggle.setAttribute('aria-expanded', 'true');
+          }
+        }, 300);
+      }
+    } catch (e) {}
+
     if (closeBtn) closeBtn.addEventListener('click', function(e){ e.stopPropagation(); closeSearch(); });
 
     input.addEventListener('focus', buildIndex);

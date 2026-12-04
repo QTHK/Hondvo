@@ -17,6 +17,10 @@
     var m = location.search.match(/[?\&]lang=([a-z]{2})/);
     var l = (m && m[1]) || sessionStorage.getItem('hondvo_lang') || 'en';
     if (/^(zh|en|de|ru|fr|ja|ko|es)$/.test(l)) document.documentElement.setAttribute('lang', l);
+    /* 2026-12-04：独立页（traceability.html）的搜索药丸跳到 ?search=1 让搜索面板自动展开。
+       ⚠️ 必须在这里先落盘：i18n.js 的 switchLang 会 replaceState 成 `?lang=xx#hash`，
+          把其它查询参数整个丢掉，等到 main.js 再读 location.search 就已经没了。 */
+    window.__hondvoOpenSearch = /[?&]search(=1)?(&|$)/.test(location.search);
   } catch (e) {}
 })();
 </script>
@@ -1731,25 +1735,20 @@
         <div class="ci-row"><span data-lang-key="ct_email_label" class="ci-label">Email</span><span class="ci-val">info@hondvotechnology.com</span></div>
 
         <div class="ci-row"><span data-lang-key="ct_hours_label" class="ci-label">Working Hours</span><span class="ci-val" data-lang-key="ct_hours_val">Mon - Fri 8:00 - 17:30</span></div>
-      <!-- 谷歌地图（2026-12-04 市场部需求）：地址卡下方嵌入公司位置。
-           ⚠️ 用 <details> 做「点击载入」，不自动拉 iframe ——
-              Google 在境内直连不通，自动载入会是一块空白/报错页，
-              而本站访客以海外为主，点一次即可见真图；无 JS 依赖。 -->
-      <details class="ct-map">
-        <summary class="ct-map-poster">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <strong>Hondvo Technology &middot; Chang'an, Dongguan</strong>
-          <span>Click to load Google Maps</span>
-        </summary>
-        <iframe title="HONDVO on Google Maps"
-          src="https://www.google.com/maps?q=HONDVO%20Technology%20(Dongguan)%20Co.%2C%20Ltd.%2C%20790%20Chang%27an%20Jian%27an%20Road%2C%20Chang%27an%2C%20Dongguan%2C%20Guangdong%2C%20China&amp;hl=en&amp;z=15&amp;output=embed"
-          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <!-- 谷歌地图（2026-12-04 市场部需求）：一张图同时标出模具公司与科技公司。
+           用 directions 形式的嵌入（saddr / daddr）—— 在没有 API key 的前提下，
+           这是唯一能在一张图上显示两个位置的做法；两点之间的连线就是路线。
+           ⚠️ 地址用中文串检索（Google 对中文地址的匹配比拼音准），hl 只影响界面语言。
+           ⚠️ 若以后拿到正式 key，应换成 Embed API 的 directions 模式以获得稳定配额。 -->
+      <div class="ct-map">
+        <iframe title="HONDVO locations on Google Maps" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+          src="https://www.google.com/maps?saddr=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E4%B8%8A%E6%B2%99%E7%A4%BE%E5%8C%BA%E4%B8%AD%E5%8D%97%E4%B8%AD%E8%B7%AF%E5%8D%9A%E4%B8%9A%E5%B7%A5%E4%B8%9A%E5%9B%AD&amp;daddr=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E5%BB%BA%E5%AE%89%E8%B7%AF790%E5%8F%B7&amp;hl=en&amp;z=13&amp;output=embed"></iframe>
         <div class="ct-map-bar">
-          <span>Hondvo Technology &middot; Chang'an, Dongguan, Guangdong</span>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=HONDVO%20Technology%20(Dongguan)%20Co.%2C%20Ltd.%2C%20790%20Chang%27an%20Jian%27an%20Road%2C%20Chang%27an%2C%20Dongguan%2C%20Guangdong%2C%20China"
-             target="_blank" rel="noopener">Open in Google Maps &#8599;</a>
+          <span>2 locations &middot; Chang&rsquo;an, Dongguan</span>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E4%B8%8A%E6%B2%99%E7%A4%BE%E5%8C%BA%E4%B8%AD%E5%8D%97%E4%B8%AD%E8%B7%AF%E5%8D%9A%E4%B8%9A%E5%B7%A5%E4%B8%9A%E5%9B%AD&amp;destination=%E4%B8%AD%E5%9B%BD%E5%B9%BF%E4%B8%9C%E7%9C%81%E4%B8%9C%E8%8E%9E%E5%B8%82%E9%95%BF%E5%AE%89%E9%95%87%E5%BB%BA%E5%AE%89%E8%B7%AF790%E5%8F%B7" target="_blank" rel="noopener">Open in Google Maps &#8599;</a>
         </div>
-      </details>
+      </div>
 
       </div>
 

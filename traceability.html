@@ -20,9 +20,14 @@
   }
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
-    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    /* 与主站同底色：页头那层 #00ADE4 淡蓝要落在 #F3F3F3 上才不会出现一道色阶 */
+    background:#F3F3F3; color:var(--ink); -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:1240px;margin:0 auto;padding:72px 40px 80px;position:relative;}
+  /* 正文做成白卡：主站内页都是「浅灰底 + 白卡」的语言，这里跟着走才对得上 */
+  .wrap{
+    max-width:1180px; margin:24px auto 48px; padding:64px 56px 72px;
+    background:#fff; border-radius:24px; position:relative;
+  }
 
   /* ---------- 语言切换 ---------- */
   .lang{position:absolute;top:54px;right:40px;z-index:20;}
@@ -104,8 +109,11 @@
     .trace{grid-template-columns:1fr;gap:32px;}
     .lang{position:static;margin-bottom:24px;}
   }
+  @media (max-width:900px){
+    .wrap{margin:12px; padding:44px 26px 52px; border-radius:18px;}
+  }
   @media (max-width:640px){
-    .wrap{padding:44px 22px 56px;}
+    .wrap{padding:36px 20px 44px;}
     h1{font-size:24px;}
     .flow{grid-template-columns:1fr;}
     .step{padding:22px 0;border-bottom:1px solid var(--line);}
@@ -119,7 +127,14 @@
      发丝线 #E7EAEE、菜单 13.5px 全大写、橙色 CTA 药丸。
      左侧保留“返回入口”链接（原来 fixed 在左上角，压住标题；现在并进工具条）。
      ⚠️ 菜单项与返回文案都由本页自己的 NAV 字典出（8 语），不走 i18n.js。 */
-  .tx-head{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);}
+  .tx-head{
+    position:sticky;top:0;z-index:60;
+    /* 与主站 .hnav 同底色：浅灰底 + 一层 13% 的 #00ADE4 淡蓝向下淡出
+       （用户看到的"整页渐变"其实就是这一层，SMC 也是这么做的） */
+    background:#F3F3F3;
+    background-image:linear-gradient(rgba(0,173,228,.13), rgba(0,173,228,0));
+    border-bottom:0;
+  }
   .tx-util{background:#F4F6F9;border-bottom:1px solid var(--line);}
   .tx-wrap{
     width:min(calc(100% - 2 * clamp(12px,2.8vw,40px)),1380px);
@@ -133,13 +148,31 @@
     text-decoration:none;letter-spacing:.02em;white-space:nowrap;
   }
   .tx-back:hover{color:var(--brand);}
-  .tx-util-right{display:flex;align-items:center;gap:18px;margin-left:auto;}
-  .tx-cert,.tx-mail{
+  .tx-util-right{display:flex;align-items:center;gap:16px;margin-left:auto;}
+  .tx-cert,.tx-mail,.tx-tel{
     font-size:11.5px;letter-spacing:.08em;color:var(--mute);
     text-decoration:none;white-space:nowrap;
   }
   .tx-cert{text-transform:uppercase;}
-  .tx-mail:hover{color:var(--brand);}
+  .tx-mail:hover,.tx-tel:hover{color:var(--brand);}
+
+  /* 搜索药丸：与主站 .hnav-search-pill 同尺寸（200×28、圆角 999、放大镜在右） */
+  .tx-search{
+    display:inline-flex;align-items:center;justify-content:space-between;gap:8px;
+    width:200px;height:28px;padding:0 3px 0 13px;
+    background:#fff;border-radius:999px;text-decoration:none;
+    font-size:12.5px;color:#98A2AE;
+    transition:box-shadow .2s ease,color .2s ease;
+  }
+  .tx-search:hover{color:#6B7785;box-shadow:0 4px 14px -8px rgba(16,32,56,.55);}
+  .tx-search .tx-sp-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tx-search .tx-sp-ico{
+    width:24px;height:24px;flex:0 0 auto;display:grid;place-items:center;color:#005482;
+  }
+  .tx-search .tx-sp-ico svg{
+    width:15px;height:15px;stroke:currentColor;fill:none;
+    stroke-width:1.9;stroke-linecap:round;
+  }
 
   .tx-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--brand);}
   .tx-logo img{height:50px;width:auto;display:block;}
@@ -190,7 +223,12 @@
   @media (max-width:1180px){
     .tx-menu{display:none;}
     .tx-burger{display:flex;}
-    .tx-util-right .tx-cert,.tx-util-right .tx-mail{display:none;}
+    /* 与主站同口径：窄屏工具条只留「返回 + 语言 + 搜索」，认证行/邮箱/电话全部收起，
+       否则 390 宽下会挤成一条、搜索药丸直接被裁掉 */
+    .tx-cert,.tx-mail,.tx-tel{display:none;}
+    .tx-util-right{gap:10px;}
+    .tx-search{width:28px;height:28px;padding:0;justify-content:center;}
+    .tx-search .tx-sp-label{display:none;}
     .tx-nav .tx-wrap{height:72px;gap:12px;}
     .tx-logo img{height:38px;}
     .tx-logo span{font-size:22px;}
@@ -217,8 +255,9 @@
       <a class="tx-back" id="txBack" href="index.html#page-qualifications">&larr; <span id="txBackTxt">Qualifications</span></a>
 
       <div class="tx-util-right">
-        <span class="tx-cert">ISO 13485 / ISO 9001 CERTIFIED</span>
+        <span class="tx-cert" id="txCert">ISO 13485 / ISO 9001 CERTIFIED</span>
         <a class="tx-mail" href="mailto:info@hondvotechnology.com">info@hondvotechnology.com</a>
+        <a class="tx-tel" href="tel:+8676981889275">+86 769 8188 9275</a>
 
         <!-- 语言切换 -->
         <div class="lang" id="lang">
@@ -229,6 +268,14 @@
           </button>
           <div class="lang-menu" id="langMenu"></div>
         </div>
+
+        <!-- 搜索：本页没有全文索引，跳到首页并自动展开搜索面板（index.html 读 ?search=1） -->
+        <a class="tx-search" href="index.html?search=1#page-home" aria-label="Search">
+          <span class="tx-sp-label" id="txSearchLabel">Search</span>
+          <span class="tx-sp-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.9"/><path d="M15.8 15.8 20.4 20.4"/></svg>
+          </span>
+        </a>
       </div>
 
     </div>
@@ -467,14 +514,14 @@ const LANGS = [
    取值与官网 index.html 导航一致（hnav_nav_* 的 8 语），避免同一站在两处
    出现两套叫法（例如 en 是 Products 不是 Products & Services）。 */
 const NAV = {
-  en:{home:"Home",products:"Products",mold:"Mold Center",qual:"Qualifications",about:"About Us",news:"News",contact:"Contact",faq:"FAQ",cta:"Contact Us",back:"Qualifications"},
-  zh:{home:"首页",products:"产品",mold:"模具中心",qual:"资质实力",about:"关于我们",news:"新闻动态",contact:"联系我们",faq:"常见问题",cta:"联系我们",back:"资质实力"},
-  ja:{home:"ホーム",products:"製品",mold:"金型センター",qual:"資格・認証",about:"会社概要",news:"ニュース",contact:"お問い合わせ",faq:"よくある質問",cta:"お問い合わせ",back:"資格・認証"},
-  ko:{home:"홈",products:"제품",mold:"금형센터",qual:"자격 · 인증",about:"회사 소개",news:"뉴스",contact:"문의",faq:"자주 묻는 질문",cta:"문의하기",back:"자격 · 인증"},
-  de:{home:"Start",products:"Produkte",mold:"Formen",qual:"Zertifikate",about:"Über uns",news:"News",contact:"Kontakt",faq:"FAQ",cta:"Kontakt",back:"Zertifikate"},
-  fr:{home:"Accueil",products:"Produits",mold:"Moules",qual:"Qualifications",about:"À propos",news:"Actualités",contact:"Contact",faq:"FAQ",cta:"Nous contacter",back:"Qualifications"},
-  es:{home:"Inicio",products:"Productos",mold:"Moldes",qual:"Cualificaciones",about:"Nosotros",news:"Noticias",contact:"Contacto",faq:"FAQ",cta:"Contáctenos",back:"Cualificaciones"},
-  ru:{home:"Главная",products:"Продукция",mold:"Пресс-формы",qual:"Сертификаты",about:"О нас",news:"Новости",contact:"Контакты",faq:"FAQ",cta:"Связаться с нами",back:"Сертификаты"}
+  en:{home:"Home",products:"Products",mold:"Mold Center",qual:"Qualifications",about:"About Us",news:"News",contact:"Contact",faq:"FAQ",cta:"Contact Us",back:"Qualifications",cert:"ISO 13485 / ISO 9001 CERTIFIED",search:"Search"},
+  zh:{home:"首页",products:"产品",mold:"模具中心",qual:"资质实力",about:"关于我们",news:"新闻动态",contact:"联系我们",faq:"常见问题",cta:"联系我们",back:"资质实力",cert:"通过 ISO 13485 / ISO 9001 认证",search:"搜索"},
+  ja:{home:"ホーム",products:"製品",mold:"金型センター",qual:"資格・認証",about:"会社概要",news:"ニュース",contact:"お問い合わせ",faq:"よくある質問",cta:"お問い合わせ",back:"資格・認証",cert:"ISO 13485 / ISO 9001 認証取得",search:"検索"},
+  ko:{home:"홈",products:"제품",mold:"금형센터",qual:"자격 · 인증",about:"회사 소개",news:"뉴스",contact:"문의",faq:"자주 묻는 질문",cta:"문의하기",back:"자격 · 인증",cert:"ISO 13485 / ISO 9001 인증",search:"검색"},
+  de:{home:"Start",products:"Produkte",mold:"Formen",qual:"Zertifikate",about:"Über uns",news:"News",contact:"Kontakt",faq:"FAQ",cta:"Kontakt",back:"Zertifikate",cert:"ISO 13485 / ISO 9001 zertifiziert",search:"Suche"},
+  fr:{home:"Accueil",products:"Produits",mold:"Moules",qual:"Qualifications",about:"À propos",news:"Actualités",contact:"Contact",faq:"FAQ",cta:"Nous contacter",back:"Qualifications",cert:"Certifié ISO 13485 / ISO 9001",search:"Rechercher"},
+  es:{home:"Inicio",products:"Productos",mold:"Moldes",qual:"Cualificaciones",about:"Nosotros",news:"Noticias",contact:"Contacto",faq:"FAQ",cta:"Contáctenos",back:"Cualificaciones",cert:"Certificado ISO 13485 / ISO 9001",search:"Buscar"},
+  ru:{home:"Главная",products:"Продукция",mold:"Пресс-формы",qual:"Сертификаты",about:"О нас",news:"Новости",contact:"Контакты",faq:"FAQ",cta:"Связаться с нами",back:"Сертификаты",cert:"Сертифицировано ISO 13485 / ISO 9001",search:"Поиск"}
 };
 
 const NAVITEMS = [
@@ -495,6 +542,11 @@ function renderNav(c){
   if (cta) cta.textContent = d.cta;
   const back = document.getElementById("txBackTxt");
   if (back) back.textContent = d.back;
+  /* 工具条右侧的认证行与搜索药丸也随语言走（与主站 hnav_util 的取值一致） */
+  const cert = document.getElementById("txCert");
+  if (cert) cert.textContent = d.cert;
+  const sp = document.getElementById("txSearchLabel");
+  if (sp) sp.textContent = d.search;
   /* 本页由“资质实力 → 体系追溯”进入，导航里高亮那一项 */
   document.querySelectorAll("#txMenu a,#txDrawer a").forEach(function(a){
     a.classList.toggle("on", a.getAttribute("data-k") === "qual");
