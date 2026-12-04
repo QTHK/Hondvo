@@ -24,7 +24,7 @@
     {
       "id": 9,
       "type": "case",
-      "slug": "microfluidic-chip-mass-production",
+      "slug": "ivd-disposable-pipette-tips",
       "sort": 9,
       "meta": {
         "industry": "IVD"
@@ -33,18 +33,24 @@
       "updatedAt": "2026-10-14 03:54:20",
       "texts": {
         "en": {
-          "challenge": "Case details to be added",
+          "challenge": "",
           "industry": "IVD",
-          "result": "Key outcomes to be added",
-          "solution": "Delivery approach to be added",
-          "title": "Microfluidic Chip Mass Production"
+          "result": "",
+          "solution": "",
+          "title": "IVD Disposable Pipette Tips",
+          "oneline": "We developed and mass-produced multi-cavity, ultra-precision disposable pipette tip molds for global IVD in-vitro diagnostics customers, achieving ±0.002 mm precision with stable cleanroom production.",
+          "advantages": "<strong>Ultra-Precision Dimensional Control</strong><br>High-precision mold design combined with mature injection molding processes keeps critical taper and interface dimensions within ±0.002 mm, ensuring a perfect fit with mainstream pipettors. This guarantees reliable sealing, eliminates leakage and looseness, and ensures accurate pipetting volumes with excellent batch-to-batch consistency.<br><br><strong>Multi-Cavity High-Volume Production</strong><br>Our symmetrical multi-cavity layouts, independent cooling channels, and stable clamping structures maximize cycle efficiency while minimizing thin-wall deformation and flash. This enables high-volume supply and cost-effective manufacturing to meet the demands of IVD mass production.<br><br><strong>Clean, Contamination-Free Process</strong><br>Medical-grade mold steel with multi-stage mirror polishing creates smooth internal surfaces that reduce sample residue. Our process supports ISO Class 8 cleanroom production and biocompatibility requirements, minimizing assay errors and helping customers pass FDA/CE registrations.",
+          "specs": "Part Name: Pipette Tips<br>Cavity configuration: 1×16<br>Product size: 52×Φ6.8mm<br>Material: PP Purell HP501H<br>Mold size: 400×400×260 mm<br>Injection system: hot runner to cold runner<br>Gate Type: subgate<br>Steel: ASSAB S136 HRC48-52<br>Mold life: 5 million shots<br>Surface Finish: high polish"
         },
         "zh": {
-          "challenge": "（案例详情整理中，敬请期待）",
+          "challenge": "",
           "industry": "体外诊断",
-          "result": "（关键成效整理中，敬请期待）",
-          "solution": "（交付方案整理中，敬请期待）",
-          "title": "微流控芯片量产"
+          "result": "",
+          "solution": "",
+          "title": "IVD 一次性移液吸头",
+          "oneline": "为全球IVD体外诊断客户开发并量产多腔超精密一次性移液吸头模具，实现±0.002mm级精度与洁净室稳定量产。",
+          "advantages": "<strong>超精密尺寸控制</strong><br>高精度模具与成熟注塑工艺，关键锥度、接口尺寸控制在±0.002mm内，确保吸头与主流移液器完美匹配，密封可靠、杜绝漏气与松脱，保障移液体积准确性和批次间高度一致性。<br><br><strong>多腔高效量产能力</strong><br>对称多排多腔布局设计，配合独立冷却通道与稳定锁模结构，单次成型效率高，有效抑制薄壁变形与飞边，满足IVD大批量供货与成本控制需求。<br><br><strong>洁净无污染工艺</strong><br>采用医用级模具钢与多级镜面抛光，内壁光滑减少样品残留，可满足ISO Class 8洁净室生产及生物相容性要求，降低实验误差风险，助力客户通过FDA/CE等注册认证。",
+          "specs": "Part Name: Pipette Tips<br>Cavity configuration: 1×16<br>Product size: 52×Φ6.8mm<br>Material: PP Purell HP501H<br>Mold size: 400×400×260 mm<br>Injection system: hot runner to cold runner<br>Gate Type: subgate<br>Steel: ASSAB S136 HRC48-52<br>Mold life: 5 million shots<br>Surface Finish: high polish"
         },
         "de": {
           "challenge": "Fallstudie folgt",
@@ -93,27 +99,33 @@
     {
       "id": 10,
       "type": "case",
-      "slug": "precision-molding-of-prefilled-syringe-components",
+      "slug": "64-cavity-neomed-components",
       "sort": 8,
       "meta": {
-        "industry": "Drug Delivery"
+        "industry": "Medical Consumables"
       },
       "publishedAt": "2026-10-14 03:54:20",
       "updatedAt": "2026-10-14 03:54:20",
       "texts": {
         "en": {
-          "challenge": "Case details to be added",
-          "industry": "Drug Delivery",
-          "result": "Key outcomes to be added",
-          "solution": "Delivery approach to be added",
-          "title": "Precision Molding of Prefilled Syringe Components"
+          "challenge": "",
+          "industry": "Medical Consumables",
+          "result": "",
+          "solution": "",
+          "title": "64Cavity Neomed Components",
+          "oneline": "Mold solution + cleanroom molding — representative case; details generalized to protect customer confidentiality",
+          "advantages": "",
+          "specs": "<strong>MOLD SOLUTION 模具方案</strong><br>Application: molded components for Neomed cap systems<br>Resin: medical-grade PP<br>Cavity: up to 64, full hot-runner valve-gate system<br>Mold steel: S136 stainless, HRC 48–52<br>Critical-dimension tolerance: ±0.01 mm<br>Per-cavity SPC monitoring<br>Cavity-number laser traceability<br>Mold working life: up to 5 million shots<br><br><strong>CLEANROOM MOLDING 洁净注塑</strong><br>Molded in ISO Class 8 cleanroom<br>Critical components produced on ISO Class 8 line<br>Particle-controlled handling of as-molded parts<br>Validation: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Full traceability: resin lot → cavity → shipped carton<br>Operating ISO 13485 site"
         },
         "zh": {
-          "challenge": "（案例详情整理中，敬请期待）",
-          "industry": "给药装置",
-          "result": "（关键成效整理中，敬请期待）",
-          "solution": "（交付方案整理中，敬请期待）",
-          "title": "预灌封注射器组件精密注塑"
+          "challenge": "",
+          "industry": "医疗耗材",
+          "result": "",
+          "solution": "",
+          "title": "64 腔 Neomed 瓶盖组件",
+          "oneline": "模具方案 + 洁净注塑 —— 代表性案例，细节已做泛化处理以保护客户信息",
+          "advantages": "",
+          "specs": "<strong>MOLD SOLUTION 模具方案</strong><br>应用：Neomed 瓶盖系统注塑组件<br>材料：医用级 PP<br>腔数：最多 64 腔，全热流道针阀系统<br>模具钢：S136 不锈钢，HRC 48–52<br>关键尺寸公差：±0.01 mm<br>逐腔 SPC 监控<br>腔号激光追溯<br>模具寿命：最高 500 万模次<br><br><strong>CLEANROOM MOLDING 洁净注塑</strong><br>在 ISO 8 级洁净车间成型<br>关键部件在 ISO 8 级生产线生产<br>成型件颗粒受控搬运<br>验证：逐腔 FAIR → IQ/OQ/PQ → PPAP Level 3（PSW）<br>全程可追溯：原料批 → 型腔 → 出货箱<br>ISO 13485 体系运行"
         },
         "de": {
           "challenge": "Fallstudie folgt",
@@ -171,18 +183,24 @@
       "updatedAt": "2026-10-14 03:54:20",
       "texts": {
         "en": {
-          "challenge": "Case details to be added",
+          "challenge": "",
           "industry": "Surgical Instruments",
-          "result": "Key outcomes to be added",
-          "solution": "Delivery approach to be added",
-          "title": "Disposable Trocar Structural Components"
+          "result": "",
+          "solution": "",
+          "title": "Disposable Trocar Structural Components",
+          "oneline": "For disposable medical trocar structural components, we leveraged 3D tolerance chain analysis and assembly process optimization to raise first-pass assembly yield to over 99%, significantly reducing clinical leakage and operational failure risks.",
+          "specs": "",
+          "advantages": "<strong>Precise 3D Tolerance Chain Analysis</strong><br>We apply professional tolerance analysis software to evaluate the sensitivity and contribution of critical dimension chains — including the trocar blade, sealing membrane, and outer cannula. Potential extreme tolerance stack-up risks are identified at the design stage, reducing mold rework cycles and shortening development lead time.<br><br><strong>Significantly Improved Assembly Yield</strong><br>Through tolerance reallocation and assembly process validation, we raised the statistical pass rate of critical clearance dimension chains from ~89% initially to over 99%. This ensures consistent sealing and trocar assembly, reducing leakage and jamming risks during clinical use.<br><br><strong>Regulatory Compliance &amp; Risk Mitigation</strong><br>Our design process aligns with FDA QSR 21 CFR 820 requirements from the start, ensuring product safety and predictability. Digital prototyping verification reduces trial-production losses, delivering high-reliability, cost-effective mass-production solutions for disposable minimally invasive surgery device customers."
         },
         "zh": {
-          "challenge": "（案例详情整理中，敬请期待）",
+          "challenge": "",
           "industry": "手术器械",
-          "result": "（关键成效整理中，敬请期待）",
-          "solution": "（交付方案整理中，敬请期待）",
-          "title": "一次性穿刺器结构件交付"
+          "result": "",
+          "solution": "",
+          "title": "一次性穿刺器结构件交付",
+          "oneline": "针对一次性医疗穿刺器结构件，通过三维公差链分析与装配工艺优化，将装配一次良率提升至99%以上，大幅降低临床泄漏与操作失效风险。",
+          "specs": "",
+          "advantages": "<strong>三维公差链精准分析</strong><br>导入专业公差分析软件，对穿刺器刃口、密封膜、外套管等关键尺寸链进行敏感度与贡献度分析，在设计阶段提前识别极端公差叠加风险，减少后期修模次数，缩短开发周期。<br><br><strong>装配良率显著提升</strong><br>通过公差再分配与装配工艺验证，将关键间隙尺寸链的统计合格率从初始约89%提升至99%以上，确保密封件与穿刺组件装配一致性，降低临床使用中的漏气、卡滞等失效风险。<br><br><strong>法规合规与风险前置</strong><br>在设计阶段即满足FDA QSR 21 CFR 820等法规要求，实现产品安全性与可预测性，通过数字化样机验证减少试产损耗，为一次性微创外科耗材客户提供高可靠性、高性价比的量产方案。"
         },
         "de": {
           "challenge": "Fallstudie folgt",

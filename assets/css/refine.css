@@ -1,0 +1,3625 @@
+/* ══════════════════════════════════════════════════════════════════════
+   HONDVO · refine.css — 2026-12-03 全站视觉“去卡片化”与版式重构
+   ──────────────────────────────────────────────────────────────────────
+   问题：前一版每个模块都是「白底 + 圆角 18–24px + 大投影 + 彩色胶囊标签」，
+        模块一多就变成连续卡片堆叠，观感廉价、层级扁平。
+
+   方向（对标美国医疗制造企业站的克制表达）：
+     · 结构署名靠**发丝线 + 留白 + 字号层级**，不靠盒子和阴影
+     · 圆角收到 0–2px，投影只留给浮层（导航、弹窗、灯箱）
+     · 品牌橙只做「小面积信号」：上标、细线、当前项、箭标；不做整块底色
+     · 正文 15–16px / 行高 1.9，标题 600 字重、负字距，靠体量而非加粗取势
+
+   ⚠️ 本文件必须**最后加载**（在 pages.css / home-dyn.css 之后），
+      它用同等或更高特异性覆盖既有规则，不改原文件，便于整体回滚。
+   ⚠️ 只覆盖“外观”，不动 DOM 契约：.flow-block / .fb-stage / .prod-tab-btn /
+      .mqc / .mflow-step / .mold-kpi 等类名与结构保持原样，JS 照常工作。
+   ══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --rf-ink: #101A24;
+  --rf-body: #56616D;
+  --rf-muted: #8B949F;
+  --rf-line: #E7EAEE;
+  --rf-line-strong: #D8DEE5;
+  --rf-bg: #FFFFFF;
+  --rf-bg-soft: #FAFBFC;
+  --rf-brand: #C4671F;
+  --rf-brand-line: #D87830;
+  --rf-max: 1180px;
+  --rf-gap: clamp(64px, 7.5vw, 112px);
+}
+
+/* ══ 0. 字体：Karla（自托管，与 smcltd.com 同款）══════════════════════
+   来源 Google Fonts v33，已下载到 assets/fonts/（latin 24KB + latin-ext 12KB）。
+   可变字重 400–700 共用同一切片，`font-weight: 400 700` 声明一次即可。
+   ⚠️ 自托管而非引 Google CDN：国内访问 fonts.googleapis.com 会被阻断，
+      一断就是数秒白屏，比字体本身的影响大得多。
+   ⚠️ 中文无合字形，落到系统字体（雅黑/苹方/思源）。 */
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/karla-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+                 U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+                 U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Karla';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/karla-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+                 U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+                 U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  --rf-font: 'Karla', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+             'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', sans-serif;
+}
+html, body, input, select, textarea, button { font-family: var(--rf-font) !important; }
+body *:not(svg):not(svg *) { font-family: var(--rf-font); }
+
+/* ── 1. 页头：去掉放射状品牌渐变，改为纯净白 + 底部发丝线 ───────────── */
+.inner-hero:not(.mold-hero-video)::before { background: none !important; }
+.inner-hero:not(.mold-hero-video) {
+  /* 内页统一白底：灰底只给首页（--rf-bg 已改为 #F3F3F3，直接引用会让
+     内页 hero 变灰、与下方白色正文形成一条突兀的色带）。 */
+  background: #FFFFFF !important;
+  padding: clamp(64px, 7vw, 104px) clamp(24px, 5vw, 80px) clamp(40px, 4.5vw, 64px) !important;
+  border-bottom: 1px solid var(--rf-line);
+}
+.inner-hero:not(.mold-hero-video) h1 {
+  font-weight: 600 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.18 !important;
+  color: var(--rf-ink) !important;
+  font-size: clamp(30px, 3.6vw, 46px) !important;
+}
+.inner-hero:not(.mold-hero-video) p {
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  color: var(--rf-body) !important;
+  margin-top: 14px !important;
+  letter-spacing: 0 !important;
+  max-width: 640px;
+}
+.prod-hero, .inner-hero:not(.mold-hero-video) { text-align: left; }
+.inner-hero:not(.prod-hero) h1, .inner-hero:not(.prod-hero) p { margin-left: auto; margin-right: auto; }
+
+/* ── 2. 区块标题：细线替代粗彩条，字号/字距收紧 ─────────────────────── */
+.sec-header { padding: clamp(56px, 6vw, 96px) 24px 8px !important; }
+.sec-header h2 {
+  font-weight: 600 !important;
+  letter-spacing: -.02em !important;
+  color: var(--rf-ink) !important;
+  line-height: 1.3;
+}
+.sec-header .line {
+  width: 34px !important;
+  height: 1px !important;
+  border-radius: 0 !important;
+  background: var(--rf-brand-line) !important;
+  margin: 16px auto 0;
+  opacity: .9;
+}
+.sec-header p {
+  color: var(--rf-body) !important;
+  line-height: 1.85 !important;
+  margin-top: 14px !important;
+  max-width: 660px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* 产品/模具两页的区块头改左对齐（编辑式版面）
+   ⚠️ 必须同时解除 .sec-header 的 1000px 居中约束，否则标题会比下方内容右缩 ~150px */
+#page-products .sec-header,
+#page-mold .sec-header {
+  text-align: left;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 页头与正文左基线对齐：hero 原本用 880px 窄容器居中，导致 h1 比下方 Tab/内容右缩 ~150px */
+#page-products .prod-hero-grid { max-width: var(--rf-max) !important; width: 100%; }
+#page-products .prod-hero-copy { flex: 1 1 auto !important; }
+
+/* 统一栅格：产品页 Tab 区、模具页各 section 全部收进 1180，与 .flow-block 同列宽 */
+#page-products .prod-tabs,
+#page-mold .mold-sec { max-width: var(--rf-max); margin-left: auto; margin-right: auto; }
+
+/* Tab 与面板之间的垂直距离收敛；面板内 h2 与 Tab 标签重复，改为只留一句导语 */
+#page-products .prod-tab-panel .sec-header { padding: 0 0 8px !important; }
+#page-products .prod-tab-panel .sec-header h2,
+#page-products .prod-tab-panel .sec-header .line { display: none !important; }
+#page-products .prod-tab-panel .sec-header p {
+  margin: 0 0 clamp(18px, 2.2vw, 28px) !important;
+  font-size: 14.5px; color: var(--rf-muted) !important; max-width: 720px;
+}
+#page-products .sec-header .line,
+#page-mold .sec-header .line { margin-left: 0; }
+#page-products .sec-header p,
+#page-mold .sec-header p { margin-left: 0; }
+
+/* ── 3. 去卡片化：统一收敛圆角、投影与悬浮位移 ─────────────────────── */
+.prod-card, .sector-card, .case-card, .team-card, .news-card, .value-card,
+.vvip-card, .mqc, .mcert, .mflow-step, .flow-step, .mold-kpi, .vm-card,
+.iq-item, .cap-item, .eq-item, .prod-acc, .flow-block {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+/* ⚠️ 这里**不能**统一刷白底：首页「应用领域 / 新闻」原本是深色卡 + 白字，
+   一刀切 background:#fff 会得到白底白字（2026-12-03 实测事故）。
+   深色系组件只收圆角与投影，底色交回各自模块。 */
+.case-card, .team-card, .value-card, .vvip-card,
+.mqc, .mcert, .mflow-step, .mold-kpi, .vm-card, .iq-item {
+  background: var(--rf-bg) !important;
+  border: 1px solid var(--rf-line) !important;
+}
+.prod-card:hover, .sector-card:hover, .case-card:hover, .team-card:hover,
+.value-card:hover, .vvip-card:hover, .mqc:hover, .mcert:hover,
+.mflow-step:hover, .flow-step:hover, .mold-kpi:hover, .vm-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--rf-line-strong) !important;
+}
+/* 卡片内的彩色胶囊标签：降饱和，只留字色 */
+.case-industry, .news-tag, .flow-num, .sector-ic {
+  background: transparent !important;
+  color: var(--rf-brand) !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.prod-card::before { display: none !important; }        /* 顶部品牌色条 */
+.news-card { border-left-width: 1px !important; }
+.sector-card::after { display: none !important; }       /* hover 角标箭头 */
+
+/* ── 4. 产品与服务：三 Tab 改「下划线分段」──────────────────────────── */
+#page-products .prod-tab-nav {
+  justify-content: flex-start !important;
+  gap: clamp(18px, 2.6vw, 40px) !important;
+  border-bottom: 1px solid var(--rf-line);
+  margin: 0 0 clamp(32px, 4vw, 56px) !important;
+}
+#page-products .prod-tab-btn {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 0 16px !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em !important;
+  color: var(--rf-muted) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#page-products .prod-tab-btn::after {
+  left: 0 !important; bottom: -1px !important;
+  transform: none !important;
+  width: 0 !important; height: 1px !important;
+  border-radius: 0 !important;
+  background: var(--rf-brand-line) !important;
+  transition: width .32s cubic-bezier(.16,1,.3,1) !important;
+}
+#page-products .prod-tab-btn.is-active {
+  background: none !important;
+  color: var(--rf-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+#page-products .prod-tab-btn.is-active::after { width: 100% !important; }
+#page-products .prod-tab-btn:hover { color: var(--rf-ink) !important; }
+
+/* ── 5. 核心改造：.flow-block 由「大卡片」变「图/文两栏编辑式长文」──── */
+.flow-block {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  gap: clamp(28px, 3.8vw, 60px);
+  align-items: center;
+  max-width: var(--rf-max) !important;
+  margin: 0 auto !important;
+  padding: clamp(40px, 4.6vw, 68px) 0 !important;
+  background: none !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+#page-products .flow-block:first-child,
+#page-mold .flow-block:first-child { border-top: 0 !important; padding-top: 8px !important; }
+#page-products .flow-block:last-child,
+#page-mold .flow-block:last-child { padding-bottom: 0 !important; }
+/* 偶数行图文互换，形成阅览节奏 */
+.flow-block:nth-child(even) .fb-figure { order: 2; }
+.flow-block:nth-child(even) .fb-body { order: 1; }
+
+.fb-stage {
+  aspect-ratio: 4 / 3 !important;
+  border-radius: 2px !important;
+  background: #FFFFFF !important;
+}
+/* 产品图是白底图库照 → contain 保持完整轮廓（catalog 感）；模具/车间照仍 cover 更饱满 */
+#page-products .fb-slide img { object-fit: contain !important; object-position: left center !important; padding: 4px; }
+#page-mold .fb-slide img { object-fit: cover; }
+
+/* ⚠️ .prod-acc 自带 1px 边框 + 圆角，是「整块大盒子」的最后残留：
+   它包住整列 flow-block，会在页面左右各画一条通高竖线，看起来像一张超长卡片。 */
+.prod-acc {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.fb-dots { bottom: 18px !important; gap: 6px !important; }
+.fb-dots i { width: 4px !important; height: 4px !important; box-shadow: none !important; background: rgba(255,255,255,.55) !important; }
+.fb-dots i.on { width: 20px !important; background: #fff !important; }
+
+.fb-body { padding: 0 !important; border-top: 0 !important; }
+.fb-body h3 {
+  font-size: clamp(21px, 2.05vw, 29px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.022em !important;
+  line-height: 1.32 !important;
+  color: var(--rf-ink) !important;
+  margin: 0 0 16px !important;
+}
+.fb-body > p, .fb-body .fb-desc {
+  font-size: 15px !important;
+  line-height: 1.95 !important;
+  color: var(--rf-body) !important;
+  max-width: 46ch;
+  margin: 0 0 24px !important;
+}
+/* 标签：从彩色胶囊改为「细线分隔的单行小字」 */
+.fb-tags {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0 !important;
+  margin: 0 !important;
+  padding-top: 18px !important;
+  border-top: 1px solid var(--rf-line) !important;
+}
+.fb-tags span {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: .02em !important;
+  color: var(--rf-muted) !important;
+}
+.fb-tags span:not(:first-child)::before {
+  content: "·";
+  margin: 0 11px;
+  color: var(--rf-line-strong);
+}
+
+/* ── 6. 模具中心：能力指标由「5 个盒子」改为「数据条」───────────────── */
+.mold-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0 !important;
+  margin: 8px 0 clamp(40px, 4.5vw, 64px) !important;
+  border-top: 1px solid var(--rf-line);
+  border-bottom: 1px solid var(--rf-line);
+}
+.mold-kpi {
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  background: none !important;
+  padding: 26px 22px 24px !important;
+  text-align: left !important;
+  border-radius: 0 !important;
+}
+.mold-kpi:first-child { border-left: 0 !important; padding-left: 0 !important; }
+.mold-kpi .mv {
+  font-size: clamp(22px, 2.2vw, 30px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.03em !important;
+  color: var(--rf-ink) !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+.mold-kpi .ml {
+  margin-top: 10px !important;
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+  color: var(--rf-muted) !important;
+  letter-spacing: .01em;
+}
+.mold-cap2-rows { border-top: 1px solid var(--rf-line) !important; }
+.mc2-row { grid-template-columns: 190px 1fr !important; gap: 32px !important; padding: 18px 0 !important; }
+.mc2-t { font-weight: 600 !important; color: var(--rf-ink) !important; }
+.mc2-d { color: var(--rf-body) !important; line-height: 1.85 !important; }
+.mold-scope {
+  background: none !important;
+  border-left: 2px solid var(--rf-brand-line) !important;
+  border-radius: 0 !important;
+  padding: 2px 0 2px 18px !important;
+  color: var(--rf-muted) !important;
+}
+
+/* ── 7. 模具流程：6 步由「卡片」改「顶部细线编号序列」────────────────── */
+.mold-flow { gap: clamp(16px, 2.4vw, 34px) !important; }
+.mflow-step {
+  background: none !important;
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line-strong) !important;
+  border-radius: 0 !important;
+  padding: 20px 0 0 !important;
+  text-align: left !important;
+}
+.mflow-step .mflow-num {
+  width: auto !important; height: auto !important;
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  border-radius: 0 !important;
+  justify-content: flex-start !important;
+  margin: 0 0 10px !important;
+  font-size: 12px !important; font-weight: 600 !important;
+  letter-spacing: .14em !important;
+  color: var(--rf-brand) !important;
+  font-variant-numeric: tabular-nums;
+}
+.mflow-step h4 { font-size: 14.5px !important; font-weight: 600 !important; margin: 0 0 6px !important; color: var(--rf-ink) !important; }
+.mflow-step .en { font-size: 11px !important; letter-spacing: .1em !important; text-transform: uppercase; color: var(--rf-muted) !important; font-weight: 500 !important; }
+.mflow-step p { font-size: 12.5px !important; line-height: 1.75 !important; color: var(--rf-body) !important; margin: 10px 0 0 !important; }
+
+/* ── 8. 质控四格：去掉浅灰底盒子，改为细线分栏 ─────────────────────── */
+.mqc-grid { gap: 0 !important; border-top: 1px solid var(--rf-line); }
+.mqc {
+  background: none !important;
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  border-bottom: 1px solid var(--rf-line) !important;
+  padding: 24px 26px !important;
+}
+.mqc:nth-child(4n+1) { border-left: 0 !important; padding-left: 0 !important; }
+.mqc .mqc-k { font-size: 11.5px !important; font-weight: 600 !important; letter-spacing: .16em !important; color: var(--rf-brand) !important; }
+.mqc h4 { font-size: 15px !important; font-weight: 600 !important; color: var(--rf-ink) !important; margin: 12px 0 8px !important; }
+.mqc p { font-size: 12.5px !important; line-height: 1.8 !important; color: var(--rf-body) !important; }
+
+/* ── 9. 品牌主张（愿景 / 使命 / 精神）：三栏发丝线版式 ─────────────── */
+.belief {
+  max-width: var(--rf-max);
+  margin: 0 auto;
+  padding: clamp(48px, 5.5vw, 80px) 0 clamp(8px, 1.5vw, 16px);
+  border-top: 1px solid var(--rf-line);
+}
+.belief-head { margin-bottom: clamp(26px, 3vw, 40px); }
+.belief-head .rf-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--rf-brand);
+  margin-bottom: 12px;
+}
+.belief-head h2 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--rf-ink);
+  margin: 0;
+  line-height: 1.3;
+}
+.belief-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--rf-line);
+}
+.belief-col {
+  border-left: 1px solid var(--rf-line);
+  padding: 26px clamp(18px, 2.2vw, 30px) 8px;
+}
+.belief-col:first-child { border-left: 0; padding-left: 0; }
+.belief-col .bk {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rf-brand);
+  margin-bottom: 14px;
+}
+.belief-col p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--rf-body);
+}
+.belief-col p.spirit-line {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--rf-ink);
+  letter-spacing: -.01em;
+  line-height: 1.7;
+}
+
+/* ── 10. 关于我们：简介/统计格/团队/案例的呼吸感 ──────────────────── */
+#page-about .about-stats-grid .num { font-weight: 500 !important; letter-spacing: -.03em; }
+#page-about .about-text > p { font-size: 15px; line-height: 1.95; color: var(--rf-body); }
+#page-about .about-prod-list .ap-row strong { font-weight: 600; }
+
+/* ── 11. 响应式：两栏在 980px 折叠，数据条在 760px 变两列 ───────────── */
+@media (max-width: 980px) {
+  .flow-block {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    padding: 36px 0 !important;
+  }
+  .flow-block:nth-child(even) .fb-figure,
+  .flow-block:nth-child(even) .fb-body { order: 0 !important; }
+  .fb-stage { aspect-ratio: 16 / 10 !important; }
+  .fb-body h3 { font-size: 20px !important; }
+  .fb-body > p, .fb-body .fb-desc { font-size: 14.5px !important; max-width: none; }
+  .belief-grid { grid-template-columns: 1fr; }
+  .belief-col { border-left: 0; border-top: 1px solid var(--rf-line); padding: 22px 0 4px; }
+  .belief-col:first-child { border-top: 0; }
+  .mold-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .mold-kpi { border-left: 0 !important; border-top: 1px solid var(--rf-line); padding: 20px 0 !important; }
+  .mold-kpi:nth-child(-n+2) { border-top: 0; }
+  .mqc { border-left: 0 !important; border-top: 1px solid var(--rf-line); padding: 20px 0 !important; }
+  .mqc:nth-child(1) { border-top: 0; }
+  .mc2-row { grid-template-columns: 1fr !important; gap: 6px !important; }
+}
+
+@media (max-width: 760px) {
+  .inner-hero { padding: 44px 20px 32px !important; }
+  .sec-header { padding: 48px 20px 6px !important; }
+  #page-products .sec-header, #page-mold .sec-header { padding-left: 0 !important; padding-right: 0 !important; }
+  #page-products .prod-tab-nav { gap: 18px !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #page-products .prod-tab-btn { white-space: nowrap; font-size: 13.5px !important; }
+  .mold-kpi-grid { grid-template-columns: 1fr; }
+  .mold-kpi:nth-child(-n+2) { border-top: 1px solid var(--rf-line); }
+  .mold-kpi:first-child { border-top: 0; }
+  .mold-kpi .mv { font-size: 24px !important; }
+  .mold-flow { grid-template-columns: 1fr 1fr !important; }
+  .belief { padding: 40px 0 8px; max-width: none; }
+}
+
+
+/* ── 12. 价值卡 / 案例卡：由「盒子」改「细线分栏」，与品牌主张条同语言 ── */
+.value-grid--2 { gap: 0 !important; border-top: 1px solid var(--rf-line); }
+.value-grid--2 .value-card {
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  padding: 30px clamp(20px, 2.6vw, 34px) 26px !important;
+  min-height: 0 !important;
+  text-align: left !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}
+.value-grid--2 .value-card:first-child { border-left: 0 !important; padding-left: 0 !important; }
+.value-grid--2 .vc-icon { margin: 0 0 16px; }
+.value-grid--2 .vc-icon svg { width: 30px; height: 30px; }
+.value-grid--2 .value-card h4 { font-size: 16.5px !important; font-weight: 600 !important; line-height: 1.55 !important; color: var(--rf-ink) !important; letter-spacing: -.01em; }
+
+.cases-grid { gap: clamp(20px, 3vw, 40px) !important; }
+.cases-grid .case-card {
+  border: 0 !important;
+  border-top: 1px solid var(--rf-line-strong) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  padding: 22px 0 0 !important;
+}
+.cases-grid .case-card h4 { font-size: 17px !important; font-weight: 600 !important; letter-spacing: -.015em; }
+.cases-grid .case-industry {
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+.cases-grid .case-k { font-size: 10.5px !important; letter-spacing: .14em; text-transform: uppercase; color: var(--rf-muted) !important; }
+.cases-grid .case-v { font-size: 13px !important; line-height: 1.8 !important; color: var(--rf-body) !important; }
+
+@media (max-width: 820px) {
+  .value-grid--2 { border-top: 0; }
+  .value-grid--2 .value-card { border-left: 0 !important; border-top: 1px solid var(--rf-line) !important; padding: 24px 0 18px !important; }
+  .value-grid--2 .value-card:first-child { border-top: 0 !important; }
+}
+
+
+/* ── 13. 三页统一 1180 内容列：避免「标题 130 / 卡片 72」的左右跳动 ──────
+   做法是收窄 .inner-content 的外框（而不是逐个约束子元素），
+   这样其中所有模块天然同宽；hero 侧已单独把 .prod-hero-grid 收到 1180。 */
+#page-about .inner-content,
+#page-products .inner-content,
+#page-mold .inner-content {
+  max-width: calc(var(--rf-max) + 2 * clamp(24px, 5vw, 80px)) !important;
+}
+#page-about .inner-content > .sec-header { max-width: none !important; }
+
+
+/* 英文站上 h4 与 .en 是同一句话（数据里 .en 恒为英文标签）⇒ 重复，隐藏 .en */
+html[lang="en"] .mflow-step .en { display: none !important; }
+html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
+
+
+/* ── 14. 模具中心首屏：补左侧渐层，解决文字压在亮金属上不可读 ─────────
+   2026-09-09 曾为「视频全亮」整体去掉遮罩，只留 text-shadow —— 实测白字压在
+   高光金属面上仍然糊。改为**只在左侧 0–62% 加渐层**：文案区可读，
+   右侧画面依旧透亮，不违背当时「不要压暗整屏」的意图。 */
+#page-mold .mold-hero-video::after {
+  background: linear-gradient(90deg,
+    rgba(6,12,20,.88) 0%,
+    rgba(6,12,20,.72) 32%,
+    rgba(6,12,20,.38) 52%,
+    rgba(6,12,20,.06) 72%,
+    rgba(6,12,20,0) 100%) !important;
+}
+#page-mold .mold-hero-video h1 { font-weight: 600 !important; letter-spacing: -.02em !important; margin-left: 0 !important; margin-right: 0 !important; max-width: 720px !important; text-align: left !important; }
+#page-mold .mold-hero-video p.mold-hero-sub { font-size: 15px !important; line-height: 1.85 !important; color: #DDE3EB !important; }
+#page-mold .mold-hero-video .eyebrow { letter-spacing: .16em !important; }
+
+
+/* ══ 15. 首页三块：应用领域改图标网格；全链路/新闻柔化并归正 ══════════
+   ⚠️ 上一轮把 .sector-card / .flow-step / .news-card 一并压到 2px 圆角，
+      在首页这种"卡片密度高"的版面上显得过于硬朗；这三块单独回收到 12–14px。 */
+
+/* —— 15.1 应用领域：深色大卡 + 四条要点 → 图标网格（发丝线分栏）—— */
+#page-home .home-sectors {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  align-items: stretch;
+  border-top: 1px solid var(--rf-line);
+  border-bottom: 1px solid var(--rf-line);
+  margin-top: 10px;
+}
+#page-home .sector-card {
+  background: none !important;
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  padding: 30px 26px 28px !important;
+  min-height: 0 !important;
+  transform: none !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+#page-home .sector-card:first-child { border-left: 0 !important; padding-left: 0 !important; }
+#page-home .sector-card::before,
+#page-home .sector-card::after { display: none !important; }   /* 巨型编号水印 / 指针光晕 */
+#page-home .sector-ic {
+  width: 46px; height: 46px;
+  border-radius: 0;
+  background: none !important;
+  border: 1px solid var(--rf-line-strong) !important;
+  color: var(--rf-brand) !important;
+  margin: 0 auto 16px 0 !important;
+  display: flex !important;
+  align-self: flex-start;
+  transition: border-color .25s ease;
+}
+#page-home .sector-ic svg { width: 22px; height: 22px; }
+#page-home .sector-card h3 {
+  color: var(--rf-ink) !important;
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+  line-height: 1.5;
+  transition: color .25s ease;
+}
+#page-home .sector-card:hover { transform: none !important; }
+#page-home .sector-card:hover h3 { color: var(--rf-brand) !important; }
+#page-home .sector-card:hover .sector-ic { border-color: var(--rf-brand) !important; }
+
+/* —— 15.2 全链路：取消交替下沉，统一柔角浅底 —— */
+#page-home .home-flow { align-items: stretch; }
+#page-home .flow-step:nth-child(even) { margin-top: 0 !important; }
+#page-home .flow-step {
+  background: #F8FAFC !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 14px !important;
+  padding: 26px 24px 24px !important;
+  box-shadow: none !important;
+}
+#page-home .flow-step:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--rf-line-strong) !important;
+  background: #F4F7FA !important;
+}
+#page-home .flow-step:not(:last-child)::after { display: none !important; }
+#page-home .flow-step .flow-num {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .16em;
+  color: var(--rf-brand) !important;
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 14px !important;
+  opacity: 1 !important;
+  transform: none !important;
+  line-height: 1;
+}
+#page-home .flow-step h3 {
+  font-size: 16px !important; font-weight: 600 !important;
+  color: var(--rf-ink) !important; margin: 0 0 8px !important; line-height: 1.45;
+}
+#page-home .flow-step p { font-size: 13px !important; line-height: 1.8 !important; color: var(--rf-body) !important; margin: 0 !important; }
+
+/* —— 15.3 新闻：保留"头条深色 + 双列"的信息层级，只柔化边角 —— */
+#page-home .news-card {
+  border-radius: 14px !important;
+  border: 1px solid var(--rf-line) !important;
+  border-left: 1px solid var(--rf-line) !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  padding: 22px 24px !important;
+}
+/* ⚠️ 头条必须显式写回深色底：上面的 .news-card{background:#fff!important} 会把它刷白，
+   而 nth-child(1) 若只改边框/内距，底色仍被白底规则压住（实测变成白底黑字空卡）。 */
+#page-home .news-card:nth-child(1) {
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(216,120,48,.20), transparent 58%),
+    linear-gradient(135deg, #101f33 0%, #0b1626 100%) !important;
+  border: 0 !important;
+  border-left: 0 !important;
+  padding: 34px 34px !important;
+  color: #fff !important;
+}
+#page-home .news-card:nth-child(1) h3 { color: #fff !important; }
+#page-home .news-card:nth-child(1):hover { border-color: transparent !important; }
+#page-home .news-card:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: var(--rf-line-strong) !important;
+}
+#page-home .news-card h3 { font-size: 15px !important; font-weight: 600 !important; color: var(--rf-ink) !important; line-height: 1.6 !important; }
+#page-home .news-card:nth-child(1) h3 { font-size: clamp(20px, 2.2vw, 28px) !important; font-weight: 600 !important; letter-spacing: -.02em; }
+#page-home .news-card .news-tag {
+  border: 0 !important; background: none !important; color: var(--rf-brand) !important;
+  padding: 0 !important; font-size: 11px !important; letter-spacing: .16em; text-transform: uppercase;
+}
+#page-home .news-card:nth-child(1) .news-tag { color: #F0A46A !important; }
+
+@media (max-width: 900px) {
+  #page-home .home-sectors { grid-template-columns: 1fr 1fr; border-bottom: 0; }
+  #page-home .sector-card { border-left: 0 !important; border-top: 1px solid var(--rf-line) !important; padding: 24px 0 20px !important; }
+  #page-home .home-sectors .sector-card:nth-child(-n+2) { border-top: 0 !important; }
+  #page-home .home-sectors .sector-card:nth-child(even) { padding-left: 20px !important; }
+  #page-home .flow-step { padding: 22px 20px 20px !important; }
+}
+@media (max-width: 560px) {
+  #page-home .home-sectors { grid-template-columns: 1fr; }
+  #page-home .home-sectors .sector-card:nth-child(-n+2) { border-top: 1px solid var(--rf-line) !important; }
+  #page-home .home-sectors .sector-card:first-child { border-top: 0 !important; }
+  #page-home .home-sectors .sector-card:nth-child(even) { padding-left: 0 !important; }
+}
+
+
+/* ══ 16. 参照 smcltd.com 的设计语言（2026-12-03 用户选定）══════════════
+   实测取值（1440 宽）：
+     · body 背景 #F3F3F3、正文 #474747、字号 15.88px
+     · H1 54.4px / 字重 400；H2 39.7px / 字重 400   ← 大字号 + 细字重是"高级感"的来源
+     · 卡片纯白、无边框、圆角 20–24；子链接行 #F9F9F9 / 圆角 10 / 高 46
+     · 图标 79px 圆底、淡色填充
+   落到我们身上：把「深色 + 粗字重 + 白底 + 发丝线框」换成「灰底 + 细字重 + 纯白卡」。
+   品牌橙继续保留（SMC 用橙红），但只做链接与箭头。 */
+
+:root{
+  --rf-bg: #F3F3F3;
+  --rf-ink: #3D3D3D;
+  --rf-body: #4F4F4F;
+  --rf-muted: #7A7A7A;
+  --rf-line: #E4E4E4;
+  --rf-card: #FFFFFF;
+  --rf-r-card: 20px;
+  --rf-r-media: 24px;
+  --rf-badge: #EDF2F7;
+}
+
+/* —— 16.1 首页改用灰底白卡 —— */
+#page-home{ background: var(--rf-bg); }
+#page-home .page{ background: var(--rf-bg); }
+
+/* —— 16.2 内容卡：纯白、无边框、20px 圆角、无投影 —— */
+#page-home .prod-card,
+#page-home .news-card,
+#page-home .flow-step {
+  background: var(--rf-card) !important;
+  border: 0 !important;
+  border-radius: var(--rf-r-card) !important;
+  box-shadow: none !important;
+}
+#page-home .news-card:hover,
+#page-home .flow-step:hover,
+#page-home .prod-card:hover {
+  border: 0 !important;
+  box-shadow: 0 10px 30px -18px rgba(20,30,45,.22) !important;
+}
+
+/* —— 16.3 区块标题：整幅发丝线在上、大字号细字重、左对齐 —— */
+#page-home .sec-header{
+  display: flex;
+  flex-direction: column;
+  text-align: left !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: clamp(56px, 6vw, 92px) 0 0 !important;
+}
+#page-home .sec-header .line{
+  order: -1;
+  width: 100% !important;
+  height: 1px !important;
+  background: #DDDDDD !important;
+  margin: 0 0 clamp(22px, 2.4vw, 34px) !important;
+  border-radius: 0 !important;
+}
+#page-home .sec-header h2{
+  font-size: clamp(26px, 3vw, 40px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.015em !important;
+  line-height: 1.28 !important;
+  color: var(--rf-ink) !important;
+  margin: 0 !important;
+}
+#page-home .sec-header p{
+  margin: 14px 0 0 !important;
+  font-size: 15px !important;
+  line-height: 1.85 !important;
+  color: var(--rf-muted) !important;
+  max-width: 680px !important;
+}
+
+/* —— 16.4 核心业务卡：SMC 式「图 + 标题 + 一句 + 箭头」—— */
+#page-home .prod-grid{
+  gap: clamp(16px, 1.6vw, 24px) !important;
+  margin-top: clamp(26px, 3vw, 40px) !important;
+}
+#page-home .prod-card{
+  overflow: hidden;
+  padding: 0 !important;
+}
+#page-home .prod-card .card-img{
+  overflow: hidden;
+  margin: 10px 10px 0 !important;
+  border-radius: 14px !important;
+  height: auto !important;
+  aspect-ratio: 3 / 2;
+}
+#page-home .prod-card .card-img img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+#page-home .prod-card .card-body{ padding: 20px 22px 24px !important; }
+#page-home .prod-card .card-body h3{
+  font-size: 17px !important; font-weight: 500 !important;
+  color: var(--rf-ink) !important; letter-spacing: -.01em;
+  line-height: 1.45 !important; margin: 0 0 10px !important;
+}
+#page-home .prod-card .card-body p{
+  font-size: 13.5px !important; line-height: 1.8 !important;
+  color: var(--rf-muted) !important; margin: 0 0 16px !important;
+}
+#page-home .prod-card .link{
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px !important; font-weight: 500 !important;
+  color: var(--brand-strong, #A34B10) !important;
+}
+/* 卡内链接：纯文字 + 箭头（参考站只在「主 CTA」上用圆形箭头徽标，卡内不放）
+   ⚠️ 原 `.link-slide::after` 是 position:absolute（悬停滑入动画），
+      不显式改回 static 会把箭头压在第一个字上（实测「了解详情」被吃掉两个字）。 */
+#page-home .prod-card .link::after{
+  content: "→";
+  position: static !important;
+  display: inline;
+  width: auto; height: auto;
+  background: none; border-radius: 0;
+  font-size: 13px; color: inherit;
+  margin-left: 2px;
+  transition: transform .25s ease;
+}
+#page-home .prod-card:hover .link::after{ transform: translateX(3px); }
+
+/* —— 16.5 应用领域：图标改「圆底」，与参考站一致 —— */
+#page-home .home-sectors{
+  margin-top: clamp(26px, 3vw, 40px) !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  gap: 0 !important;
+}
+#page-home .sector-card{ padding: 8px 26px 8px 0 !important; }
+#page-home .sector-card:first-child{ padding-left: 0 !important; }
+#page-home .sector-ic{
+  width: 56px !important; height: 56px !important;
+  border-radius: 50% !important;
+  background: var(--rf-badge) !important;
+  border: 0 !important;
+  color: #2A4A66 !important;
+  margin: 0 0 18px !important;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+#page-home .sector-card h3{ font-size: 16px !important; font-weight: 500 !important; }
+#page-home .sector-card:hover .sector-ic{ background: #E3ECF4 !important; }
+
+/* —— 16.6 全链路：去掉灰底盒，改为「编号 + 标题 + 说明」的裸排版 —— */
+#page-home .flow-step{
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid #DDDDDD !important;
+  border-radius: 0 !important;
+  padding: 22px 0 0 !important;
+}
+#page-home .flow-step:hover{ background: transparent !important; box-shadow: none !important; }
+#page-home .flow-step .flow-num{
+  font-size: 13px !important; font-weight: 500 !important;
+  letter-spacing: .12em; color: var(--brand-strong, #A34B10) !important;
+  margin: 0 0 14px !important;
+}
+#page-home .flow-step h3{ font-size: 17px !important; font-weight: 500 !important; margin: 0 0 10px !important; }
+#page-home .flow-step p{ font-size: 13.5px !important; color: var(--rf-muted) !important; }
+
+/* —— 16.7 新闻：头条保留深色（唯一深色块），两张小卡纯白无边框 —— */
+#page-home .news-card{ padding: 24px 26px !important; }
+#page-home .news-card:nth-child(1){ padding: 36px 38px !important; border-radius: var(--rf-r-media) !important; }
+#page-home .news-card:nth-child(1) h3{ font-weight: 500 !important; }
+
+@media (max-width: 900px){
+  #page-home .sector-card{ padding: 6px 18px 6px 0 !important; }
+  #page-home .sec-header{ padding-top: 48px !important; }
+}
+
+
+/* —— 16.8 应用领域：白底圆形图标（灰底页上白圈才跳得出来）+ 去掉竖分隔 —— */
+#page-home .home-sectors .sector-card{ border-left: 0 !important; }
+#page-home .sector-ic{
+  background: #FFFFFF !important;
+  color: #2A4A66 !important;
+  box-shadow: 0 2px 10px -4px rgba(20,30,45,.16);
+}
+#page-home .sector-card:hover .sector-ic{ background: #FFFFFF !important; color: var(--brand-strong, #A34B10) !important; }
+
+/* —— 16.9 「查看全部新闻」：橙色实心大按钮 → 参考站式白底胶囊 + 圆形箭头徽标 —— */
+#page-home .home-news-more{
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 3px 14px -8px rgba(20,30,45,.22) !important;
+  color: #2A3B4C !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  padding: 9px 10px 9px 22px !important;
+  display: flex !important;
+  width: max-content;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0 !important;
+  /* 该按钮是 #page-home 的直接子元素（不在 .home-news 里），
+     必须自己回到内容列右端，否则会贴到屏幕左边。 */
+  margin: 26px 0 32px auto !important;
+  margin-right: clamp(24px, 5vw, 80px) !important;
+}
+#page-home .home-news-more::before,
+#page-home .home-news-more::after{ content: none !important; background: none !important; opacity: 1 !important; }
+#page-home .home-news-more .rf-arrow{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--brand, #D87830); color: #fff; font-size: 13px;
+}
+#page-home .home-news-more:hover{ transform: none !important; background: #FFFFFF !important; }
+
+
+/* ══ 17. 首页卡片承载 + 收尾 CTA（2026-12-03 用户反馈：贴边、太空、没框架）══
+   问题：上一版把首页做成"裸排版"，区块直接铺在灰底上，左右无安全边距、
+        内容又少 ⇒ 视觉上发空、还贴屏幕边。
+   做法：每个区块包进一张纯白圆角卡（radius 24），卡外留 48px 级边距，
+        卡内给足内距。这样"框架"由卡片本身承担，不需要再画分隔线。 */
+
+#page-home .hb{
+  width: calc(100% - clamp(40px, 6vw, 96px));
+  max-width: 1320px;
+  margin: 0 auto clamp(16px, 1.8vw, 24px);
+  padding: clamp(26px, 3.2vw, 48px);
+  background: #FFFFFF;
+  border-radius: 24px;
+}
+/* 卡片已经形成边界，卡内再画一条通栏线就重复了 */
+#page-home .hb .sec-header{ padding-top: 0 !important; }
+#page-home .hb .sec-header .line{ display: none !important; }
+#page-home .hb .sec-header h2{ font-size: clamp(24px, 2.4vw, 32px) !important; }
+#page-home .hb .sec-header p{ margin-top: 10px !important; }
+
+/* 卡内各块与标题的间距收一档 */
+#page-home .hb .prod-grid,
+#page-home .hb .home-sectors,
+#page-home .hb .home-flow,
+#page-home .hb .home-news{ margin-top: clamp(20px, 2.2vw, 30px) !important; }
+
+/* 应用领域：卡内四列，加一条底部细分隔 + 悬停箭头，解决"空"的感觉 */
+#page-home .hb .home-sectors{ border-top: 1px solid #EEEEEE; padding-top: clamp(20px,2.2vw,28px); }
+#page-home .hb .sector-card{ position: relative; padding-right: 24px !important; }
+#page-home .hb .sector-card::after{
+  content: "→";
+  position: absolute; right: 24px; top: 22px;
+  font-size: 14px; color: #B9C2CC;
+  opacity: 0; transform: translateX(-4px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+#page-home .hb .sector-card:hover::after{ opacity: 1; transform: translateX(0); color: var(--brand, #D87830); }
+
+/* 全链路：卡内去掉顶部线，改 4 列浅灰底小格，密度更实 */
+#page-home .hb .flow-step{
+  border-top: 0 !important;
+  background: #F7F8FA !important;
+  border-radius: 14px !important;
+  padding: 22px 20px !important;
+}
+#page-home .hb .flow-step p{ font-size: 13px !important; }
+
+/* —— 17.2 收尾 CTA：整幅圆角卡 + 左文右图 + 双按钮 —— */
+#page-home .hb-cta{
+  position: relative;
+  width: calc(100% - clamp(40px, 6vw, 96px));
+  max-width: 1320px;
+  margin: 0 auto clamp(20px, 2.4vw, 32px);
+  min-height: 330px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0A2340;
+  display: flex;
+  align-items: center;
+}
+#page-home .hb-cta-media{ position: absolute; inset: 0; z-index: 0; }
+#page-home .hb-cta-media img{ width: 100%; height: 100%; object-fit: cover; object-position: 65% center; display: block; }
+#page-home .hb-cta::after{
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg,
+    #0A2340 0%, rgba(10,35,64,.94) 34%,
+    rgba(10,35,64,.58) 58%, rgba(10,35,64,.08) 82%, rgba(10,35,64,0) 100%);
+}
+#page-home .hb-cta-inner{
+  position: relative; z-index: 2;
+  padding: clamp(30px, 3.6vw, 56px);
+  max-width: 660px;
+}
+#page-home .hb-cta h2{
+  margin: 0 0 14px;
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -.015em;
+  color: #fff;
+}
+#page-home .hb-cta p{
+  margin: 0 0 26px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.80);
+  max-width: 520px;
+}
+#page-home .hb-cta-actions{ display: flex; flex-wrap: wrap; gap: 14px; }
+
+.hb-btn{
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 48px; padding: 0 7px 0 24px;
+  border-radius: 999px;
+  font-size: 14.5px; font-weight: 500;
+  text-decoration: none;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.hb-btn .hb-btn-ar{
+  width: 34px; height: 34px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-style: normal; font-size: 14px; line-height: 1;
+  transition: transform .22s ease;
+}
+.hb-btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 24px -14px rgba(0,0,0,.5); }
+.hb-btn:hover .hb-btn-ar{ transform: translateX(2px); }
+.hb-btn--solid{ background: var(--brand, #D87830); color: #fff; }
+.hb-btn--solid .hb-btn-ar{ background: #fff; color: var(--brand, #D87830); }
+.hb-btn--ghost{ background: #fff; color: #17314C; }
+.hb-btn--ghost .hb-btn-ar{ background: var(--brand, #D87830); color: #fff; }
+
+@media (max-width: 900px){
+  #page-home .hb{ width: calc(100% - 32px); padding: 22px 18px; border-radius: 18px; }
+  #page-home .hb-cta{ width: calc(100% - 32px); min-height: 0; border-radius: 18px; }
+  #page-home .hb-cta::after{
+    background: linear-gradient(180deg, rgba(10,35,64,.96) 0%, rgba(10,35,64,.86) 55%, rgba(10,35,64,.62) 100%);
+  }
+  #page-home .hb-cta-inner{ padding: 30px 22px 26px; }
+  #page-home .hb-cta h2{ font-size: 23px; }
+  #page-home .hb-cta p{ font-size: 13.5px; }
+  #page-home .hb .sector-card::after{ display: none; }
+}
+
+
+/* —— 17.3 应用领域：4 列「图标 + 标题」横排，收紧高度，解决"空" ——
+   上一版图标在上、标题在下，整块 220px 高却只有两行内容 ⇒ 视觉发空。
+   改为横向对齐：44px 圆 + 标题同一行，一行读完，密度立刻上来。 */
+#page-home .hb .home-sectors{ padding-top: 18px !important; }
+#page-home .hb .sector-card{
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px;
+  padding: 6px 22px 6px 0 !important;
+  min-height: 0 !important;
+}
+#page-home .hb .sector-card::after{ top: 50%; margin-top: -10px; right: 18px; }
+#page-home .hb .sector-ic{
+  width: 44px !important; height: 44px !important;
+  margin: 0 !important;
+  flex: 0 0 44px;
+}
+#page-home .hb .sector-ic svg{ width: 19px; height: 19px; }
+#page-home .hb .sector-card h3{
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+}
+
+/* —— 17.4 全链路：四格等高 —— */
+#page-home .hb .home-flow{ align-items: stretch !important; }
+#page-home .hb .flow-step{ height: 100%; }
+
+/* —— 17.5 CTA 文案列放宽，中文不再断成"…回/复。" —— */
+#page-home .hb-cta-inner{ max-width: 720px !important; }
+#page-home .hb-cta p{ max-width: 560px !important; }
+
+
+/* —— 17.6 应用领域：每列做成一块浅灰圆角"胶囊行"（对齐参考站的子链接行）
+   空白感来自"没有边界"：图标和标题浮在白卡中央。给每列一个浅底圆角，
+   视线有了落点，也不需要编造描述文案。 */
+#page-home .hb .home-sectors{
+  gap: 12px !important;
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+#page-home .hb .sector-card{
+  background: #F7F8FA !important;
+  border-radius: 12px !important;
+  padding: 14px 40px 14px 16px !important;
+  transition: background .22s ease;
+}
+#page-home .hb .sector-card:hover{ background: #F1F3F6 !important; }
+#page-home .hb .sector-card::after{ right: 16px; top: 50%; margin-top: -9px; }
+
+/* 卡片整体内距收一档，减少卡顶卡底的白 */
+#page-home .hb{ padding: clamp(24px, 2.8vw, 40px) !important; }
+
+
+/* 卡内 "Learn More →"：.link 是 inline-flex 但被父级拉满宽度，箭头被推到最后
+   ⇒ 限宽到内容宽度，箭头紧跟文字。 */
+#page-home .prod-card .link{ width: max-content !important; gap: 4px !important; }
+#page-home .prod-card .card-img{ margin: 12px 12px 0 !important; border-radius: 12px !important; }
+
+
+/* —— 17.7 新闻：小卡在白色卡内容器里"消失"了，改浅灰圆角块找回层级 —— */
+#page-home .hb .news-card{
+  background: #F7F8FA !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  padding: 20px 22px !important;
+}
+#page-home .hb .news-card:hover{ background: #F1F3F6 !important; }
+#page-home .hb .news-card:nth-child(1){
+  background: linear-gradient(135deg, #12253C 0%, #0B1626 100%) !important;
+}
+#page-home .hb .news-card h3{ font-size: 14.5px !important; }
+
+/* 「查看全部新闻」在白卡上也是白胶囊 ⇒ 看不见边界，改浅灰底 */
+#page-home .hb .home-news-more{
+  background: #F7F8FA !important;
+  box-shadow: none !important;
+  color: #2A3B4C !important;
+  margin-right: 0 !important;
+}
+#page-home .hb .home-news-more:hover{ background: #F1F3F6 !important; }
+
+/* CTA 描述：避免中文断在词中间出现孤字 */
+#page-home .hb-cta p{ max-width: 600px !important; text-wrap: pretty; }
+
+
+/* ══ 18. 按钮动效对齐 smcltd.com（2026-12-03 实测）══════════════════════
+   实测默认态：::after 为 26.98px 正圆、实心底、margin-left 24px、
+               transition .2s cubic-bezier(0,0,.23,1)
+   实测 hover 态：圆形底**淡出为透明**、箭头 translateX(3.6px)、文字换色
+   ⇒ 不是放大、不是反色，而是"圆溶掉、箭头右滑一格"。
+   之前我只做了 translateY(-1px)+箭头移 2px，动效几乎看不出来，这是用户指出的差异。 */
+
+.hb-btn{
+  height: 48px;
+  padding: 0 8px 0 24px;
+  gap: 20px;
+  transition: background-color .2s cubic-bezier(0,0,.23,1), color .2s cubic-bezier(0,0,.23,1);
+}
+.hb-btn .hb-btn-ar{
+  width: 27px; height: 27px;
+  font-size: 12px;
+  transition: transform .2s cubic-bezier(0,0,.23,1),
+              background-color .2s cubic-bezier(0,0,.23,1),
+              color .2s cubic-bezier(0,0,.23,1);
+}
+.hb-btn:hover{ transform: none; box-shadow: none; }
+.hb-btn:hover .hb-btn-ar{ transform: translateX(3.6px); }
+
+/* 主按钮（橙底白字）：hover 圆溶掉、箭头转白、底色压深一档 */
+.hb-btn--solid:hover{ background: #C4671F; }
+.hb-btn--solid:hover .hb-btn-ar{ background: #fff; color: var(--brand, #D87830); }
+
+/* 次按钮（白底深字）：hover 圆溶掉、箭头转橙、文字转橙 */
+.hb-btn--ghost:hover{ background: #F0F0F0; color: var(--brand-strong, #A34B10); }
+.hb-btn--ghost:hover .hb-btn-ar{ background: var(--brand, #D87830); color: #fff; }
+
+
+/* —— 18.2 整幅媒体带：打破"白卡一路到底"的节奏 —— */
+#page-home .hb-band{
+  position: relative;
+  width: calc(100% - clamp(40px, 6vw, 96px));
+  max-width: 1320px;
+  margin: 0 auto clamp(16px, 1.8vw, 24px);
+  min-height: 380px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #0A2340;
+  display: flex;
+  align-items: flex-end;
+}
+#page-home .hb-band-media{ position: absolute; inset: 0; z-index: 0; }
+#page-home .hb-band-media img{ width:100%; height:100%; object-fit: cover; object-position: center 40%; display:block; }
+#page-home .hb-band::after{
+  content:"";
+  position:absolute; inset:0; z-index:1;
+  background: linear-gradient(90deg, rgba(8,26,44,.92) 0%, rgba(8,26,44,.72) 42%, rgba(8,26,44,.22) 72%, rgba(8,26,44,0) 100%);
+}
+#page-home .hb-band-copy{
+  position: relative; z-index: 2;
+  padding: clamp(32px, 4vw, 56px);
+  max-width: 700px;
+}
+#page-home .hb-band-kicker{
+  display:block;
+  font-size: 11.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
+  color: #F0A46A; margin-bottom: 14px;
+}
+#page-home .hb-band h2{
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 500; line-height: 1.32; letter-spacing: -.015em;
+  color: #fff; max-width: 560px;
+}
+#page-home .hb-band-link{
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 500; color: #fff; text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.38);
+  padding-bottom: 3px;
+  transition: border-color .2s ease, color .2s ease;
+}
+#page-home .hb-band-link i{ font-style: normal; transition: transform .2s cubic-bezier(0,0,.23,1); }
+#page-home .hb-band-link:hover{ color: #F0A46A; border-color: #F0A46A; }
+#page-home .hb-band-link:hover i{ transform: translateX(3.6px); }
+
+@media (max-width: 900px){
+  #page-home .hb-band{ width: calc(100% - 32px); min-height: 300px; border-radius: 18px; }
+  #page-home .hb-band::after{ background: linear-gradient(180deg, rgba(8,26,44,.55) 0%, rgba(8,26,44,.92) 100%); }
+  #page-home .hb-band-copy{ padding: 26px 22px 24px; }
+}
+
+
+/* ══ 19. 内页统一：灰底 + 整页白卡（2026-12-03 用户指出只改了首页）══════
+   此前只有首页是「灰底 + 白卡」，内页仍是白底裸排版，两套语言并存。
+   内页结构（Tab/多 section）不适合逐块拆卡 —— 会碎成一堆小盒子；
+   改为**整页一张大白卡**：卡内沿用既有发丝线分区，视觉与首页同源、又不碎。 */
+
+#page-products, #page-mold, #page-about, #page-qualifications,
+#page-news, #page-faq, #page-careers, #page-contact,
+#page-privacy, #page-terms { background: #F3F3F3 !important; }
+
+#page-products .inner-content,
+#page-mold .inner-content,
+#page-about .inner-content,
+#page-qualifications .inner-content,
+#page-news .inner-content,
+#page-faq .inner-content,
+#page-careers .inner-content,
+#page-contact .inner-content {
+  background: #FFFFFF;
+  border-radius: 24px;
+  margin-top: clamp(14px, 1.8vw, 26px) !important;
+  margin-bottom: clamp(26px, 3vw, 44px) !important;
+}
+
+/* 内页 hero 也收到同一列宽（原本 100% 通栏，与卡不对齐） */
+@media (min-width: 1000px){
+  #page-products .inner-hero,
+  #page-mold .inner-hero,
+  #page-about .inner-hero,
+  #page-qualifications .inner-hero {
+    padding-left: calc((100% - 1180px) / 2) !important;
+    padding-right: calc((100% - 1180px) / 2) !important;
+  }
+}
+
+@media (max-width: 900px){
+  #page-products .inner-content,
+  #page-mold .inner-content,
+  #page-about .inner-content,
+  #page-qualifications .inner-content,
+  #page-news .inner-content,
+  #page-faq .inner-content,
+  #page-careers .inner-content,
+  #page-contact .inner-content { border-radius: 16px; }
+}
+
+
+/* 内页 hero 融进灰底：否则出现「白 hero → 灰缝 → 白卡」三段，很碎 */
+#page-products .inner-hero,
+#page-mold .inner-hero,
+#page-about .inner-hero,
+#page-qualifications .inner-hero,
+#page-news .inner-hero,
+#page-faq .inner-hero,
+#page-careers .inner-hero,
+#page-contact .inner-hero {
+  background: transparent !important;
+  border-bottom: 0 !important;
+}
+
+
+/* ══ 20. 内页 SMC 化：由「整页一张白卡」改为「灰底 + 多张白卡」══════════
+   用户反馈内页"太简朴"。SMC 的内页不是一个白底长文，而是**一张张图文卡**：
+   每块内容有独立白卡、圆角 20、内距，卡间用灰底留白分隔。
+   ⇒ 内页 .inner-content 改透明（露出灰底），各内容块自己成卡。 */
+
+#page-products .inner-content,
+#page-mold .inner-content,
+#page-about .inner-content,
+#page-qualifications .inner-content { background: transparent !important; }
+
+/* —— 20.1 产品页：每个品类一张图文卡 —— */
+#page-products .flow-block{
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  padding: clamp(20px, 2.4vw, 34px) !important;
+  margin-bottom: clamp(14px, 1.6vw, 20px) !important;
+  box-shadow: 0 1px 2px rgba(16,26,36,.04);
+  transition: box-shadow .3s cubic-bezier(.16,1,.3,1), transform .3s cubic-bezier(.16,1,.3,1);
+}
+#page-products .flow-block:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -22px rgba(16,26,36,.28);
+}
+#page-products .flow-block:first-child{ padding-top: clamp(20px, 2.4vw, 34px) !important; border-top: 0 !important; }
+#page-products .fb-stage{ border-radius: 14px !important; overflow: hidden; }
+#page-products .fb-slide img{ transition: transform .6s cubic-bezier(.16,1,.3,1); }
+#page-products .flow-block:hover .fb-slide.on img{ transform: scale(1.03); }
+
+/* 产品页 Tab 挪到灰底上，成为一条独立导航 */
+#page-products .prod-tabs{ max-width: 1240px !important; }
+#page-products .prod-tab-nav{ margin-bottom: clamp(20px,2.4vw,30px) !important; }
+#page-products .prod-tab-panel .sec-header{ padding: 0 0 6px !important; }
+
+/* —— 20.2 模具页：每个 section 一张卡 —— */
+#page-mold .mold-sec{
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  padding: clamp(22px, 2.6vw, 38px) !important;
+  margin-bottom: clamp(14px, 1.6vw, 20px) !important;
+  max-width: 1240px !important;
+  box-shadow: 0 1px 2px rgba(16,26,36,.04);
+  transition: box-shadow .3s cubic-bezier(.16,1,.3,1);
+}
+#page-mold .mold-sec:hover{ box-shadow: 0 18px 40px -24px rgba(16,26,36,.24); }
+#page-mold .mold-sec:first-child{ padding-top: clamp(22px, 2.6vw, 38px) !important; }
+#page-mold .mold-kpi{ transition: background .25s ease; }
+#page-mold .mold-kpi:hover{ background: #FAFBFC; }
+
+/* —— 20.3 关于我们：各内容块成卡 —— */
+#page-about .about-2col,
+#page-about .belief,
+#page-about .value-grid,
+#page-about .cases-grid,
+#page-about .team-grid,
+#page-about .vvip-wrap,
+#page-about .partners-map{
+  background: #FFFFFF !important;
+  border-radius: 20px !important;
+  padding: clamp(22px, 2.6vw, 36px) !important;
+  margin-bottom: clamp(14px, 1.6vw, 20px) !important;
+  box-shadow: 0 1px 2px rgba(16,26,36,.04);
+}
+#page-about .belief{ border-top: 0 !important; }
+#page-about .value-grid{ gap: 0 !important; }
+#page-about .cases-grid{ gap: clamp(18px,2.4vw,32px) !important; }
+#page-about .team-card,
+#page-about .case-card{ transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s cubic-bezier(.16,1,.3,1); }
+#page-about .team-card:hover,
+#page-about .case-card:hover{ transform: translateY(-3px); box-shadow: 0 16px 34px -20px rgba(16,26,36,.26); }
+
+/* —— 20.4 资质页：证书 / 设备 / 车间 / 3Q 各成卡 —— */
+#page-qualifications .eq-acc,
+#page-qualifications .iqoq-row,
+#page-qualifications .qual-det{
+  background: #FFFFFF !important;
+  border-radius: 20px !important;
+  padding: clamp(20px, 2.4vw, 32px) !important;
+  margin-bottom: clamp(14px, 1.6vw, 20px) !important;
+  box-shadow: 0 1px 2px rgba(16,26,36,.04);
+}
+/* ⚠️ 不要强行改列数：certs.js 动态渲染 4 张证书，改成 2 列会把容器撑破、两侧被裁。
+   保留原有排布，只给卡片容器加底色与内距。 */
+/* ⚠️ 证书区是**轮播**（certs.js 渲染 + 左右箭头），不是静态网格。
+   加 padding 或改列数都会撑破轮播的宽度计算（实测两侧被裁、比例丢失）。
+   ⇒ 保持原布局，不做卡片化。 */
+#page-qualifications .img-cert-card{ transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s cubic-bezier(.16,1,.3,1); }
+#page-qualifications .img-cert-card:hover{ transform: translateY(-3px); box-shadow: 0 16px 34px -20px rgba(16,26,36,.26); }
+#page-qualifications .qual-env-desc{ max-width: none !important; }
+
+/* —— 20.5 内页 section 标题贴到卡片上方，不要悬空在灰底中央 —— */
+#page-products .sec-header,
+#page-mold .sec-header,
+#page-about .sec-header,
+#page-qualifications .sec-header{
+  max-width: 1240px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: left !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+#page-about .sec-header .line,
+#page-qualifications .sec-header .line{ margin-left: 0 !important; }
+#page-about .sec-header p,
+#page-qualifications .sec-header p{ margin-left: 0 !important; }
+
+@media (max-width: 900px){
+  #page-products .flow-block,
+  #page-mold .mold-sec,
+  #page-about .about-2col,
+  #page-about .belief,
+  #page-about .value-grid,
+  #page-about .cases-grid,
+  #page-about .team-grid,
+  #page-about .vvip-wrap,
+  #page-about .partners-map,
+  #page-qualifications .eq-acc,
+  #page-qualifications .iqoq-row,
+  #page-qualifications .qual-det{ border-radius: 16px !important; padding: 18px !important; }
+  #page-qualifications .cert-gallery,
+  #page-qualifications .workshop-gallery{ grid-template-columns: 1fr; }
+}
+
+
+/* 白卡内的产品图需要自己的底，否则白图浮在白卡上等于没有边界 */
+#page-products .fb-stage{ background: #F6F8FA !important; }
+#page-mold .fb-stage{ background: #F6F8FA !important; }
+
+
+/* ══ 21. 内页滚动渐入（用户要求补动态效果）════════════════════════════
+   内页区块多为静态渲染，没有 .reveal。这里统一给主要卡片加一次"上浮淡入"，
+   由 index.html 末尾的小脚本用 IntersectionObserver 驱动。
+   ⚠️ 只加在整块卡片上，不逐元素加 —— 否则一屏十几个元素各自淡入，会很吵。 */
+.rf-rise{
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+  will-change: opacity, transform;
+}
+.rf-rise.rf-in{ opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce){
+  .rf-rise{ opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-block, .fb-slide, .prod-tab-btn::after { transition: none !important; }
+}
+
+/* ══ 22. 2026-12-03 第五轮：撤掉整站灰底 ═══════════════════════════════
+   用户质疑「整个网站的背景做灰色？你怎么想的？」—— 这个判断确实有问题。
+   灰底白卡是 SMC 的做法，但 SMC 灰得很浅（#F3F3F3）且内容密度高；
+   我们内容少、区块大，灰底 + 白卡反而把页面切成一块块"漂浮的板子"，
+   留白全落在灰缝里，看起来既空又淡。
+   ⇒ 改回**白底**，靠「1px 边框 + 微投影」区分卡片，层次更实、页面更亮。
+   深色只留给节奏断点（媒体带 / CTA / 地图），不再铺满整页。 */
+
+:root{
+  --rf-ink:   #16232F;
+  --rf-body:  #4B5765;
+  --rf-muted: #7B8593;
+  --rf-line:  #E7EAEE;
+  --rf-paper: #FFFFFF;
+  --rf-tint:  #F5F7F9;
+  --rf-deep:  #0E2438;
+}
+
+/* —— 22.1 全站页面底色回白 —— */
+#page-home,
+#page-products, #page-mold, #page-about, #page-qualifications,
+#page-news, #page-faq, #page-careers, #page-contact,
+#page-privacy, #page-terms { background: #FFFFFF !important; }
+
+#page-home { background: #FFFFFF !important; }
+
+/* —— 22.2 大容器：白 + 1px 边框 + 微投影（不再靠灰底衬托）—— */
+#page-home .hb,
+#page-products .flow-block,
+#page-mold .mold-sec,
+#page-about .about-2col,
+#page-about .belief,
+#page-about .value-grid,
+#page-about .cases-grid,
+#page-about .team-grid,
+#page-about .vvip-wrap,
+#page-qualifications .eq-acc,
+#page-qualifications .iqoq-row,
+#page-qualifications .qual-det {
+  background: #FFFFFF !important;
+  border: 1px solid var(--rf-line) !important;
+  box-shadow: 0 1px 3px rgba(16,26,36,.045) !important;
+}
+
+/* —— 22.3 卡内小元素保留浅底，形成第二层 —— */
+#page-home .hb .sector-card,
+#page-home .hb .news-card,
+#page-home .hb .home-news-more { background: var(--rf-tint) !important; }
+#page-home .hb .news-card:nth-child(1) {
+  background: linear-gradient(135deg, #12253C 0%, #0B1626 100%) !important;
+}
+
+/* —— 22.4 文字加深一档：原来的 #4F4F4F 在大面积白底上偏灰 —— */
+#page-home .sec-header h2,
+#page-about .sec-header h2,
+#page-qualifications .sec-header h2 { color: var(--rf-ink) !important; }
+#page-about .about-text p,
+#page-qualifications .qual-env-desc { color: var(--rf-body) !important; }
+
+/* —— 22.5 区块标题左侧加一道品牌色短条，给白页一个视觉锚点 —— */
+#page-about .sec-header,
+#page-qualifications .sec-header,
+#page-products .sec-header,
+#page-mold .sec-header { position: relative; }
+
+#page-about .sec-header h2::before,
+#page-qualifications .sec-header h2::before,
+#page-products .sec-header h2::before,
+#page-mold .sec-header h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px; height: 22px;
+  border-radius: 2px;
+  background: var(--brand, #D87830);
+  margin-right: 14px;
+  vertical-align: -1px;
+}
+
+/* ══ 23. About 页：hero 配图 / 统计改横向带 / 价值卡配图 ═══════════════ */
+
+/* —— 23.1 hero：左文右图，撑满一屏宽度但不留白 —— */
+#page-about .about-hero{
+  background: #FFFFFF !important;
+  padding: 0 !important;
+  text-align: left !important;
+  border-bottom: 0 !important;
+  overflow: visible !important;
+}
+#page-about .about-hero::before{ display: none !important; }
+
+#page-about .about-hero-grid{
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(26px, 3.4vw, 48px) clamp(24px, 5vw, 64px);
+}
+#page-about .about-hero-copy h1{
+  margin: 0 0 14px !important;
+  font-size: clamp(30px, 3.6vw, 46px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.15 !important;
+  color: var(--rf-ink) !important;
+}
+#page-about .about-hero-copy p{
+  margin: 0 !important;
+  font-size: 15px !important;
+  line-height: 1.85 !important;
+  color: var(--rf-muted) !important;
+  max-width: 460px;
+}
+#page-about .about-hero-chips{
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 20px;
+}
+#page-about .about-hero-chips span{
+  font-size: 11.5px; font-weight: 600; letter-spacing: .08em;
+  color: #8A4A16;
+  background: #FBF0E6;
+  border: 1px solid #F3DFC9;
+  border-radius: 999px;
+  padding: 6px 13px;
+  line-height: 1;
+}
+#page-about .about-hero-media{
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #EEF1F4;
+}
+#page-about .about-hero-media img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* —— 23.2 简介改单栏（右栏数字已移走），文本限宽居中，避免长行 —— */
+#page-about .about-2col{ display: block !important; }
+#page-about .about-text{ max-width: 900px; margin: 0 auto; }
+#page-about .about-text h3{ font-size: 19px !important; font-weight: 600 !important; color: var(--rf-ink) !important; margin: 0 0 14px !important; }
+#page-about .about-text h3 + h3{ margin-top: 30px !important; }
+#page-about .about-text p{ font-size: 14.5px !important; line-height: 1.92 !important; }
+
+/* —— 23.3 统计：6 项横向数据带（替代原右侧 2×3 大数字块）—— */
+#page-about .about-stats-bar{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 1180px;
+  margin: 0 auto clamp(26px, 3vw, 40px);
+  border-top: 1px solid var(--rf-line);
+  border-bottom: 1px solid var(--rf-line);
+  background: #FFFFFF;
+}
+#page-about .about-stats-bar .as-item{
+  padding: 22px 10px 20px !important;
+  text-align: center;
+  border-left: 1px solid var(--rf-line);
+  background: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#page-about .about-stats-bar .as-item:first-child{ border-left: 0; }
+#page-about .about-stats-bar .num{
+  font-size: 27px !important;
+  font-weight: 600 !important;
+  color: var(--brand-strong, #A34B10) !important;
+  letter-spacing: -.02em;
+  line-height: 1;
+  margin-bottom: 9px;
+}
+#page-about .about-stats-bar .label{
+  font-size: 11.5px !important;
+  color: var(--rf-muted) !important;
+  letter-spacing: .02em;
+  line-height: 1.45;
+}
+
+/* —— 23.4 价值卡：左文右图，填满卡片、给页面配图 —— */
+#page-about .value-grid--2{
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  background: #FFFFFF !important;
+}
+#page-about .value-grid--2 .value-card{
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 168px;
+  align-items: center;
+  gap: 20px;
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  padding: 26px 26px 26px 28px !important;
+  min-height: 0 !important;
+  box-shadow: none !important;
+}
+#page-about .value-grid--2 .value-card:first-child{ border-left: 0 !important; }
+#page-about .value-grid--2 .vc-icon{
+  grid-column: 1; grid-row: 1;
+  width: 44px; height: 44px;
+  margin: 0 0 14px !important;
+  border-radius: 12px;
+  background: #FBF0E6;
+  color: var(--brand, #D87830);
+  display: flex; align-items: center; justify-content: center;
+}
+#page-about .value-grid--2 .vc-icon svg{ width: 22px; height: 22px; }
+#page-about .value-grid--2 .value-card h4{
+  grid-column: 1; grid-row: 2;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.6 !important;
+  color: var(--rf-ink) !important;
+  margin: 0 !important;
+  letter-spacing: -.005em;
+}
+#page-about .value-grid--2 .vc-media{
+  grid-column: 2; grid-row: 1 / span 2;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #F2F4F7;
+}
+#page-about .value-grid--2 .vc-media img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+#page-about .value-grid--2 .value-card:hover .vc-media img{ transform: scale(1.05); }
+
+@media (max-width: 1000px){
+  #page-about .about-hero-grid{ grid-template-columns: 1fr; gap: 22px; }
+  #page-about .about-hero-media{ aspect-ratio: 16 / 9; }
+  #page-about .about-stats-bar{ grid-template-columns: repeat(3, 1fr); }
+  #page-about .about-stats-bar .as-item:nth-child(4){ border-left: 0; }
+  #page-about .about-stats-bar .as-item:nth-child(n+4){ border-top: 1px solid var(--rf-line); }
+  #page-about .value-grid--2{ grid-template-columns: 1fr !important; }
+  #page-about .value-grid--2 .value-card{ border-left: 0 !important; border-top: 1px solid var(--rf-line) !important; }
+  #page-about .value-grid--2 .value-card:first-child{ border-top: 0 !important; }
+}
+@media (max-width: 600px){
+  #page-about .about-stats-bar{ grid-template-columns: repeat(2, 1fr); }
+  #page-about .about-stats-bar .as-item:nth-child(odd){ border-left: 0; }
+  #page-about .about-stats-bar .as-item:nth-child(n+3){ border-top: 1px solid var(--rf-line); }
+  #page-about .value-grid--2 .value-card{ grid-template-columns: minmax(0,1fr) 120px; padding: 18px !important; }
+}
+
+/* —— 23.5 修正：hero 下方空白过大、价值卡文字被挤成窄柱 —— */
+
+/* hero：底部内距压掉一半，紧接正文 */
+#page-about .about-hero-grid{
+  padding-bottom: clamp(18px, 2.2vw, 30px) !important;
+}
+#page-about .about-hero{ padding-bottom: 0 !important; }
+#page-about .inner-content{ margin-top: clamp(4px, .8vw, 10px) !important; }
+#page-about .sec-header#about-who{ padding-top: 8px !important; }
+
+/* 价值卡改「上图下文」的竖版：文字回到整宽，图铺满卡底 */
+#page-about .value-grid--2 .value-card{
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  padding: 26px 26px 0 !important;
+  gap: 0 !important;
+}
+#page-about .value-grid--2 .vc-icon{
+  margin: 0 0 16px !important;
+}
+#page-about .value-grid--2 .value-card h4{
+  margin: 0 0 20px !important;
+  font-size: 16.5px !important;
+  line-height: 1.65 !important;
+}
+#page-about .value-grid--2 .vc-media{
+  width: auto !important;
+  margin: 0 -26px !important;
+  aspect-ratio: 21 / 8 !important;
+  border-radius: 0 !important;
+  align-self: stretch;
+}
+
+/* ══ 24. 全球合作伙伴地图：通栏深蓝贴纸 → 有边界的深色卡片 ═════════════
+   原状：width:100vw 铺满屏幕、海洋=页面底色、大陆深蓝 #304878、标签黑色。
+   问题：一条横向深色带直接压在正文上，两侧没有边界，像误贴了一张图；
+        标签在浅色/深色交界处时隐时现。
+   改法：收进 1180 内容列 + 18px 圆角 + 深墨蓝底，大陆用略亮的蓝灰，
+        标签改浅色，航线保持品牌橙。深色块有了明确边界，就不再突兀。 */
+
+#page-about .partners-map{
+  width: auto !important;
+  max-width: 1180px !important;
+  margin: 0 auto clamp(30px, 3.4vw, 46px) !important;
+  padding: clamp(12px, 1.6vw, 22px) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(160deg, #12283F 0%, #0A1B2C 100%) !important;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 18px 44px -28px rgba(10,27,44,.55);
+}
+#page-about .partner-map-inner{ border-radius: 10px; overflow: hidden; }
+
+/* 大陆：深底上的中蓝灰；合作国：品牌橙的冷色对应（亮蓝） */
+#map-continents path{ fill: #1E3A57 !important; stroke: #12283F !important; stroke-width: .5 !important; }
+#map-continents path.partner-country{ fill: #2F6FA8 !important; stroke: #2F6FA8 !important; }
+
+/* 标签：深底必须浅字，且去掉白色描边（原来在白背景上用的） */
+#page-about .map-marker-label,
+#page-about text.map-marker-label{
+  fill: #D6E3F0 !important;
+  stroke: none !important;
+  stroke-width: 0 !important;
+  font-size: 8.5px;
+}
+#page-about .map-leader{ stroke: rgba(255,255,255,.22) !important; }
+
+/* 飞线与标记保持品牌橙，在深底上更醒目 */
+#page-about .map-marker-dot{ fill: #F0985A !important; stroke: #0A1B2C !important; stroke-width: 1 !important; }
+#page-about .map-hq-pin{ stroke: #0A1B2C !important; }
+
+/* 地图上方的标题与卡片之间留出关系 */
+#page-about .sec-header#about-partners{ margin-bottom: 10px !important; }
+
+/* ══ 25. 证书轮播：3 张整屏 + 吸附对齐（原来始终露出半张卡）════════════
+   实测：容器 1220，卡片 340 ⇒ 每屏 3.5 张，首尾永远各切一半，观感很碎。
+   改成 flex 定宽 = (100% - 2×gap)/3，正好 3 张；加 scroll-snap 让每次
+   滚动停在卡片边界，不再停在半张上。卡图限高，避免 A4 竖版把卡片拉得过高。 */
+
+#page-qualifications #qual-overview{
+  display: flex !important;
+  gap: 20px !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#page-qualifications #qual-overview::-webkit-scrollbar{ display: none; }
+
+#page-qualifications #qual-overview .img-cert-card{
+  flex: 0 0 calc((100% - 40px) / 3) !important;
+  max-width: none !important;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+#page-qualifications #qual-overview .img-cert-card img{
+  height: 300px !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  background: #F7F8FA;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px){
+  #page-qualifications #qual-overview .img-cert-card{ flex: 0 0 calc((100% - 20px) / 2) !important; }
+  #page-qualifications #qual-overview .img-cert-card img{ height: 220px !important; }
+}
+@media (max-width: 560px){
+  #page-qualifications #qual-overview .img-cert-card{ flex: 0 0 78% !important; }
+  #page-qualifications #qual-overview .img-cert-card img{ height: 190px !important; }
+}
+
+/* 证书容器左右各有 48px 内距 ⇒ 3 张卡永远差 49px 露半张。
+   把内距收到 0，3 张正好铺满可视宽。 */
+#page-qualifications #qual-overview,
+#page-qualifications .cert-scroll{ padding-left: 0 !important; padding-right: 0 !important; }
+
+/* ══ 26. 新闻页 / 询盘页 ═══════════════════════════════════════════════ */
+
+/* —— 26.1 新闻页：图片圆角跟随卡片、网格放松、日期改标签 —— */
+#page-news .inner-content{ padding-top: clamp(8px, 1.4vw, 18px) !important; }
+#page-news .news-feature{ overflow: hidden; border-radius: 16px !important; }
+#page-news .nf-img{ border-radius: 0 !important; }
+#page-news .news-feature img{ display: block; }
+#page-news .news-grid{ gap: clamp(18px, 2vw, 26px) !important; }
+#page-news .news-card-v2{
+  border-radius: 14px !important;
+  border-color: var(--rf-line) !important;
+  overflow: hidden;
+  transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+}
+#page-news .news-card-v2:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -24px rgba(16,26,36,.28);
+  border-color: #DCE3EA !important;
+}
+#page-news .news-card-v2 img{ transition: transform .6s cubic-bezier(.16,1,.3,1); }
+#page-news .news-card-v2:hover img{ transform: scale(1.04); }
+#page-news .news-card-v2 .date,
+#page-news .nf-info .date{
+  display: inline-block;
+  font-size: 11px !important;
+  letter-spacing: .08em;
+  color: #8A4A16 !important;
+  background: #FBF0E6;
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1;
+}
+#page-news .nf-info h3{ font-weight: 600 !important; letter-spacing: -.015em; }
+#page-news .nf-info .read-more,
+#page-news .nf-info a{ color: var(--brand-strong, #A34B10) !important; }
+
+/* —— 26.2 询盘页：三卡去橙条、两栏对齐 —— */
+#page-contact .purchase-card{
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 14px !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+  transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+}
+#page-contact .purchase-card::before,
+#page-contact .purchase-card::after{ display: none !important; }
+#page-contact .purchase-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -26px rgba(16,26,36,.26);
+  border-color: #DCE3EA !important;
+}
+#page-contact .purchase-card .pc-icon{
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: #FBF0E6;
+  color: var(--brand, #D87830);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+}
+#page-contact .purchase-card .pc-icon svg{ width: 22px; height: 22px; }
+#page-contact .purchase-card h3{ font-size: 16px !important; font-weight: 600 !important; color: var(--rf-ink) !important; }
+#page-contact .purchase-card .pc-btn{
+  border-radius: 999px !important;
+  background: var(--brand, #D87830) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 9px 20px !important;
+  display: inline-block;
+}
+
+#page-contact .contact-2col{
+  display: grid !important;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr) !important;
+  gap: clamp(28px, 4vw, 56px) !important;
+  align-items: start !important;
+  max-width: 1180px;
+  margin: 0 auto clamp(30px, 3.4vw, 46px);
+}
+#page-contact .ci-block{ background: #F8F9FB; border: 1px solid var(--rf-line); border-radius: 14px; padding: 26px 26px 24px; }
+#page-contact .contact-form{ background: #FFFFFF; border: 1px solid var(--rf-line); border-radius: 14px; padding: 26px 26px 24px; }
+#page-contact .contact-form .fg input,
+#page-contact .contact-form .fg select,
+#page-contact .contact-form .fg textarea{
+  border-radius: 8px !important;
+  border-color: #E2E7EC !important;
+  background: #FAFBFC !important;
+}
+#page-contact .contact-form .fg input:focus,
+#page-contact .contact-form .fg select:focus,
+#page-contact .contact-form .fg textarea:focus{
+  border-color: var(--brand, #D87830) !important;
+  background: #FFFFFF !important;
+  outline: none;
+}
+#page-contact .section-subheading{ text-align: left !important; max-width: 1180px; margin: 0 auto clamp(14px, 2vw, 22px) !important; }
+#page-contact .section-subheading h2{
+  position: relative;
+  font-size: clamp(22px, 2.4vw, 30px) !important;
+  font-weight: 600 !important;
+  color: var(--rf-ink) !important;
+  padding-left: 16px;
+}
+#page-contact .section-subheading h2::before{
+  content:""; position:absolute; left:0; top: 50%; transform: translateY(-50%);
+  width: 4px; height: 22px; border-radius: 2px; background: var(--brand, #D87830);
+}
+
+@media (max-width: 900px){
+  #page-contact .contact-2col{ grid-template-columns: 1fr !important; }
+  #page-news .news-grid{ grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+}
+@media (max-width: 560px){
+  #page-news .news-grid{ grid-template-columns: 1fr !important; }
+}
+
+/* —— 26.3 询盘页 hero：标题左对齐、副标题却居中 ⇒ 统一左基线 —— */
+#page-contact .inner-hero{ text-align: left !important; }
+#page-contact .inner-hero p{ text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
+
+/* 新闻页日期标签：动态渲染的节点没有 .date 类时用结构定位 */
+#page-news .news-card-v2 > span:first-child,
+#page-news .news-card-v2 .news-date{
+  display: inline-block;
+  font-size: 11px !important;
+  letter-spacing: .06em;
+  color: #8A4A16 !important;
+  background: #FBF0E6;
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+/* 新闻卡真实结构：a.news-card-v2 > .nc-img + .nc-body > time.nc-date */
+#page-news .news-card-v2 .nc-date{
+  display: inline-block !important;
+  font-size: 11px !important;
+  letter-spacing: .06em;
+  color: #8A4A16 !important;
+  background: #FBF0E6;
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1;
+  margin-bottom: 9px;
+  font-weight: 500;
+}
+#page-news .news-card-v2 .nc-img{ overflow: hidden; }
+#page-news .news-card-v2 .nc-img img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+#page-news .news-card-v2 .nc-body h3,
+#page-news .news-card-v2 .nc-body h4{
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  color: var(--rf-ink) !important;
+  letter-spacing: -.01em;
+}
+#page-news .news-card-v2:hover .nc-body h3,
+#page-news .news-card-v2:hover .nc-body h4{ color: var(--brand-strong, #A34B10) !important; }
+
+/* ══ 27. 收尾微调 ═════════════════════════════════════════════════════ */
+
+/* 首页区块标题也加品牌橙短条（此前只有内页有，首页仍偏"淡"） */
+#page-home .hb .sec-header h2{ position: relative; padding-left: 16px; }
+#page-home .hb .sec-header h2::before{
+  content: "";
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 4px; height: 20px; border-radius: 2px;
+  background: var(--brand, #D87830);
+}
+
+/* About：hero 与正文之间再收一档 */
+#page-about .inner-hero.about-hero{ margin-bottom: 0 !important; padding-bottom: 0 !important; }
+#page-about .inner-content{ padding-top: 0 !important; }
+#page-about .sec-header#about-who{ padding-top: 0 !important; margin-top: 0 !important; }
+
+/* 询盘页三卡：收紧上下留白，卡片别显得空 */
+#page-contact .purchase-card{ padding: 26px 22px 24px !important; }
+
+/* ══ 28. 视觉统一：冷调摄影 / 去假头像 / 地图与证书重做 ════════════════
+   问题诊断（用户 2026-12-03 17:34 反馈六图）：
+     ① Core Values 两张图一张白底商品图、一张蓝色车间图，冷暖与风格完全不同
+     ② Our Team 是**彩色字母圆**(深蓝/青/绿/紫)，本质是假头像 → 廉价感最强的一处
+     ③ VVIP 是三个浅灰方块，灰扑扑没有层次
+     ④ 地图 深底 + 亮蓝版图块，像补丁
+     ⑤ 证书卡里图片上下大片留白、标签居中，像商品列表
+   统一方向：冷中性 + 低饱和 + 单一强调色（品牌橙）。图片一律做冷调统一，
+   不用彩色块，不用假人像。 */
+
+/* —— 28.1 Core Values：图在上、文在下；两张不同来源的图统一为冷调 —— */
+#page-about .value-grid--2 .value-card{
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+#page-about .value-grid--2 .vc-media{
+  order: -1;
+  margin: 0 !important;
+  aspect-ratio: 16 / 10 !important;
+  border-radius: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+#page-about .value-grid--2 .vc-media img{
+  filter: saturate(.42) contrast(1.04) brightness(1.02);
+  transform: scale(1.01);
+}
+/* 冷调叠层：把白底商品图与车间图统一到同一个蓝灰色温 */
+#page-about .value-grid--2 .vc-media::after{
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg, rgba(19,52,86,.52) 0%, rgba(19,52,86,.22) 55%, rgba(19,52,86,.42) 100%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+#page-about .value-grid--2 .vc-icon{
+  margin: 24px 26px 14px !important;
+  width: 38px !important; height: 38px !important;
+  border-radius: 10px;
+  background: #F1F5F9 !important;
+  color: #16324F !important;
+}
+#page-about .value-grid--2 .value-card h4{
+  margin: 0 26px 26px !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  color: #16232F !important;
+  font-weight: 600 !important;
+}
+
+/* —— 28.2 Our Team：删掉彩色字母圆，改「编号 + 姓名 + 职务 + 履历」名录 —— */
+#page-about .team-grid{ counter-reset: tm; }
+#page-about .team-card{
+  counter-increment: tm;
+  text-align: left !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  position: relative;
+  padding-top: 18px !important;
+  border-top: 2px solid #16324F !important;
+  min-height: 0 !important;
+}
+#page-about .team-card::before{
+  content: "0" counter(tm);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #94A3B3;
+  margin-bottom: 10px;
+}
+#page-about .team-card .team-avatar{ display: none !important; }
+#page-about .team-card h4{
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: #16232F !important;
+  margin: 0 0 4px !important;
+  letter-spacing: -.01em;
+}
+#page-about .team-card .role{
+  font-size: 12px !important;
+  color: #A0521B !important;
+  letter-spacing: .04em;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+#page-about .team-card .bio{
+  font-size: 12.5px !important;
+  line-height: 1.78 !important;
+  color: #5B6775 !important;
+  margin: 0 !important;
+  max-width: none !important;
+}
+#page-about .team-card:hover{ transform: none !important; box-shadow: none !important; }
+#page-about .team-grid{ gap: clamp(22px, 2.6vw, 38px) !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+
+/* —— 28.3 VVIP：灰方块 → 白卡 + 序号 + 细线，去掉"灰扑扑" —— */
+#page-about .vvip-wrap{
+  background: #FFFFFF !important;
+  border: 1px solid var(--rf-line) !important;
+  border-radius: 16px !important;
+  padding: clamp(24px, 3vw, 38px) !important;
+}
+#page-about .vvip-chips{ gap: 8px !important; margin: 0 0 26px !important; }
+#page-about .vvip-chip{
+  background: #F4F7FA !important;
+  border: 1px solid #E3EAF1 !important;
+  color: #33475B !important;
+  font-size: 12px !important;
+  padding: 7px 13px !important;
+  border-radius: 6px !important;
+}
+#page-about .vvip-grid{ gap: 0 !important; counter-reset: vp; }
+#page-about .vvip-card{
+  counter-increment: vp;
+  background: none !important;
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 4px clamp(16px, 2vw, 26px) 4px clamp(16px, 2vw, 26px) !important;
+}
+#page-about .vvip-card:first-child{ border-left: 0 !important; padding-left: 0 !important; }
+#page-about .vvip-card h4{
+  font-size: 15.5px !important;
+  font-weight: 600 !important;
+  color: #16232F !important;
+  margin: 0 0 8px !important;
+}
+#page-about .vvip-card h4::before{
+  content: "0" counter(vp);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: #94A3B3;
+  margin-bottom: 10px;
+}
+#page-about .vvip-card p{ font-size: 13px !important; line-height: 1.8 !important; color: #5B6775 !important; margin: 0 !important; }
+
+/* —— 28.4 地图：深底亮蓝块 → 浅灰卡 + 低对比版图 + 橙色航线 —— */
+#page-about .partners-map{
+  background: #F4F7FA !important;
+  border: 1px solid #E3EAF1 !important;
+  box-shadow: none !important;
+  padding: clamp(10px, 1.4vw, 18px) !important;
+  border-radius: 16px !important;
+}
+#page-about #map-continents path{ fill: #DFE8F1 !important; stroke: #CEDAE6 !important; stroke-width: .5 !important; }
+#page-about #map-continents path.partner-country{ fill: #A9C2D8 !important; stroke: #A9C2D8 !important; }
+#page-about .map-marker-label{
+  fill: #2C3E50 !important;
+  stroke: none !important;
+  stroke-width: 0 !important;
+  font-size: 8.5px !important;
+  font-weight: 600 !important;
+}
+#page-about .map-leader{ stroke: #B7C6D6 !important; }
+#page-about .map-marker-dot{ fill: var(--brand, #D87830) !important; stroke: #FFFFFF !important; stroke-width: 1.2 !important; }
+#page-about .map-hq-pin{ stroke: #FFFFFF !important; }
+
+@media (max-width: 900px){
+  #page-about .vvip-card{ border-left: 0 !important; border-top: 1px solid var(--rf-line) !important; padding: 18px 0 0 !important; }
+  #page-about .vvip-card:first-child{ border-top: 0 !important; }
+}
+
+/* —— 28.5 地图微调：合作国再降对比、标签放大加深 —— */
+#page-about #map-continents path.partner-country{ fill: #C6D8E8 !important; stroke: #C6D8E8 !important; }
+#page-about .map-marker-label{
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  fill: #2A3B4C !important;
+}
+#page-about .map-hq-label{ fill: #A34B10 !important; }
+
+/* —— 28.6 证书：3 张挤成缩略图 → 2 张大图 + 装裱白框 —— */
+#page-qualifications #qual-overview .img-cert-card{
+  flex: 0 0 calc((100% - 20px) / 2) !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#page-qualifications #qual-overview .img-cert-card img{
+  height: 400px !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  background: #FFFFFF;
+  padding: 18px;
+  border: 1px solid #E3EAF1;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px -18px rgba(16,26,36,.30);
+  transition: box-shadow .3s ease, transform .3s cubic-bezier(.16,1,.3,1);
+}
+#page-qualifications #qual-overview .img-cert-card:hover img{
+  box-shadow: 0 18px 40px -22px rgba(16,26,36,.38);
+  transform: translateY(-3px);
+}
+#page-qualifications #qual-overview .img-cert-card .card-label{
+  text-align: left !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  color: #33475B !important;
+  line-height: 1.6;
+  margin-top: 12px;
+  padding: 0 2px;
+}
+@media (max-width: 900px){
+  #page-qualifications #qual-overview .img-cert-card{ flex: 0 0 86% !important; }
+  #page-qualifications #qual-overview .img-cert-card img{ height: 300px !important; padding: 12px; }
+}
+
+/* ══ 29. 按用户 2026-12-03 17:43 的六图反馈修正 ═════════════════════════ */
+
+/* —— 29.1 地图：我上一轮把对比度压没了，名字与点亮都看不见 —— */
+/* 合作国必须比大陆明显更深，才看得出"点亮"；标签必须深色可读 */
+#page-about #map-continents path{ fill: #E4ECF4 !important; stroke: #D3DFEA !important; }
+#page-about #map-continents path.partner-country{ fill: #8FB2D2 !important; stroke: #7FA6C9 !important; }
+#page-about .map-marker-label,
+#page-about svg text{
+  fill: #1B2C3D !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 2.4px !important;
+  paint-order: stroke fill !important;
+  font-size: 9.5px !important;
+  font-weight: 700 !important;
+}
+#page-about .map-hq-label{ fill: #A34B10 !important; }
+#page-about .partners-map{ padding: 0 !important; }
+#page-about .partner-map-inner{ border-radius: 14px; }
+
+/* —— 29.2 团队：去掉 01–04 编号，改预留头像位（用户后续要放真人照）—— */
+#page-about .team-card::before{ content: none !important; display: none !important; }
+#page-about .team-card{ padding-top: 0 !important; border-top: 0 !important; }
+#page-about .team-avatar{
+  display: flex !important;
+  width: 84px !important; height: 84px !important;
+  border-radius: 50% !important;
+  margin: 0 0 18px !important;
+  background: #EDF2F7 !important;
+  border: 1px solid #DFE7EF;
+  overflow: hidden;
+  position: relative;
+}
+#page-about .team-avatar img{ display: none !important; }
+/* 人形剪影占位：灰底 + 极简人形，提示"此处放头像"但不喧宾夺主 */
+#page-about .team-avatar::after{
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23A9B7C6' stroke-width='2.2'%3E%3Ccircle cx='24' cy='18' r='7'/%3E%3Cpath d='M10 42c0-7.7 6.3-14 14-14s14 6.3 14 14' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center 58%;
+  background-size: 46px 46px;
+}
+#page-about .team-card h4{ margin-top: 0 !important; }
+
+/* —— 29.3 证书：不要框子、三张并列、第四张才滚动 —— */
+#page-qualifications #qual-overview{
+  scroll-snap-type: none !important;
+  scroll-behavior: smooth;
+}
+#page-qualifications #qual-overview .img-cert-card{
+  flex: 0 0 calc((100% - 40px) / 3) !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  scroll-snap-align: none !important;
+}
+#page-qualifications #qual-overview .img-cert-card img{
+  height: 340px !important;
+  width: 100% !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+#page-qualifications #qual-overview .img-cert-card:hover img{
+  box-shadow: none !important;
+  transform: none !important;
+}
+#page-qualifications #qual-overview .img-cert-card .card-label{
+  text-align: center !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: #4A5A6B !important;
+  margin-top: 14px;
+  padding: 0 8px;
+  line-height: 1.6;
+}
+
+/* —— 29.4 首页 CTA：不要「左深右图」，要整幅图 + 统一蓝调 —— */
+#page-home .hb-cta{ min-height: clamp(320px, 30vw, 430px); }
+#page-home .hb-cta-media{ position: absolute; inset: 0; z-index: 0; }
+#page-home .hb-cta-media img{
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  /* 图本身先冷调，叠加层再统一色温 —— SMC 的观感来自"整张照片就是蓝的" */
+  filter: saturate(.45) contrast(1.02) brightness(.92);
+}
+#page-home .hb-cta::after{
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(100deg,
+      rgba(9,32,58,.94) 0%,
+      rgba(9,32,58,.86) 28%,
+      rgba(10,38,66,.62) 52%,
+      rgba(12,44,76,.32) 76%,
+      rgba(14,50,84,.18) 100%);
+  pointer-events: none;
+}
+/* 再叠一层冷蓝，把暖色残留压掉 */
+#page-home .hb-cta::before{
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(185deg, rgba(20,70,120,.34) 0%, rgba(12,40,70,.22) 100%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+#page-home .hb-cta-inner{ position: relative; z-index: 2; }
+
+/* —— 29.5 页面背景：SMC 的浅蓝→白渐变（灰底可以，但要渐变与层次）—— */
+#page-home,
+#page-products, #page-mold, #page-about, #page-qualifications,
+#page-news, #page-faq, #page-careers, #page-contact{
+  background: linear-gradient(180deg, #EDF3F9 0%, #F7FAFD 26%, #FFFFFF 62%) !important;
+  background-attachment: local;
+}
+/* 内页 hero 融入同一渐变，不再单独压一层底色 */
+#page-products .inner-hero,
+#page-qualifications .inner-hero,
+#page-news .inner-hero,
+#page-faq .inner-hero,
+#page-careers .inner-hero,
+#page-contact .inner-hero,
+#page-about .inner-hero{
+  background: transparent !important;
+}
+
+/* —— 29.6 修正：特异性不足导致头像占位被 28.2 的 display:none 压住 —— */
+#page-about .team-card .team-avatar{
+  display: flex !important;
+  width: 84px !important; height: 84px !important;
+  border-radius: 50% !important;
+  margin: 0 0 18px !important;
+  background: #EDF2F7 !important;
+  border: 1px solid #DFE7EF !important;
+  overflow: hidden;
+  position: relative;
+}
+#page-about .team-card .team-avatar img{ display: none !important; }
+#page-about .team-card .team-avatar::after{
+  content: "";
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23A9B7C6' stroke-width='2.2'%3E%3Ccircle cx='24' cy='18' r='7'/%3E%3Cpath d='M10 42c0-7.7 6.3-14 14-14s14 6.3 14 14' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center 56%;
+  background-size: 44px 44px;
+}
+
+/* —— 29.7 地图标签：白描边过厚把小字糊住了，收到 1.2px、字号回 10 —— */
+#page-about .map-marker-label,
+#page-about svg text{
+  stroke-width: 1.2px !important;
+  font-size: 10px !important;
+  fill: #16283A !important;
+}
+
+/* —— 29.8 内页顶部：hero 与内容之间的空档收紧（SMC 的标题区很紧凑）—— */
+#page-products .inner-hero,
+#page-qualifications .inner-hero,
+#page-news .inner-hero,
+#page-faq .inner-hero,
+#page-careers .inner-hero,
+#page-contact .inner-hero{
+  padding-top: clamp(30px, 3.4vw, 46px) !important;
+  padding-bottom: clamp(22px, 2.4vw, 34px) !important;
+}
+#page-products .prod-tabs{ margin-top: 0 !important; }
+#page-products .inner-content{ padding-top: 0 !important; }
+#page-qualifications .inner-content,
+#page-news .inner-content{ padding-top: 0 !important; }
+
+/* ══ 30. 首页首屏：白字压在亮车间图上读不清 —— 补冷调遮罩 ═══════════
+   原遮罩用 --overlay-dark/dim/accent，实测几乎不起作用（图太亮、变量太淡）。
+   SMC 式的做法：整幅图冷调 + 左深右浅的蓝黑遮罩，标题纯白细字重。 */
+
+#page-home .hero-slides .hero-slide{
+  filter: saturate(.5) contrast(1.03) brightness(.94);
+}
+#page-home .hero .hero-overlay{
+  background:
+    linear-gradient(100deg,
+      rgba(7,24,43,.92) 0%,
+      rgba(7,24,43,.78) 34%,
+      rgba(9,30,53,.46) 62%,
+      rgba(11,36,62,.20) 100%),
+    linear-gradient(180deg,
+      rgba(5,18,33,.30) 0%,
+      rgba(5,18,33,0) 42%,
+      rgba(5,18,33,.42) 100%) !important;
+}
+#page-home .hero h1{
+  font-size: clamp(34px, 4.6vw, 62px) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.02em !important;
+  line-height: 1.16 !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 28px rgba(0,0,0,.28);
+}
+/* 原来第二行是橙色渐变字，在照片上像广告标语；统一白字，橙色只留给按钮 */
+#page-home .hero h1 span,
+#page-home .hero h1 strong,
+#page-home .hero h1 em{
+  color: #FFFFFF !important;
+  background: none !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+#page-home .hero .hero-sub{
+  font-size: 15px !important;
+  letter-spacing: 0 !important;
+  line-height: 1.85 !important;
+  color: rgba(255,255,255,.86) !important;
+  opacity: 1 !important;
+  max-width: 520px;
+}
+#page-home .hero .hero-content{ text-align: left !important; align-items: flex-start !important; }
+#page-home .hero .hero-actions{ justify-content: flex-start !important; }
+#page-home .hero .hero-tag{
+  background: rgba(255,255,255,.12) !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  color: #fff !important;
+  letter-spacing: .12em !important;
+  backdrop-filter: blur(4px);
+}
+
+/* 首屏标题两行之间空隙过大（原为两个块级元素各带 margin），收紧；副标题提一档 */
+#page-home .hero h1 > *{ margin: 0 !important; display: block; line-height: 1.1 !important; }
+#page-home .hero h1 > * + *{ margin-top: 6px !important; }
+#page-home .hero .hero-sub{
+  font-size: 15.5px !important;
+  margin-top: 20px !important;
+  color: rgba(255,255,255,.9) !important;
+}
+
+/* 三行/两行标题的实际行距由 h1 自身 line-height 决定（实测约 1.7），收到 1.14 */
+#page-home .hero h1{
+  line-height: 1.14 !important;
+  margin: 0 !important;
+}
+#page-home .hero h1 > * + *{ margin-top: 2px !important; }
+
+/* 真正的空隙来源：h1 内是 <span>…</span><br><strong>…</strong>
+   我把 span/strong 设成 block 之后，<br> 仍然占一整行（实测高 73px）。
+   既然两段已经是块级，<br> 必须隐藏，否则中间空出一行。 */
+#page-home .hero h1 > br{ display: none !important; }
+#page-home .hero h1 > *:not(br){ display: block !important; }
+
+/* ══ 31. 2026-12-04 按用户批复重做（第一组：撤销 / 回滚 / 铺满）════════ */
+
+/* —— 31.1 取消所有图片滤镜（用户明确：不要铺图上的滤镜）—— */
+#page-home .hero-slides .hero-slide{ filter: none !important; }
+#page-home .hb-cta-media img{ filter: none !important; }
+#page-about .value-grid--2 .vc-media img{ filter: none !important; }
+#page-about .value-grid--2 .vc-media::after{ display: none !important; }
+#page-home .hb-cta::before{ display: none !important; }
+
+/* —— 31.2 证书：恢复线上原样（白卡 + 340 宽 + 3.5 张 + 自动滚）—— */
+#page-qualifications #qual-overview{
+  display: flex !important;
+  gap: 20px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  scroll-snap-type: none !important;
+  padding-bottom: 18px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  scroll-behavior: auto !important;
+}
+#page-qualifications #qual-overview .img-cert-card{
+  flex: 0 0 auto !important;
+  width: 340px !important;
+  max-width: 82vw !important;
+  border: 1px solid #E3E7EC !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  overflow: hidden;
+  padding: 0 !important;
+  box-shadow: none !important;
+  scroll-snap-align: none !important;
+}
+#page-qualifications #qual-overview .img-cert-card img{
+  width: 100% !important;
+  height: auto !important;
+  object-fit: fill !important;
+  background: none !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+#page-qualifications #qual-overview .img-cert-card .card-label{
+  padding: 16px 20px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: .04em !important;
+  color: #4A5A6B !important;
+  text-align: center !important;
+  border-top: 1px solid #E3E7EC;
+  margin: 0 !important;
+  line-height: 1.6;
+}
+
+/* —— 31.3 产品图：撑满格子，去掉上下白边 —— */
+#page-products .fb-slide img{
+  object-fit: cover !important;
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+}
+#page-products .fb-stage{
+  background: #F2F5F8 !important;
+  border-radius: 10px !important;
+}
+
+/* —— 31.4 About 首屏：去掉右图，改纯文字标题区 —— */
+#page-about .about-hero-grid{
+  grid-template-columns: minmax(0, 1fr) !important;
+  max-width: 1180px;
+  padding-top: clamp(34px, 4vw, 58px) !important;
+  padding-bottom: clamp(30px, 3.6vw, 50px) !important;
+}
+#page-about .about-hero-media{ display: none !important; }
+#page-about .about-hero-copy p{ max-width: 620px; font-size: 16px !important; }
+
+/* —— 31.5 VVIP：去掉 01/02/03 序号 —— */
+#page-about .vvip-card h4::before{ content: none !important; display: none !important; }
+
+/* —— 31.6 生产环境：只留一张图 —— */
+#page-qualifications .workshop-gallery .img-cert-card:nth-child(n+2){ display: none !important; }
+#page-qualifications .workshop-gallery{ display: block !important; }
+#page-qualifications .workshop-gallery .img-cert-card{
+  width: 100% !important;
+  max-width: none !important;
+  aspect-ratio: 21 / 8 !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+}
+#page-qualifications .workshop-gallery .img-cert-card img{
+  width: 100% !important; height: 100% !important; object-fit: cover !important;
+}
+
+/* —— 31.7 标题左基线统一：副标题/卡片不能再往右缩 —— */
+#page-news .sec-header,
+#page-contact .section-subheading,
+#page-about .sec-header,
+#page-qualifications .sec-header{
+  text-align: left !important;
+}
+#page-news .sec-header p,
+#page-about .sec-header p,
+#page-qualifications .sec-header p{
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+  max-width: 760px;
+}
+#page-news .sec-header h2,
+#page-about .sec-header h2,
+#page-qualifications .sec-header h2{ text-align: left !important; }
+#page-contact .section-subheading h2{ padding-left: 16px; }
+#page-contact .contact-2col{ margin-top: 0 !important; }
+
+/* ══ 32. 左蓝右橙渐变（用户指明：所有这类大图都要）═══════════════════
+   SMC 的签名做法：同一张照片上，左边缘压深蓝、右边缘压暖橙，
+   中间保持照片本色，文字落在左侧。
+   统一成一套变量，三处（核心价值 / 首页 CTA / 媒体带）共用。 */
+:root{
+  --grad-blue-1: rgba(8, 40, 68, .94);
+  --grad-blue-2: rgba(8, 40, 68, .55);
+  --grad-orange-1: rgba(206, 88, 28, .88);
+  --grad-orange-2: rgba(206, 88, 28, .30);
+}
+
+/* —— 32.1 核心价值：图铺满整卡、文字压图上、左蓝右橙、卡片拉长 —— */
+#page-about .value-grid--2{ border: 0 !important; background: transparent !important; gap: clamp(18px, 2vw, 26px) !important; }
+#page-about .value-grid--2 .value-card{
+  position: relative;
+  display: block !important;
+  min-height: clamp(300px, 26vw, 380px) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  padding: 0 !important;
+  background: #12293F !important;
+  box-shadow: none !important;
+}
+#page-about .value-grid--2 .vc-media{
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  z-index: 0;
+}
+#page-about .value-grid--2 .vc-media img{
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important;
+  filter: none !important;
+  transform: none !important;
+}
+/* 左蓝 */
+#page-about .value-grid--2 .value-card::before{
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg,
+    var(--grad-blue-1) 0%,
+    var(--grad-blue-2) 34%,
+    rgba(8,40,68,0) 62%);
+  pointer-events: none;
+}
+/* 右橙 */
+#page-about .value-grid--2 .value-card::after{
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(270deg,
+    var(--grad-orange-1) 0%,
+    var(--grad-orange-2) 22%,
+    rgba(206,88,28,0) 50%);
+  pointer-events: none;
+}
+#page-about .value-grid--2 .vc-icon{
+  position: absolute !important;
+  left: 30px !important;
+  bottom: 92px !important;
+  z-index: 2;
+  margin: 0 !important;
+  width: 40px !important; height: 40px !important;
+  border-radius: 50%;
+  background: rgba(255,255,255,.16) !important;
+  border: 1px solid rgba(255,255,255,.34);
+  color: #FFFFFF !important;
+  backdrop-filter: blur(2px);
+}
+#page-about .value-grid--2 .vc-icon svg{ width: 20px; height: 20px; }
+#page-about .value-grid--2 .value-card h4{
+  position: absolute !important;
+  left: 30px !important;
+  right: 30px !important;
+  bottom: 30px !important;
+  z-index: 2;
+  margin: 0 !important;
+  color: #FFFFFF !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  text-shadow: 0 2px 18px rgba(0,0,0,.35);
+  max-width: 78%;
+}
+
+/* —— 32.2 首页 CTA：换成同一套左蓝右橙 —— */
+#page-home .hb-cta::after{
+  background:
+    linear-gradient(90deg,
+      var(--grad-blue-1) 0%,
+      var(--grad-blue-2) 32%,
+      rgba(8,40,68,.10) 60%,
+      rgba(8,40,68,0) 74%),
+    linear-gradient(270deg,
+      var(--grad-orange-1) 0%,
+      var(--grad-orange-2) 20%,
+      rgba(206,88,28,0) 48%) !important;
+}
+
+/* —— 32.3 首页媒体带：同样处理 —— */
+#page-home .hb-band::after{
+  background:
+    linear-gradient(90deg,
+      var(--grad-blue-1) 0%,
+      var(--grad-blue-2) 34%,
+      rgba(8,40,68,0) 64%),
+    linear-gradient(270deg,
+      var(--grad-orange-1) 0%,
+      var(--grad-orange-2) 18%,
+      rgba(206,88,28,0) 44%) !important;
+}
+
+/* —— 32.4 页面渐变：做一版"看得见"的 —— */
+#page-home,
+#page-products, #page-mold, #page-about, #page-qualifications,
+#page-news, #page-faq, #page-careers, #page-contact{
+  background:
+    linear-gradient(180deg, #DCE9F5 0%, #EAF2FA 18%, #F6FAFD 44%, #FFFFFF 70%) !important;
+  background-attachment: scroll !important;
+}
+
+/* 首屏遮罩过重，照片被压成灰蓝 —— 减淡，保可读即可 */
+#page-home .hero .hero-overlay{
+  background:
+    linear-gradient(100deg,
+      rgba(7,26,46,.74) 0%,
+      rgba(7,26,46,.56) 34%,
+      rgba(9,32,55,.26) 64%,
+      rgba(11,38,64,.10) 100%) !important;
+}
+
+/* ══ 33. 重做三块「单调」的区域 ═══════════════════════════════════════ */
+
+/* —— 33.1 模具能力：五格白盒 + 竖线 → 无框数据带（数字大、标签在上）—— */
+#page-mold .mold-sec:first-child{ padding-top: clamp(16px, 2vw, 26px) !important; margin-top: 0 !important; }
+#page-mold .mold-sec .sec-header{ padding-top: 0 !important; padding-bottom: 8px !important; }
+#page-mold .mold-kpi-grid{
+  display: grid !important;
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: clamp(18px, 2.6vw, 40px) !important;
+  border-top: 1px solid #E3EAF1;
+  border-bottom: 1px solid #E3EAF1;
+  padding: clamp(22px, 2.6vw, 34px) 0 !important;
+  margin-top: clamp(6px, 1vw, 14px) !important;
+}
+#page-mold .mold-kpi{
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-align: left !important;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+}
+#page-mold .mold-kpi .ml{
+  font-size: 10.5px !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase;
+  color: #8492A2 !important;
+  margin: 0 0 10px !important;
+  line-height: 1.5 !important;
+  order: 2;
+}
+#page-mold .mold-kpi .mv{
+  font-size: clamp(26px, 2.6vw, 38px) !important;
+  font-weight: 600 !important;
+  color: #16232F !important;
+  letter-spacing: -.025em;
+  line-height: 1.1 !important;
+  order: 1;
+  font-variant-numeric: tabular-nums;
+}
+#page-mold .mold-kpi:first-child .mv{ color: #A34B10 !important; }
+
+/* —— 33.2 IQ/OQ/PQ：灰底三栏 → 白底 + 大字母 + 细线 —— */
+#page-qualifications .iqoq-row{
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 0 !important;
+  border-top: 1px solid #E3EAF1;
+  margin-top: 8px;
+}
+#page-qualifications .iq-item{
+  background: none !important;
+  border-radius: 0 !important;
+  border-left: 1px solid #E3EAF1;
+  padding: clamp(22px, 2.6vw, 34px) clamp(18px, 2.4vw, 30px) !important;
+}
+#page-qualifications .iq-item:first-child{ border-left: 0; padding-left: 0 !important; }
+#page-qualifications .iq-item h4,
+#page-qualifications .iq-item .iq-k{
+  font-size: clamp(26px, 2.4vw, 34px) !important;
+  font-weight: 600 !important;
+  color: #D87830 !important;
+  letter-spacing: -.02em;
+  line-height: 1 !important;
+  margin: 0 0 14px !important;
+}
+#page-qualifications .iq-item h5,
+#page-qualifications .iq-item .iq-t{
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #16232F !important;
+  margin: 0 0 14px !important;
+  letter-spacing: .01em;
+}
+#page-qualifications .iq-item ul{ margin: 0 !important; padding: 0 !important; list-style: none !important; }
+#page-qualifications .iq-item li{
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+  color: #4E5B69 !important;
+  margin-bottom: 8px;
+}
+#page-qualifications .iq-item li::before{
+  content: "";
+  position: absolute; left: 0; top: 11px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #C9D3DE;
+}
+#page-qualifications .iq-item li:last-child{ margin-bottom: 0; }
+
+/* —— 33.3 愿景 / 使命 / 精神：三栏平铺 → 左标签 + 右内容的定义列表 —— */
+#page-about .belief{ background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
+#page-about .belief-head{
+  display: block;
+  margin-bottom: clamp(20px, 2.4vw, 30px);
+  padding-bottom: 0;
+  border: 0;
+}
+#page-about .belief-grid{
+  display: block !important;
+  border-top: 1px solid #E3EAF1;
+}
+#page-about .belief-col{
+  display: grid !important;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 48px);
+  align-items: start;
+  padding: clamp(18px, 2.2vw, 26px) 0;
+  border-bottom: 1px solid #E3EAF1;
+  border-left: 0 !important;
+}
+#page-about .belief-col .bk{
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .14em;
+  color: #A0521B !important;
+  margin: 0 !important;
+  line-height: 1.7;
+}
+#page-about .belief-col p{
+  font-size: 14.5px !important;
+  line-height: 1.95 !important;
+  color: #46525F !important;
+  margin: 0 0 6px !important;
+  max-width: 760px;
+}
+#page-about .belief-col p:last-child{ margin-bottom: 0 !important; }
+#page-about .belief-col .spirit-line{ margin-bottom: 4px !important; }
+@media (max-width: 760px){
+  #page-about .belief-col{ grid-template-columns: 1fr; gap: 8px; }
+}
+
+/* —— 33.4 修正：KPI 标签高度不一导致数字基线错位 —— */
+#page-mold .mold-kpi{ flex-direction: column !important; }
+#page-mold .mold-kpi .ml{
+  order: 1 !important;
+  min-height: 2.9em;
+  display: flex;
+  align-items: flex-end;
+  margin: 0 0 12px !important;
+}
+#page-mold .mold-kpi .mv{
+  order: 2 !important;
+  line-height: 1.08 !important;
+}
+
+/* —— 33.5 修正：弘欧精神有两行，grid 两列会把它甩到左栏 —— */
+#page-about .belief-col > .bk{ grid-column: 1; grid-row: 1; }
+#page-about .belief-col > p:nth-of-type(1){ grid-column: 2; grid-row: 1; }
+#page-about .belief-col > p:nth-of-type(2){ grid-column: 2; grid-row: 2; }
+
+/* —— 33.6 IQ/OQ/PQ 修正：真实结构是 .letter(IQ) + h4(全称)。上一版把 h4 也做成了橙色大字 —— */
+#page-qualifications .iq-item .letter{
+  font-size: clamp(30px, 3vw, 44px) !important;
+  font-weight: 600 !important;
+  color: #D87830 !important;
+  letter-spacing: -.02em;
+  line-height: 1 !important;
+  margin: 0 0 16px !important;
+  display: block;
+}
+#page-qualifications .iq-item h4{
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #16232F !important;
+  letter-spacing: .01em;
+  line-height: 1.5 !important;
+  margin: 0 0 16px !important;
+  text-transform: none;
+}
+#page-qualifications .iq-item h4::before{ content: none !important; }
+#page-qualifications .iq-list{ list-style: none !important; margin: 0 !important; padding: 0 !important; }
+#page-qualifications .iq-list li{
+  position: relative;
+  padding-left: 15px;
+  font-size: 13px !important;
+  line-height: 1.85 !important;
+  color: #4E5B69 !important;
+  margin: 0 0 9px !important;
+}
+#page-qualifications .iq-list li::before{
+  content: "";
+  position: absolute; left: 0; top: 10px;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #C4CFDB;
+}
+
+/* ══ 34. 产品页图文模块：往 SMC 那种「kicker + 大标题 + 段落 + 链接」靠 ══ */
+#page-products .fb-body{ padding: clamp(4px, 1vw, 14px) 0 !important; }
+#page-products .fb-body h3{
+  font-size: clamp(22px, 2.2vw, 30px) !important;
+  font-weight: 600 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -.02em;
+  color: #16232F !important;
+  margin: 0 0 6px !important;
+  position: relative;
+  padding-top: 22px;
+}
+#page-products .fb-body h3::before{
+  content: "";
+  position: absolute; left: 0; top: 0;
+  width: 34px; height: 3px;
+  background: var(--brand, #D87830);
+  border-radius: 2px;
+}
+#page-products .fb-body p{
+  font-size: 14.5px !important;
+  line-height: 1.95 !important;
+  color: #4E5B69 !important;
+  margin: 14px 0 0 !important;
+  max-width: 520px;
+}
+#page-products .fb-tags{
+  margin-top: 20px !important;
+  display: flex; flex-wrap: wrap; gap: 0 !important;
+}
+#page-products .fb-tag,
+#page-products .fb-tags span{
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  font-size: 12px !important;
+  color: #6B7887 !important;
+  letter-spacing: .02em;
+}
+#page-products .fb-tags span + span::before{
+  content: "·";
+  margin: 0 8px;
+  color: #C2CCD7;
+}
+#page-products .fb-figure{ border-radius: 12px !important; overflow: hidden; }
+
+/* —— 34.2 询盘三卡左对齐：原来卡片居中、标题靠左，两条基线打架 —— */
+#page-contact .purchase-cards{
+  justify-content: flex-start !important;
+  max-width: 1180px !important;
+  margin: 0 auto clamp(26px, 3vw, 40px) !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: clamp(16px, 2vw, 24px) !important;
+  text-align: left !important;
+}
+#page-contact .purchase-card{
+  text-align: left !important;
+  padding: 24px 24px 22px !important;
+}
+#page-contact .purchase-card .pc-icon{ margin: 0 0 16px !important; }
+#page-contact .purchase-card .pc-btn{ margin-top: 16px; }
+#page-contact .purchase-card h3{ margin: 0 !important; }
+
+/* —— 34.3 询盘页容器去掉 1180 居中：标题在 .inner-content 内边距处，
+   卡片却按 1180 居中 ⇒ 左侧差 75px。统一交给同一个内边距。 —— */
+#page-contact .purchase-cards,
+#page-contact .contact-2col,
+#page-contact .section-subheading{
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#page-contact .contact-2col{
+  margin-bottom: clamp(30px, 3.4vw, 46px) !important;
+}
+
+/* ══ 35. 2026-12-04 第三轮细修（10 条）════════════════════════════════ */
+
+/* —— 35.1 边距统一：实现「1324 居中 + 内容 1180」这条基准线 ——
+   实测：products/mold/about 的 .inner-content 左边缘 58（宽 1324），
+        qualifications/news/contact 却是 0（宽 1440）⇒ 询盘页被拉宽、贴边。 */
+#page-qualifications .inner-content,
+#page-news .inner-content,
+#page-contact .inner-content{
+  max-width: 1324px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: clamp(20px, 5vw, 72px) !important;
+  padding-right: clamp(20px, 5vw, 72px) !important;
+}
+
+/* —— 35.2 证书：内容不足一屏时居中；溢出时左对齐滚动 —— */
+#page-qualifications .cert-scroll:not(.can-scroll) #qual-overview{
+  justify-content: center !important;
+}
+#page-qualifications .cert-scroll.can-scroll #qual-overview{
+  justify-content: flex-start !important;
+}
+
+/* —— 35.3 地图：合作国改品牌橙（用户明确「点亮是品牌橙」）—— */
+#page-about #map-continents path{ fill: #E7EEF6 !important; stroke: #D8E2EC !important; }
+#page-about #map-continents path.partner-country{
+  fill: #E9A26B !important;
+  stroke: #DE8E50 !important;
+}
+#page-about .map-marker-label{
+  fill: #24333F !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 1.4px !important;
+  paint-order: stroke fill !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+#page-about .map-marker-dot{ fill: #C4671F !important; stroke: #FFFFFF !important; }
+
+/* —— 35.4 大图左侧虚化（SMC 做法：文字区背后是磨砂，不是纯色遮罩）—— */
+#page-home .hb-band::before,
+#page-home .hb-cta::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 46%;
+  z-index: 1;
+  backdrop-filter: blur(14px) saturate(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  background: linear-gradient(90deg, rgba(8,40,68,.68) 0%, rgba(8,40,68,.42) 55%, rgba(8,40,68,0) 100%);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 62%, transparent 100%);
+}
+
+/* —— 35.5 模具卡片图片圆角 —— */
+#page-mold .fb-stage,
+#page-mold .fb-figure,
+#page-mold .fb-slide img{
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+/* —— 35.6 ISO 小卡：降棱角、圆图标、两卡铺满 —— */
+#page-mold .mcert-row,
+#page-about .mcert-row{
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 18px !important;
+  width: 100% !important;
+}
+#page-mold .mcert,
+#page-about .mcert{
+  border-radius: 14px !important;
+  border: 1px solid #E3EAF1 !important;
+  background: #FFFFFF !important;
+  padding: 18px 22px !important;
+  width: 100% !important;
+}
+#page-mold .mcert .mc-badge,
+#page-about .mcert .mc-badge{
+  border-radius: 50% !important;
+  width: 44px !important; height: 44px !important;
+  background: #FBF0E6 !important;
+  color: #A34B10 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* —— 35.7 生产环境：文字压图 + 左蓝右橙 + 虚化 —— */
+#page-qualifications .workshop-gallery{ position: relative; }
+#page-qualifications .workshop-gallery .img-cert-card{
+  position: relative;
+  border-radius: 14px !important;
+  overflow: hidden;
+  aspect-ratio: 21 / 8 !important;
+}
+#page-qualifications .workshop-gallery .img-cert-card img{
+  filter: none !important;
+}
+#page-qualifications .workshop-gallery .img-cert-card::before{
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(90deg, var(--grad-blue-1) 0%, var(--grad-blue-2) 30%, rgba(8,40,68,0) 58%),
+    linear-gradient(270deg, var(--grad-orange-1) 0%, var(--grad-orange-2) 16%, rgba(206,88,28,0) 40%);
+  pointer-events: none;
+}
+
+/* —— 35.8 IQ/OQ/PQ 做成卡片 —— */
+#page-qualifications .iqoq-row{
+  background: #FFFFFF !important;
+  border: 1px solid #E3EAF1 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 1px 3px rgba(16,26,36,.045) !important;
+  padding: 0 clamp(20px, 2.6vw, 34px) !important;
+  overflow: hidden;
+}
+
+/* —— 35.9 生产环境：单图 + 文字压图上（SMC 式）—— */
+#page-qualifications .ws-hero-wrap{ padding: 0 0 12px !important; display: block !important; }
+#page-qualifications .ws-hero{
+  position: relative !important;
+  width: 100% !important;
+  max-width: none !important;
+  aspect-ratio: 21 / 9 !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  display: block !important;
+}
+#page-qualifications .ws-hero img{
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important;
+  filter: none !important;
+}
+#page-qualifications .ws-hero::before{
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background:
+    linear-gradient(90deg, var(--grad-blue-1) 0%, var(--grad-blue-2) 34%, rgba(8,40,68,0) 62%),
+    linear-gradient(270deg, var(--grad-orange-1) 0%, var(--grad-orange-2) 14%, rgba(206,88,28,0) 36%);
+  pointer-events: none;
+}
+#page-qualifications .ws-hero::after{
+  content: "";
+  position: absolute; left: 0; top: 0; bottom: 0;
+  width: 52%; z-index: 1;
+  backdrop-filter: blur(12px) saturate(1.04);
+  -webkit-backdrop-filter: blur(12px) saturate(1.04);
+  -webkit-mask-image: linear-gradient(90deg, #000 58%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 58%, transparent 100%);
+  pointer-events: none;
+}
+#page-qualifications .ws-hero-caption{
+  position: absolute;
+  left: clamp(24px, 3.4vw, 52px);
+  right: 50%;
+  bottom: clamp(22px, 3vw, 42px);
+  z-index: 2;
+}
+#page-qualifications .ws-hero-caption .qual-env-desc{
+  color: rgba(255,255,255,.93) !important;
+  font-size: 14.5px !important;
+  line-height: 1.9 !important;
+  margin: 0 0 20px !important;
+  max-width: 560px !important;
+  text-shadow: 0 1px 12px rgba(0,0,0,.25);
+}
+#page-qualifications .ws-hero-cta{
+  background: rgba(255,255,255,.12) !important;
+  border: 1px solid rgba(255,255,255,.5) !important;
+  color: #FFFFFF !important;
+  backdrop-filter: blur(4px);
+}
+#page-qualifications .ws-hero-cta:hover{
+  background: #FFFFFF !important;
+  color: #A34B10 !important;
+}
+
+/* —— 35.10 hero 内容左基线统一到 130（news/contact 仍在 72，about 在 194）—— */
+#page-news .inner-hero,
+#page-contact .inner-hero,
+#page-faq .inner-hero,
+#page-careers .inner-hero{
+  padding-left: calc((100% - 1180px) / 2) !important;
+  padding-right: calc((100% - 1180px) / 2) !important;
+}
+@media (max-width: 1220px){
+  #page-news .inner-hero,
+  #page-contact .inner-hero,
+  #page-faq .inner-hero,
+  #page-careers .inner-hero{ padding-left: 24px !important; padding-right: 24px !important; }
+}
+#page-about .about-hero-grid{
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* —— 35.11 证书：无论中英文都居中；溢出时仍可从左侧滚出 ——
+   `safe center` 是关键：内容不足时居中，内容溢出时退化为 flex-start，
+   否则溢出的左侧永远滚不到（普通 center 的经典陷阱）。 */
+#page-qualifications #qual-overview{
+  justify-content: safe center !important;
+}
+
+/* —— 35.12 地图标签：被 opacity / fill-opacity 压淡了 —— */
+#page-about .map-marker-label{
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+  fill: #22323F !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 1.6px !important;
+  paint-order: stroke fill !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+
+/* —— 35.13 地图标签用最硬的选择器，覆盖 SVG 内联 fill —— */
+#page-about #partner-map-svg text,
+#page-about #partner-map-svg .map-marker-label{
+  fill: #22323F !important;
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+  stroke: #FFFFFF !important;
+  stroke-width: 1.6px !important;
+  paint-order: stroke fill !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  visibility: visible !important;
+}
+
+/* —— 35.14 证书：3 张 340 + 2×20 = 1060，用左内距把这一组推到居中 ——
+   比 justify-content:center 可靠：溢出时可滚、初始位置不会偏移。 */
+#page-qualifications #qual-overview{
+  justify-content: flex-start !important;
+  padding-left: max(0px, calc((100% - 1060px) / 2)) !important;
+  padding-right: 0 !important;
+}
+
+/* —— 35.15 联系页：这些块不在 .inner-content 内，需自己对齐到 1180 列 —— */
+#page-contact .purchase-cards,
+#page-contact .section-subheading,
+#page-contact .contact-2col{
+  max-width: none !important;
+  padding-left: calc((100% - 1180px) / 2) !important;
+  padding-right: calc((100% - 1180px) / 2) !important;
+  box-sizing: border-box;
+}
+@media (max-width: 1220px){
+  #page-contact .purchase-cards,
+  #page-contact .section-subheading,
+  #page-contact .contact-2col{ padding-left: 24px !important; padding-right: 24px !important; }
+}
+#page-contact .inner-hero{
+  padding-left: calc((100% - 1180px) / 2) !important;
+  padding-right: calc((100% - 1180px) / 2) !important;
+}
+
+/* ══ 36. 渐变改成「烤进图片」（2026-12-04 实测 SMC 后）═════════════════
+   实测结论：smcltd.com 的 CTA 不是 CSS 叠加 —— 它用 wp-block-cover 套一张
+   **本身就被修成左蓝右橙的照片**（`.footer-cta` 自身 background 为透明，
+   渐变只存在于 <img> 里）。所以 CSS 叠再多层也做不出那种连续感，
+   多层叠加 + backdrop-filter 还会在接缝处留下硬边（用户指的就是那条竖线）。
+   ⇒ 用 PIL 直接把渐变烘进图片：grad-band / grad-cta / grad-workshop / grad-core1|2。
+   CSS 这边只保留极轻的文字保护层，不再画渐变。 */
+
+/* —— 36.1 清掉所有 CSS 渐变与虚化层 —— */
+#page-home .hb-band::before,
+#page-home .hb-band::after,
+#page-home .hb-cta::before,
+#page-home .hb-cta::after,
+#page-qualifications .ws-hero::before,
+#page-qualifications .ws-hero::after{ content: none !important; display: none !important; }
+#page-about .value-grid--2 .value-card::before,
+#page-about .value-grid--2 .value-card::after{ content: none !important; display: none !important; }
+#page-qualifications .workshop-gallery .img-cert-card::before{ content: none !important; }
+
+/* —— 36.2 三块大图统一高度（SMC 实测 1440×419 ⇒ 3.44:1，取 21:6）—— */
+#page-home .hb-band,
+#page-home .hb-cta,
+#page-qualifications .ws-hero{
+  min-height: 0 !important;
+  aspect-ratio: 1440 / 420 !important;
+  max-height: 440px;
+  display: flex !important;
+  align-items: center !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+
+/* —— 36.3 文案区：垂直居中、左对齐、不再贴底 —— */
+#page-home .hb-band-copy,
+#page-home .hb-cta-inner{
+  padding: clamp(28px, 4vw, 56px) !important;
+  max-width: 640px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: center;
+  height: auto;
+}
+#page-qualifications .ws-hero-caption{
+  position: absolute !important;
+  left: clamp(28px, 3.6vw, 56px) !important;
+  right: 52% !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+/* —— 36.4 上标（kicker）放大 + 字距 —— */
+#page-home .hb-band-kicker{
+  font-size: 12px !important;
+  letter-spacing: .22em !important;
+  font-weight: 700 !important;
+  color: #F6B27A !important;
+  margin-bottom: 16px !important;
+}
+
+/* —— 36.5 区块标题：控制断行，避免「ISO / Class 8」被拆开 —— */
+#page-home .hb-band h2{
+  font-size: clamp(24px, 2.4vw, 34px) !important;
+  line-height: 1.34 !important;
+  max-width: 15.5em !important;
+  text-wrap: balance;
+}
+
+/* —— 36.6 「View qualifications」改成 SMC 那种胶囊按钮（白底 + 橙圆箭头）—— */
+#page-home .hb-band-link,
+#page-qualifications .ws-hero-cta{
+  display: inline-flex !important;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  background: #FFFFFF !important;
+  color: #1B2F44 !important;
+  border: 0 !important;
+  border-bottom: 0 !important;
+  border-radius: 999px !important;
+  padding: 9px 10px 9px 22px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  text-decoration: none;
+  width: max-content;
+  transition: background .2s ease, color .2s ease;
+}
+#page-home .hb-band-link i,
+#page-qualifications .ws-hero-cta::after{
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--brand, #D87830); color: #fff;
+  font-style: normal; font-size: 13px; line-height: 1;
+  transition: transform .2s cubic-bezier(0,0,.23,1);
+}
+#page-qualifications .ws-hero-cta::after{ content: "\2192"; margin-left: 2px; }
+#page-home .hb-band-link:hover i,
+#page-qualifications .ws-hero-cta:hover::after{ transform: translateX(3.6px); }
+#page-home .hb-band-link:hover{ background: #FFFFFF !important; color: #A34B10 !important; }
+
+/* —— 36.7 生产环境文案：白字层次（小标 → 正文）—— */
+#page-qualifications .ws-hero-caption .qual-env-desc{
+  color: rgba(255,255,255,.94) !important;
+  font-size: 14px !important;
+  line-height: 1.85 !important;
+  margin: 0 0 22px !important;
+  max-width: 540px !important;
+}
+
+/* —— 36.8 核心价值卡：统一高度 + 图上文字（图已烘焙渐变）—— */
+#page-about .value-grid--2 .value-card{
+  aspect-ratio: 16 / 10 !important;
+  min-height: 0 !important;
+  border-radius: 16px !important;
+}
+#page-about .value-grid--2 .vc-media img{ object-fit: cover !important; }
+#page-about .value-grid--2 .vc-icon{ bottom: 86px !important; left: 28px !important; }
+#page-about .value-grid--2 .value-card h4{ bottom: 26px !important; left: 28px !important; right: 28px !important; }
+
+/* —— 36.9 资质页副标题左对齐「Qualifications」—— */
+#page-qualifications .inner-hero{ text-align: left !important; }
+#page-qualifications .inner-hero p{
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* ══ 37. 两条修正（2026-12-04 09:28）══════════════════════════════════ */
+
+/* —— 37.1 模具流程：删掉顶部数字，用「顶部细线 + 列间箭头」表达顺序 —— */
+#page-mold .mflow-step .mflow-num{ display: none !important; }
+#page-mold .mflow-step{
+  background: none !important;
+  border: 0 !important;
+  border-top: 2px solid #DFE7EF !important;
+  border-radius: 0 !important;
+  padding: 24px 0 0 !important;
+  text-align: left !important;
+  position: relative;
+  box-shadow: none !important;
+}
+#page-mold .mflow-step:first-child{ border-top-color: var(--brand, #D87830) !important; }
+#page-mold .mflow-step h4{
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #16232F !important;
+  margin: 0 0 6px !important;
+  letter-spacing: -.01em;
+  line-height: 1.45 !important;
+}
+#page-mold .mflow-step .en{
+  font-size: 10.5px !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase;
+  color: #98A5B4 !important;
+  font-weight: 600 !important;
+  margin-bottom: 10px;
+}
+#page-mold .mflow-step p{
+  font-size: 12.5px !important;
+  line-height: 1.8 !important;
+  color: #5B6775 !important;
+  margin: 0 !important;
+}
+/* 列间箭头：顺序靠它读，不再靠数字 */
+#page-mold .mflow-step::after{
+  content: "\2192";
+  position: absolute;
+  right: -14px;
+  top: -13px;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #DFE7EF;
+  color: #94A3B3;
+  font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+#page-mold .mflow-step:last-child::after{ display: none !important; }
+@media (max-width: 720px){
+  #page-mold .mflow-step::after{ display: none !important; }
+}
+
+/* —— 37.2 核心价值：两个卡片 → **一张卡**，两段文字都写在同一张里 —— */
+#page-about .value-grid--2{
+  display: block !important;
+  position: relative;
+  min-height: clamp(320px, 30vw, 420px) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+  background-image: url("../../images/grad-core-wide.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-color: #0E2A44;
+  padding: clamp(30px, 3.4vw, 48px) !important;
+}
+#page-about .value-grid--2 .value-card{
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 16px;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 clamp(20px, 2.2vw, 28px) !important;
+  aspect-ratio: auto !important;
+  min-height: 0 !important;
+  box-shadow: none !important;
+  max-width: 640px;
+  position: relative;
+  z-index: 2;
+}
+#page-about .value-grid--2 .value-card:last-child{ margin-bottom: 0 !important; }
+#page-about .value-grid--2 .vc-media{ display: none !important; }
+#page-about .value-grid--2 .vc-icon{
+  position: static !important;
+  flex: 0 0 38px;
+  width: 38px !important; height: 38px !important;
+  margin: 2px 0 0 !important;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14) !important;
+  border: 1px solid rgba(255,255,255,.32) !important;
+  color: #fff !important;
+}
+#page-about .value-grid--2 .vc-icon svg{ width: 18px; height: 18px; }
+#page-about .value-grid--2 .value-card h4{
+  position: static !important;
+  margin: 0 !important;
+  left: auto !important; right: auto !important; bottom: auto !important;
+  color: #FFFFFF !important;
+  font-size: clamp(16px, 1.6vw, 19px) !important;
+  font-weight: 600 !important;
+  line-height: 1.6 !important;
+  letter-spacing: -.005em;
+  text-shadow: 0 1px 16px rgba(4,18,32,.55);
+  max-width: none !important;
+}
+
+/* —— 37.3 核心价值：文字避开背景标牌 + 加强投影保证可读 —— */
+#page-about .value-grid--2{
+  padding: clamp(28px, 3vw, 42px) clamp(28px, 3.4vw, 48px) !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0 !important;
+}
+#page-about .value-grid--2 .value-card{ margin: 0 0 20px !important; }
+#page-about .value-grid--2 .value-card:last-child{ margin-bottom: 0 !important; }
+#page-about .value-grid--2 .value-card h4{
+  text-shadow:
+    0 1px 2px rgba(4,16,30,.85),
+    0 2px 18px rgba(4,16,30,.75),
+    0 0 40px rgba(4,16,30,.5) !important;
+}
+
+/* ══ 38. 三块大图统一高度 + 核心价值文字居中 + KPI 折行 ═══════════════ */
+
+/* —— 38.1 三块（媒体带 / CTA / 生产环境 / 核心价值）统一高度 ——
+   用固定 height 而不是 aspect-ratio：四块的容器宽度不同（1320 / 1180），
+   aspect-ratio 会算出四个不同的高度，看起来就不齐。 */
+#page-home .hb-band,
+#page-home .hb-cta,
+#page-qualifications .ws-hero,
+#page-about .value-grid--2{
+  aspect-ratio: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: clamp(300px, 26vw, 372px) !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+
+/* —— 38.2 核心价值：内容垂直居中，图片构图重新对位 —— */
+#page-about .value-grid--2{
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: clamp(26px, 3vw, 44px) clamp(28px, 3.4vw, 48px) !important;
+  background-position: 62% center !important;
+}
+#page-about .value-grid--2 .value-card{
+  margin: 0 0 18px !important;
+  align-items: center !important;
+}
+#page-about .value-grid--2 .value-card:last-child{ margin-bottom: 0 !important; }
+#page-about .value-grid--2 .vc-icon{ margin: 0 !important; }
+#page-about .value-grid--2 .value-card h4{ line-height: 1.5 !important; }
+
+/* —— 38.3 KPI：「10 × Sumitomo」被挤成两行，把这一格字号收一档以便单行 —— */
+#page-mold .mold-kpi:nth-child(2) .mv{
+  font-size: clamp(18px, 1.55vw, 23px) !important;
+  white-space: nowrap;
+  letter-spacing: -.03em;
+}
+
+/* —— 38.4 KPI 第二格字号小一档后高度变矮，会让五格数字底部不齐 ——
+   给所有 .mv 一个统一的最小高度并底部对齐，单行/多行都咬在一条线上。 */
+#page-mold .mold-kpi .mv{
+  min-height: 40px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* ══ 39. 收尾三处（2026-12-04 09:44）══════════════════════════════════ */
+
+/* —— 39.1 KPI：第二格已拆成「10」+ 底部小字，字号回到与其他项一致 —— */
+#page-mold .mold-kpi:nth-child(2) .mv{
+  font-size: clamp(26px, 2.6vw, 38px) !important;
+  white-space: normal;
+  letter-spacing: -.025em;
+}
+
+/* —— 39.2 核心价值：图标与文字拉开距离、文字加大 —— */
+#page-about .value-grid--2 .value-card{ gap: 22px !important; }
+#page-about .value-grid--2 .vc-icon{
+  flex: 0 0 42px;
+  width: 42px !important; height: 42px !important;
+}
+#page-about .value-grid--2 .vc-icon svg{ width: 20px; height: 20px; }
+#page-about .value-grid--2 .value-card h4{
+  font-size: clamp(18px, 1.75vw, 21px) !important;
+  line-height: 1.55 !important;
+}
+
+/* ══ 40. 三处细节（2026-12-04 09:54）══════════════════════════════════ */
+
+/* —— 40.1 IQ/OQ/PQ：卡片边框 + 三栏竖线 + 栏内边距，三层线叠着看很碎 ——
+   去掉竖线，栏间只用留白分隔；卡片本身保留（用户要求"做个卡片"）。 */
+#page-qualifications .iqoq-row{
+  border: 1px solid #E7EDF4 !important;
+  border-radius: 18px !important;
+  box-shadow: none !important;
+  padding: clamp(24px, 3vw, 40px) !important;
+  gap: clamp(24px, 3.4vw, 52px) !important;
+  background: #FFFFFF !important;
+}
+#page-qualifications .iq-item{
+  border-left: 0 !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+#page-qualifications .iq-item li::before{ background: #D5DEE8 !important; }
+
+/* —— 40.2 新闻页：副标题左对齐标题 —— */
+#page-news .sec-header{
+  display: block !important;
+  text-align: left !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#page-news .sec-header h2{ text-align: left !important; margin-left: 0 !important; }
+#page-news .sec-header p{
+  text-align: left !important;
+  margin: 12px 0 0 !important;
+  max-width: none !important;
+}
+#page-news .sec-header .line{ margin-left: 0 !important; }
+
+/* —— 40.3 首页全链路：删掉 01–04，四格文字垂直居中 —— */
+#page-home .hb .flow-step .flow-num{ display: none !important; }
+#page-home .hb .flow-step{
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-height: clamp(150px, 14vw, 190px);
+  padding: 26px 24px !important;
+}
+#page-home .hb .flow-step h3{ margin: 0 0 8px !important; }
+#page-home .hb .flow-step p{ margin: 0 !important; }
+
+/* —— 40.4 新闻页副标题仍居中：它属于 .inner-hero，不是 .sec-header —— */
+#page-news .inner-hero,
+#page-news .inner-hero h1,
+#page-news .inner-hero p{
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#page-news .inner-hero{ display: block !important; }

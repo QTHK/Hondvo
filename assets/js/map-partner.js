@@ -103,6 +103,12 @@
 
   /* ── 职责一：按数据精确点亮全部领土 ── */
   function paint(ids) {
+    /* 2026-12-04：HQ 所在国（中国）此前被排除在点亮之外。
+       markerGroups() 刻意跳过 'hq'（避免标签避让把它算进去），
+       导致「总部所在国不亮」。这里补回来。 */
+    ids = ids.slice();
+    /* PATH_MAP 的键是 ISO 二字码：中国是 'cn'，不是标记里的 'hq' */
+    if (ids.indexOf('cn') < 0) ids.push('cn');
     var paths = document.querySelectorAll('#map-continents path');
     var want = {};
     ids.forEach(function (id) {

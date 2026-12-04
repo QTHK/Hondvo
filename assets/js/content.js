@@ -263,11 +263,18 @@
 
          ⚠️ 段标题**不能写死英文**：静态卡片里的它们是多语言的
             （i18n 的 case_ch_label / case_sol_label / case_res_label）。
-            这里复用同一批键，取不到再用英文兜底。 */
+            这里复用同一批键，取不到再用英文兜底。
+
+         ⚠️ 2026-12-03 扩容：市场部案例稿是「一句话 + 3 点优势 + 规格表」，
+            与原有三段并存 —— 新增 oneline / advantages / specs 三段，
+            存量案例没有这三格时自动跳过（空值不渲染），不影响旧内容。 */
       var segs = [
-        ['challenge', 'case_ch_label', 'Challenge'],
-        ['solution', 'case_sol_label', 'Solution'],
-        ['result', 'case_res_label', 'Result']
+        ['oneline',    'case_oneline_label', 'One-line Summary'],
+        ['challenge',  'case_ch_label',      'Challenge'],
+        ['solution',   'case_sol_label',     'Solution'],
+        ['result',     'case_res_label',     'Result'],
+        ['advantages', 'case_adv_label',     'Key Advantages'],
+        ['specs',      'case_spec_label',    'Specifications']
       ];
       var any = false;
       segs.forEach(function (s) {

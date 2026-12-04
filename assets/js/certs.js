@@ -253,8 +253,11 @@
     window.addEventListener('load', syncNav);
 
     ensureLoop();   /* 静态卡片（拿不到产物时）也可能需要循环副本 */
+    grid.scrollLeft = 0;   /* 2026-12-04：循环副本会让初始位置偏移（中文尤其明显），强制从最左开始 */
     syncNav();
-    startAuto();
+    /* 2026-12-04 二次调整：用户要「证书居中」，而自动轮播会让画面一直偏移、
+       看起来永远不居中（中文尤其明显，因为 ensureLoop 建了副本 ⇒ 恒 can-scroll）。
+       ⇒ 关自动，改为静止 + 居中；第 4 张起手动滑（箭头/触控板）。 */
   }
 
 

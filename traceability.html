@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Traceability — Resin Lot to Shipped Carton | HONDVO</title>
+<meta name="description" content="HONDVO traceability system per ISO 13485:2016 clause 7.5.9 — one lot number carried through material issue, molding, inspection, packing and delivery; backward and forward traceability with a 4-hour retrieval drill.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hondvo.icu/traceability.html">
+<meta property="og:title" content="Full Traceability | HONDVO">
+<meta property="og:description" content="One lot number from resin lot to shipped carton — ISO 13485:2016 clause 7.5.9.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hondvo.icu/traceability.html">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --ink:#0f1c2e; --ink2:#3d4f63; --mute:#7c8b9c;
+    --brand:#12456b; --accent:#0e7490; --line:#e3e9f0; --bg:#ffffff; --soft:#f6f9fc;
+  }
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:72px 40px 80px;position:relative;}
+
+  /* ---------- 语言切换 ---------- */
+  .lang{position:absolute;top:54px;right:40px;z-index:20;}
+  .lang-btn{
+    display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;
+    border:1px solid var(--line);border-radius:19px;background:#fff;
+    font-size:12.5px;color:var(--ink2);cursor:pointer;letter-spacing:.04em;
+    transition:border-color .18s,box-shadow .18s;
+  }
+  .lang-btn:hover{border-color:#c3d0dd;box-shadow:0 2px 10px rgba(18,69,107,.07);}
+  .lang-btn svg{width:15px;height:15px;stroke:var(--accent);fill:none;stroke-width:1.5;}
+  .lang-btn .code{font-weight:650;color:var(--brand);font-size:12px;}
+  .lang-btn .cv{width:8px;height:8px;border-right:1.4px solid var(--mute);
+                border-bottom:1.4px solid var(--mute);transform:rotate(45deg);
+                margin-top:-3px;transition:transform .2s;}
+  .lang.open .lang-btn .cv{transform:rotate(-135deg);margin-top:2px;}
+
+  .lang-menu{
+    position:absolute;top:46px;right:0;width:236px;background:#fff;
+    border:1px solid var(--line);border-radius:3px;padding:6px;
+    box-shadow:0 14px 36px rgba(15,28,46,.12);
+    display:none;grid-template-columns:1fr 1fr;gap:2px;
+  }
+  .lang.open .lang-menu{display:grid;}
+  .lang-menu button{
+    display:flex;align-items:center;justify-content:space-between;gap:6px;
+    padding:8px 10px;border:0;background:transparent;border-radius:2px;
+    font-size:12.5px;color:var(--ink2);cursor:pointer;text-align:left;
+    font-family:inherit;transition:background .15s,color .15s;
+  }
+  .lang-menu button:hover{background:var(--soft);color:var(--brand);}
+  .lang-menu button.on{background:#eaf2f8;color:var(--brand);font-weight:650;}
+  .lang-menu button i{font-style:normal;font-size:10.5px;color:var(--mute);letter-spacing:.06em;}
+
+  /* ---------- 标题区 ---------- */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.16em;color:var(--accent);
+    text-transform:uppercase;font-weight:600;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--accent);display:block;}
+  h1{font-size:33px;line-height:1.34;font-weight:650;letter-spacing:-.01em;max-width:860px;}
+  h1 .sub{display:block;font-size:16px;font-weight:500;color:var(--mute);letter-spacing:.02em;margin-top:10px;}
+  .lede{margin-top:18px;max-width:800px;font-size:15px;line-height:1.9;color:var(--ink2);}
+  .lede em{font-style:normal;color:var(--brand);font-weight:600;}
+
+  /* ---------- 步骤 ---------- */
+  .flow{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-top:56px;position:relative;}
+  .flow::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--line);}
+  .step{position:relative;padding:26px 18px 0 0;}
+  .step::before{content:"";position:absolute;top:-3px;left:0;width:5px;height:5px;border-radius:50%;background:var(--brand);}
+  .no{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:650;font-variant-numeric:tabular-nums;}
+  .zh{font-size:16px;font-weight:650;margin-top:10px;line-height:1.45;}
+  .en{font-size:11px;letter-spacing:.05em;color:var(--mute);text-transform:uppercase;margin-top:4px;font-weight:550;}
+  .step p{font-size:13px;line-height:1.8;color:var(--ink2);margin-top:14px;padding-right:6px;}
+
+  /* ---------- 追溯方向 ---------- */
+  .trace{margin-top:64px;border-top:1px solid var(--line);padding-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  .dir{position:relative;padding-left:22px;}
+  .dir::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;}
+  .dir.fwd::before{background:linear-gradient(180deg,var(--accent),#7dd3e8);}
+  .dir.rev::before{background:linear-gradient(180deg,var(--brand),#8fa9c4);}
+  .dir h3{font-size:15px;font-weight:650;}
+  .dir h3 small{font-size:11px;color:var(--mute);font-weight:550;letter-spacing:.08em;text-transform:uppercase;margin-left:10px;}
+  .dir p{font-size:13px;line-height:1.85;color:var(--ink2);margin-top:10px;}
+
+  /* ---------- 要素 ---------- */
+  .keys{margin-top:56px;background:var(--soft);border:1px solid var(--line);border-radius:2px;padding:26px 30px;}
+  .keys h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .chip{font-size:12.5px;color:var(--brand);background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:2px;line-height:1.4;}
+  .chip b{font-weight:650;}
+  .foot{margin-top:34px;font-size:11.5px;color:var(--mute);line-height:1.9;}
+
+  /* ---------- 响应式 ---------- */
+  @media (max-width:1080px){
+    .flow{grid-template-columns:repeat(4,1fr);}
+    .step{padding:24px 16px 30px 0;}
+    .trace{grid-template-columns:1fr;gap:32px;}
+    .lang{position:static;margin-bottom:24px;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:44px 22px 56px;}
+    h1{font-size:24px;}
+    .flow{grid-template-columns:1fr;}
+    .step{padding:22px 0;border-bottom:1px solid var(--line);}
+    .step::before{top:26px;left:auto;right:6px;}
+    .step p{padding-right:0;}
+    .lang-menu{right:auto;left:0;}
+  }
+  /* 2026-12-03：返回官网。本页是独立页（不加载 index.html 的导航），
+     所以单独给一个返回入口；移动端改为文档流内，避免压住标题。 */
+  .back-site{
+    position:fixed;top:18px;left:18px;z-index:30;
+    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;
+    border:1px solid var(--line);border-radius:17px;background:#fff;
+    font-size:12.5px;color:var(--ink2);text-decoration:none;letter-spacing:.02em;
+    transition:border-color .18s,color .18s,box-shadow .18s;
+  }
+  .back-site:hover{border-color:#c3d0dd;color:var(--brand);box-shadow:0 2px 10px rgba(18,69,107,.07);}
+  @media (max-width:640px){.back-site{position:static;margin-bottom:18px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back-site" href="./">← HONDVO</a>
+
+  <!-- 语言切换 -->
+  <div class="lang" id="lang">
+    <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+      <span class="code" id="langCode">ZH</span>
+      <span class="cv"></span>
+    </button>
+    <div class="lang-menu" id="langMenu"></div>
+  </div>
+
+  <div class="eyebrow" data-i18n="eye">追溯体系</div>
+  <h1>
+    <span data-i18n="t1">从一粒粒料到每一箱出货，全程可追溯</span>
+    <span class="sub" data-i18n="t2">批号贯穿领料、成型、检验、包装与交付全流程</span>
+  </h1>
+  <p class="lede" data-i18n-html="lede"></p>
+
+  <div class="flow">
+    <div class="step"><div class="no">01</div><div class="zh" data-i18n="n1"></div><div class="en">Resin Lot</div><p data-i18n="p1"></p></div>
+    <div class="step"><div class="no">02</div><div class="zh" data-i18n="n2"></div><div class="en">Incoming Inspection</div><p data-i18n="p2"></p></div>
+    <div class="step"><div class="no">03</div><div class="zh" data-i18n="n3"></div><div class="en">Molding</div><p data-i18n="p3"></p></div>
+    <div class="step"><div class="no">04</div><div class="zh" data-i18n="n4"></div><div class="en">Cleaning &amp; Packing</div><p data-i18n="p4"></p></div>
+    <div class="step"><div class="no">05</div><div class="zh" data-i18n="n5"></div><div class="en">Labeling &amp; UDI</div><p data-i18n="p5"></p></div>
+    <div class="step"><div class="no">06</div><div class="zh" data-i18n="n6"></div><div class="en">Final Inspection &amp; Release</div><p data-i18n="p6"></p></div>
+    <div class="step"><div class="no">07</div><div class="zh" data-i18n="n7"></div><div class="en">Delivery</div><p data-i18n="p7"></p></div>
+  </div>
+
+  <div class="trace">
+    <div class="dir rev">
+      <h3><span data-i18n="revT"></span><small>Backward</small></h3>
+      <p data-i18n="revP"></p>
+    </div>
+    <div class="dir fwd">
+      <h3><span data-i18n="fwdT"></span><small>Forward</small></h3>
+      <p data-i18n="fwdP"></p>
+    </div>
+  </div>
+
+  <div class="keys">
+    <h4 data-i18n="keyT"></h4>
+    <div class="chips">
+      <div class="chip" data-i18n-html="k1"></div>
+      <div class="chip" data-i18n-html="k2"></div>
+      <div class="chip" data-i18n-html="k3"></div>
+      <div class="chip" data-i18n-html="k4"></div>
+      <div class="chip" data-i18n-html="k5"></div>
+    </div>
+  </div>
+
+  <p class="foot" data-i18n="foot"></p>
+
+</div>
+
+<script>
+/* ═══════════ 8 语言字典（与官网 i18n.js 语言集一致：zh/en/ja/ko/de/fr/es/ru） ═══════════ */
+const I18N = {
+zh:{
+ eye:"追溯体系",
+ t1:"从一粒粒料到每一箱出货，全程可追溯",
+ t2:"批号贯穿领料、成型、检验、包装与交付全流程",
+ lede:"本公司按 ISO 13485:2016 第 7.5.9 条建立并保持产品追溯体系。每一生产批以批号为追溯单元，在领料、成型、检验、包装、入库与交付各环节保持<em>批号一致</em>，可实现由成品批号回溯至原材料与供方的<em>反向追溯</em>，以及由材料批号查清流向批次的<em>正向追溯</em>。",
+ n1:"来料接收",p1:"医用级粒料与硅胶按批接收，登记供方批号，随货留存材质证明（COA），与内部批号一一对应。",
+ n2:"进料检验",p2:"按规格与抽样方案检验，合格前隔离待检、状态标识清楚，未放行物料不投入使用。",
+ n3:"成型",p3:"注塑与液态硅胶成型，机台、模具型腔、班次与工艺参数随批记录于批记录（DHR）。",
+ n4:"清洁与包装",p4:"洁净区环境下完成清洁、传递与小包装，包装过程经确认，防护与完整性受控。",
+ n5:"标识与 UDI",p5:"按客户确认的标签图样加贴，袋、盒、箱三级标识，含 UDI 的 DI 与 PI，逐级核对后方可流转。",
+ n6:"成品检验与放行",p6:"对包装完成成品按批执行出货检验，结果记入出货检验报告，随批出具符合性证书（CoC）。",
+ n7:"入库与交付",p7:"成品分区分批入库，批次与客户订单号绑定；发运时随货单据载明批号，客户签收即完成链路闭环。",
+ revT:"反向追溯",revP:"由成品批号出发，经批记录查清所用原材料批号与供方、对应工序参数与责任人，用于界定不合格的实际范围，判断是否需扩大至其他批次。",
+ fwdT:"正向追溯",fwdP:"由原材料批号出发，查清其流向的全部成品批次、库存与已交付客户，用于界定影响面，必要时启动忠告性通知或召回程序。",
+ keyT:"每一批次可识别的五项要素",
+ k1:"<b>原材料</b>批号与供方",k2:"<b>生产</b>日期与班次",k3:"<b>工序</b>关键工艺参数",k4:"<b>检验</b>结论与放行状态",k5:"<b>交付</b>对象与数量",
+ foot:"追溯范围与记录要求依据 ISO 13485:2016 第 7.5.9 条及本公司《产品标识与追溯管理控制程序》建立；追溯时限经年度追溯演练验证并持续改进。具体标识与包装方式按客户确认的图样与规范执行。"
+},
+en:{
+ eye:"Traceability System",
+ t1:"Full traceability from resin lot to shipped carton",
+ t2:"One lot number carried through issue, molding, inspection, packing and delivery",
+ lede:"Our traceability system is established and maintained in accordance with ISO 13485:2016, clause 7.5.9. Each production lot is the unit of traceability; the <em>lot number is kept consistent</em> through material issue, molding, inspection, packing, storage and delivery, enabling <em>backward traceability</em> from a finished lot to raw material and supplier, and <em>forward traceability</em> from a material lot to all affected batches.",
+ n1:"Incoming Material",p1:"Medical-grade resin and silicone are received by lot; supplier lot numbers and COA are recorded and linked one-to-one to internal lot numbers.",
+ n2:"Incoming Inspection",p2:"Inspected against specification and sampling plan; held in quarantine with clear status identification until released.",
+ n3:"Molding",p3:"Injection molding and LSR molding; machine, mold cavity, shift and process parameters are recorded per lot in the DHR.",
+ n4:"Cleaning & Packing",p4:"Cleaning, transfer and primary packing are performed in the cleanroom; the packing process is validated for protection and integrity.",
+ n5:"Labeling & UDI",p5:"Applied per the customer-approved label drawing; three-level identification on bag, box and carton including UDI DI and PI, verified level by level.",
+ n6:"Final Inspection & Release",p6:"Final inspection is performed per lot on packed product; results are recorded in the outgoing inspection report and a CoC is issued with each lot.",
+ n7:"Delivery",p7:"Finished goods are stored by area and lot, linked to the customer order number; shipping documents state the lot number and customer receipt closes the chain.",
+ revT:"Backward Traceability",revP:"Starting from a finished lot number, the DHR reveals the raw material lots and suppliers used, the process parameters and responsible persons — defining the actual extent of nonconformity and whether other lots must be included.",
+ fwdT:"Forward Traceability",fwdP:"Starting from a raw material lot number, all finished lots, stock and delivered customers it reached are identified — defining the affected scope and, if needed, triggering an advisory notice or recall.",
+ keyT:"Five traceability elements per lot",
+ k1:"<b>Raw material</b> lot &amp; supplier",k2:"<b>Production</b> date &amp; shift",k3:"<b>Key process</b> parameters",k4:"<b>Inspection</b> result &amp; release status",k5:"<b>Delivered</b> to &amp; quantity",
+ foot:"Traceability scope and record requirements are established per ISO 13485:2016 clause 7.5.9 and our Product Identification and Traceability Control Procedure; traceability time limits are verified through annual drills and continuously improved. Specific identification and packing methods follow customer-approved drawings and specifications."
+},
+ja:{
+ eye:"トレーサビリティ体系",
+ t1:"原料ロットから出荷箱まで、全工程をトレース",
+ t2:"払出・成形・検査・包装・納品までロット番号で一貫管理",
+ lede:"当社は ISO 13485:2016 第7.5.9条に基づき製品トレーサビリティ体系を構築・維持しています。生産ロットを単位とし、材料払出・成形・検査・包装・入庫・納品の各工程で<em>ロット番号を一致</em>させ、完成品ロットから原材料・サプライヤーへ遡る<em>後方追跡</em>と、材料ロットから影響ロットを特定する<em>前方追跡</em>を可能にしています。",
+ n1:"受入",p1:"医療グレードの樹脂・シリコーンをロット単位で受入れ、サプライヤーロット番号と COA を記録し、社内ロット番号と一対一で紐付けます。",
+ n2:"受入検査",p2:"規格とサンプリング計画に基づき検査し、合格までは明確な状態表示のもとで隔離し、未放行の材料は使用しません。",
+ n3:"成形",p3:"射出成形および LSR 成形。機械・金型キャビティ・シフト・工程パラメータをロットごとに DHR へ記録します。",
+ n4:"洗浄・包装",p4:"クリーンルーム内で清掃・搬送・一次包装を実施し、包装工程はバリデーション済みで保護性と完全性を管理します。",
+ n5:"表示・UDI",p5:"顧客承認済みのラベル図面に従い貼付し、袋・箱・カートンの三段階表示に UDI の DI と PI を含め、各段階で照合します。",
+ n6:"完成品検査・出荷",p6:"包装完了品についてロットごとに出荷検査を実施し、結果を出荷検査報告書に記録、ロットごとに CoC を発行します。",
+ n7:"入庫・納品",p7:"完成品は区分・ロット別に入庫し、顧客注文番号と紐付けます。出荷書類にロット番号を記載し、顧客受領をもって連鎖が完結します。",
+ revT:"後方追跡",revP:"完成品ロット番号から DHR を辿り、使用した原材料ロットとサプライヤー、工程パラメータ、担当者を特定し、不適合の実際の範囲と他ロットへの拡大要否を判断します。",
+ fwdT:"前方追跡",fwdP:"原材料ロット番号から、その流向にある全完成品ロット・在庫・納入先顧客を特定し、影響範囲を画定し、必要に応じて注意喚起通知やリコールを開始します。",
+ keyT:"ロットごとの5つの識別要素",
+ k1:"<b>原材料</b>ロットとサプライヤー",k2:"<b>製造</b>日とシフト",k3:"<b>主要工程</b>パラメータ",k4:"<b>検査</b>結果と放行状態",k5:"<b>納入</b>先と数量",
+ foot:"トレーサビリティの範囲と記録要件は ISO 13485:2016 第7.5.9条および当社「製品識別・トレーサビリティ管理手順」に基づき定め、追跡所要時間は年次演習で検証し継続的に改善します。具体的な識別・包装方法は顧客承認図面と仕様に従います。"
+},
+ko:{
+ eye:"추적성 체계",
+ t1:"원자재 로트부터 출하 박스까지 전 공정 추적",
+ t2:"불출·성형·검사·포장·납품 전 과정을 로트 번호로 관리",
+ lede:"당사는 ISO 13485:2016 7.5.9조에 따라 제품 추적성 체계를 구축·유지합니다. 생산 로트를 추적 단위로 하여 자재 불출·성형·검사·포장·입고·납품 전 과정에서 <em>로트 번호를 일치</em>시키며, 완제품 로트에서 원자재와 공급업체로 거슬러 올라가는 <em>역방향 추적</em>과 자재 로트에서 영향 로트를 확인하는 <em>정방향 추적</em>이 가능합니다.",
+ n1:"입고",p1:"의료용 수지와 실리콘을 로트 단위로 입고하며, 공급업체 로트 번호와 COA를 기록하여 사내 로트 번호와 일대일로 연결합니다.",
+ n2:"수입 검사",p2:"규격과 샘플링 계획에 따라 검사하며, 합격 전까지 명확한 상태 표시와 함께 격리하고 미승인 자재는 사용하지 않습니다.",
+ n3:"성형",p3:"사출 성형 및 LSR 성형. 설비·금형 캐비티·교대조·공정 파라미터를 로트별로 DHR에 기록합니다.",
+ n4:"세척·포장",p4:"클린룸에서 세척·이송·1차 포장을 수행하며, 포장 공정은 검증되어 보호성과 완전성이 관리됩니다.",
+ n5:"표시·UDI",p5:"고객 승인 라벨 도면에 따라 부착하며, 봉투·박스·카톤 3단계 표시에 UDI의 DI와 PI를 포함하고 단계별로 확인합니다.",
+ n6:"완제품 검사·출하",p6:"포장 완료품에 대해 로트별 출하 검사를 실시하고, 결과를 출하 검사 성적서에 기록하며 로트별로 CoC를 발행합니다.",
+ n7:"입고·납품",p7:"완제품은 구역·로트별로 입고되어 고객 주문번호와 연결됩니다. 출하 서류에 로트 번호를 기재하고 고객 수령으로 추적 체인이 완결됩니다.",
+ revT:"역방향 추적",revP:"완제품 로트 번호에서 출발하여 DHR로 사용된 원자재 로트와 공급업체, 공정 파라미터, 담당자를 확인하여 부적합의 실제 범위와 타 로트 확대 여부를 판단합니다.",
+ fwdT:"정방향 추적",fwdP:"원자재 로트 번호에서 출발하여 해당 자재가 흘러간 모든 완제품 로트, 재고, 납품 고객을 확인하여 영향 범위를 정하고 필요 시 권고 통지나 회수를 개시합니다.",
+ keyT:"로트별 5가지 식별 요소",
+ k1:"<b>원자재</b> 로트·공급업체",k2:"<b>생산</b>일·교대조",k3:"<b>주요 공정</b> 파라미터",k4:"<b>검사</b> 결과·출하 승인 상태",k5:"<b>납품</b>처·수량",
+ foot:"추적 범위와 기록 요건은 ISO 13485:2016 7.5.9조 및 당사 「제품 식별 및 추적성 관리 절차」에 따라 수립되며, 추적 소요 시간은 연간 훈련으로 검증하고 지속적으로 개선합니다. 구체적 식별·포장 방식은 고객 승인 도면과 규격에 따릅니다."
+},
+de:{
+ eye:"Rückverfolgbarkeit",
+ t1:"Von der Harzcharge bis zum Versandkarton vollständig rückverfolgbar",
+ t2:"Eine Chargennummer durch Bereitstellung, Spritzguss, Prüfung, Verpackung und Lieferung",
+ lede:"Unser Rückverfolgbarkeitssystem ist nach ISO 13485:2016, Abschnitt 7.5.9 aufgebaut und wird aufrechterhalten. Die Produktionscharge ist die Einheit der Rückverfolgbarkeit; die <em>Chargennummer bleibt</em> über Materialbereitstellung, Spritzguss, Prüfung, Verpackung, Lagerung und Lieferung <em>durchgängig gleich</em>. Damit sind eine <em>Rückverfolgung</em> von der Fertigungscharge zum Rohmaterial und Lieferanten sowie eine <em>Vorwärtsverfolgung</em> von der Materialcharge zu den betroffenen Chargen möglich.",
+ n1:"Wareneingang",p1:"Medizinische Granulate und Silikone werden chargenweise angenommen; Lieferantenchargennummer und COA werden erfasst und eins zu eins mit internen Chargennummern verknüpft.",
+ n2:"Wareneingangsprüfung",p2:"Prüfung nach Spezifikation und Stichprobenplan; bis zur Freigabe gesperrt und mit eindeutiger Statuskennzeichnung versehen.",
+ n3:"Spritzguss",p3:"Spritzguss und LSR-Fertigung; Maschine, Formnest, Schicht und Prozessparameter werden chargenbezogen im DHR dokumentiert.",
+ n4:"Reinigung & Verpackung",p4:"Reinigung, Transfer und Primärverpackung erfolgen im Reinraum; der Verpackungsprozess ist hinsichtlich Schutz und Integrität validiert.",
+ n5:"Kennzeichnung & UDI",p5:"Aufbringung nach freigegebenem Kundenetikett; dreistufige Kennzeichnung auf Beutel, Schachtel und Karton inkl. UDI DI und PI, stufenweise geprüft.",
+ n6:"Endprüfung & Freigabe",p6:"Die Endprüfung erfolgt chargenweise am verpackten Produkt; Ergebnisse werden im Versandprüfbericht dokumentiert, je Charge wird ein CoC ausgestellt.",
+ n7:"Lagerung & Lieferung",p7:"Fertigware wird bereichs- und chargenweise gelagert und mit der Kundenauftragsnummer verknüpft; Versandpapiere nennen die Chargennummer, der Kundenempfang schließt die Kette.",
+ revT:"Rückverfolgung",revP:"Ausgehend von der Fertigungschargennummer werden über das DHR die eingesetzten Rohmaterialchargen und Lieferanten, Prozessparameter und Verantwortlichen ermittelt, um den tatsächlichen Umfang der Nichtkonformität und eine Ausweitung auf weitere Chargen zu bestimmen.",
+ fwdT:"Vorwärtsverfolgung",fwdP:"Ausgehend von der Rohmaterialchargennummer werden alle erreichten Fertigungschargen, Bestände und belieferten Kunden ermittelt, um den betroffenen Umfang zu bestimmen und bei Bedarf eine Sicherheitsmitteilung oder einen Rückruf auszulösen.",
+ keyT:"Fünf Kennzeichnungselemente je Charge",
+ k1:"<b>Rohmaterial</b>charge &amp; Lieferant",k2:"<b>Herstell</b>datum &amp; Schicht",k3:"<b>Prozess</b>parameter",k4:"<b>Prüf</b>ergebnis &amp; Freigabestatus",k5:"<b>Empfänger</b> &amp; Menge",
+ foot:"Umfang und Aufzeichnungsanforderungen der Rückverfolgbarkeit richten sich nach ISO 13485:2016 Abschnitt 7.5.9 und unserem Verfahren zur Produktkennzeichnung und Rückverfolgbarkeit; die Zeitvorgaben werden durch jährliche Übungen überprüft und stetig verbessert. Konkrete Kennzeichnungs- und Verpackungsmethoden folgen freigegebenen Kundenzeichnungen und Spezifikationen."
+},
+fr:{
+ eye:"Traçabilité",
+ t1:"Traçabilité complète du lot de résine au carton expédié",
+ t2:"Un numéro de lot conservé de la sortie matière jusqu'à la livraison",
+ lede:"Notre système de traçabilité est établi et maintenu conformément à l'ISO 13485:2016, article 7.5.9. Le lot de production constitue l'unité de traçabilité ; le <em>numéro de lot reste identique</em> lors de la sortie matière, du moulage, du contrôle, du conditionnement, du stockage et de la livraison. Cela permet une <em>traçabilité amont</em> du lot fini vers la matière et le fournisseur, et une <em>traçabilité aval</em> du lot de matière vers les lots concernés.",
+ n1:"Réception",p1:"Les résines et silicones de qualité médicale sont réceptionnés par lot ; les numéros de lot fournisseur et les COA sont enregistrés et reliés un à un aux numéros de lot internes.",
+ n2:"Contrôle réception",p2:"Contrôle selon la spécification et le plan d'échantillonnage ; mise en quarantaine avec identification claire du statut jusqu'à la libération.",
+ n3:"Moulage",p3:"Moulage par injection et LSR ; machine, empreinte, équipe et paramètres de process sont enregistrés par lot dans le DHR.",
+ n4:"Nettoyage et emballage",p4:"Nettoyage, transfert et emballage primaire réalisés en salle propre ; le process d'emballage est validé pour la protection et l'intégrité.",
+ n5:"Étiquetage et UDI",p5:"Apposition selon la maquette d'étiquette approuvée par le client ; identification à trois niveaux (sachet, boîte, carton) incluant UDI DI et PI, vérifiée à chaque niveau.",
+ n6:"Contrôle final et libération",p6:"Le contrôle final est réalisé par lot sur produit emballé ; les résultats sont consignés dans le rapport de contrôle à l'expédition et un CoC est émis pour chaque lot.",
+ n7:"Livraison",p7:"Les produits finis sont stockés par zone et par lot, liés au numéro de commande client ; les documents d'expédition mentionnent le numéro de lot et la réception client clôt la chaîne.",
+ revT:"Traçabilité amont",revP:"À partir du numéro de lot fini, le DHR permet d'identifier les lots de matière et fournisseurs utilisés, les paramètres de process et les responsables, afin de délimiter l'étendue réelle de la non-conformité et l'extension éventuelle à d'autres lots.",
+ fwdT:"Traçabilité aval",fwdP:"À partir du numéro de lot de matière, tous les lots finis, stocks et clients livrés sont identifiés, afin de délimiter la portée affectée et, si nécessaire, de déclencher un avis de sécurité ou un rappel.",
+ keyT:"Cinq éléments identifiables par lot",
+ k1:"<b>Matière</b> : lot et fournisseur",k2:"<b>Production</b> : date et équipe",k3:"<b>Paramètres</b> de process",k4:"<b>Contrôle</b> : résultat et statut",k5:"<b>Livraison</b> : destinataire et quantité",
+ foot:"L'étendue de la traçabilité et les exigences d'enregistrement sont définies selon l'ISO 13485:2016 article 7.5.9 et notre procédure de maîtrise de l'identification et de la traçabilité ; les délais sont vérifiés par des exercices annuels et améliorés en continu. Les méthodes d'identification et d'emballage suivent les plans et spécifications approuvés par le client."
+},
+es:{
+ eye:"Trazabilidad",
+ t1:"Trazabilidad completa desde el lote de resina hasta la caja expedida",
+ t2:"Un número de lote mantenido desde el suministro hasta la entrega",
+ lede:"Nuestro sistema de trazabilidad se establece y mantiene conforme a la norma ISO 13485:2016, apartado 7.5.9. El lote de producción es la unidad de trazabilidad; el <em>número de lote se mantiene constante</em> desde el suministro de material, el moldeo, la inspección, el embalaje, el almacenamiento y la entrega. Esto permite una <em>trazabilidad inversa</em> del lote terminado a la materia prima y al proveedor, y una <em>trazabilidad directa</em> del lote de material a los lotes afectados.",
+ n1:"Recepción",p1:"Las resinas y siliconas de grado médico se reciben por lote; los números de lote del proveedor y los COA se registran y vinculan uno a uno con los números de lote internos.",
+ n2:"Inspección de entrada",p2:"Inspección según especificación y plan de muestreo; en cuarentena con identificación clara de estado hasta su liberación.",
+ n3:"Moldeo",p3:"Moldeo por inyección y LSR; máquina, cavidad del molde, turno y parámetros de proceso se registran por lote en el DHR.",
+ n4:"Limpieza y embalaje",p4:"Limpieza, transferencia y embalaje primario en sala limpia; el proceso de embalaje está validado en protección e integridad.",
+ n5:"Etiquetado y UDI",p5:"Aplicación según el modelo de etiqueta aprobado por el cliente; identificación en tres niveles (bolsa, caja, cartón) con UDI DI y PI, verificada nivel a nivel.",
+ n6:"Inspección final y liberación",p6:"La inspección final se realiza por lote sobre producto embalado; los resultados se registran en el informe de inspección de salida y se emite un CoC por lote.",
+ n7:"Entrega",p7:"El producto terminado se almacena por zona y lote, vinculado al número de pedido del cliente; los documentos de envío indican el número de lote y la recepción del cliente cierra la cadena.",
+ revT:"Trazabilidad inversa",revP:"Partiendo del número de lote terminado, el DHR permite identificar los lotes de materia prima y proveedores utilizados, los parámetros de proceso y los responsables, para delimitar el alcance real de la no conformidad y si debe extenderse a otros lotes.",
+ fwdT:"Trazabilidad directa",fwdP:"Partiendo del número de lote de materia prima, se identifican todos los lotes terminados, existencias y clientes entregados, para delimitar el alcance afectado y, si procede, activar un aviso de seguridad o una retirada.",
+ keyT:"Cinco elementos identificables por lote",
+ k1:"<b>Materia prima</b>: lote y proveedor",k2:"<b>Producción</b>: fecha y turno",k3:"<b>Parámetros</b> de proceso",k4:"<b>Inspección</b>: resultado y estado",k5:"<b>Entrega</b>: destinatario y cantidad",
+ foot:"El alcance de la trazabilidad y los requisitos de registro se establecen conforme a ISO 13485:2016 apartado 7.5.9 y nuestro procedimiento de control de identificación y trazabilidad; los plazos se verifican mediante simulacros anuales y se mejoran continuamente. Los métodos concretos de identificación y embalaje siguen los planos y especificaciones aprobados por el cliente."
+},
+ru:{
+ eye:"Прослеживаемость",
+ t1:"Полная прослеживаемость от партии сырья до отгруженной коробки",
+ t2:"Единый номер партии на всех этапах — от выдачи материалов до поставки",
+ lede:"Наша система прослеживаемости построена и поддерживается в соответствии с ISO 13485:2016, п. 7.5.9. Единицей прослеживаемости является производственная партия; <em>номер партии сохраняется неизменным</em> на этапах выдачи материалов, литья, контроля, упаковки, хранения и поставки. Это обеспечивает <em>обратную прослеживаемость</em> от готовой партии к сырью и поставщику и <em>прямую</em> — от партии материала к затронутым партиям.",
+ n1:"Приёмка",p1:"Медицинские грануляты и силиконы принимаются партиями; номера партий поставщика и COA регистрируются и однозначно связываются с внутренними номерами партий.",
+ n2:"Входной контроль",p2:"Контроль по спецификации и плану выборки; до выпуска материал изолирован с чёткой идентификацией статуса.",
+ n3:"Литьё",p3:"Литьё под давлением и LSR; машина, гнездо формы, смена и параметры процесса фиксируются по партии в DHR.",
+ n4:"Очистка и упаковка",p4:"Очистка, передача и первичная упаковка выполняются в чистом помещении; процесс упаковки валидирован по защите и герметичности.",
+ n5:"Маркировка и UDI",p5:"Нанесение по утверждённому заказчиком макету этикетки; трёхуровневая идентификация (пакет, коробка, транспортная коробка) с UDI DI и PI, с поуровневой проверкой.",
+ n6:"Выходной контроль и выпуск",p6:"Окончательный контроль проводится по партиям на упакованной продукции; результаты заносятся в отчёт о выходном контроле, на каждую партию выдаётся CoC.",
+ n7:"Поставка",p7:"Готовая продукция хранится по зонам и партиям с привязкой к номеру заказа клиента; в отгрузочных документах указывается номер партии, получение клиентом замыкает цепочку.",
+ revT:"Обратная прослеживаемость",revP:"От номера готовой партии по DHR устанавливаются использованные партии сырья и поставщики, параметры процесса и ответственные лица — для определения фактического объёма несоответствия и необходимости расширения на другие партии.",
+ fwdT:"Прямая прослеживаемость",fwdP:"От номера партии сырья устанавливаются все готовые партии, запасы и клиенты, куда она поступила, — для определения затронутого объёма и, при необходимости, запуска информационного уведомления или отзыва.",
+ keyT:"Пять элементов идентификации партии",
+ k1:"<b>Сырьё</b>: партия и поставщик",k2:"<b>Производство</b>: дата и смена",k3:"<b>Параметры</b> процесса",k4:"<b>Контроль</b>: результат и статус",k5:"<b>Поставка</b>: получатель и количество",
+ foot:"Объём прослеживаемости и требования к записям установлены по ISO 13485:2016 п. 7.5.9 и нашей процедуре управления идентификацией и прослеживаемостью; сроки прослеживания проверяются ежегодными учениями и постоянно улучшаются. Конкретные методы идентификации и упаковки — по утверждённым заказчиком чертежам и спецификациям."
+}
+};
+
+/* 语言元数据：本地名 + 代码，顺序与官网一致 */
+const LANGS = [
+  {c:"zh", name:"简体中文",  label:"ZH"},
+  {c:"en", name:"English",   label:"EN"},
+  {c:"ja", name:"日本語",     label:"JA"},
+  {c:"ko", name:"한국어",     label:"KO"},
+  {c:"de", name:"Deutsch",   label:"DE"},
+  {c:"fr", name:"Français",  label:"FR"},
+  {c:"es", name:"Español",   label:"ES"},
+  {c:"ru", name:"Русский",   label:"RU"}
+];
+
+const $  = s => document.querySelector(s);
+const langWrap = $("#lang"), langMenu = $("#langMenu"), langCode = $("#langCode"), langBtn = $("#langBtn");
+
+/* 菜单渲染 */
+langMenu.innerHTML = LANGS.map(l =>
+  `<button data-c="${l.c}"><span>${l.name}</span><i>${l.label}</i></button>`).join("");
+
+function apply(c){
+  const d = I18N[c] || I18N.en;
+  document.documentElement.setAttribute("lang", c);
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if (d[k] != null) el.textContent = d[k];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{
+    const k = el.getAttribute("data-i18n-html");
+    if (d[k] != null) el.innerHTML = d[k];
+  });
+  langCode.textContent = (LANGS.find(l=>l.c===c)||{label:"EN"}).label;
+  langMenu.querySelectorAll("button").forEach(b=>b.classList.toggle("on", b.dataset.c===c));
+  try{ sessionStorage.setItem("hondvo_lang", c); }catch(e){}   /* 与官网同一键名，便于联动 */
+  langWrap.classList.remove("open");
+  langBtn.setAttribute("aria-expanded","false");
+}
+
+/* 初始语言：URL ?lang= → sessionStorage → 浏览器语言 → 默认 en */
+(function init(){
+  const q = new URLSearchParams(location.search).get("lang");
+  let c = q;
+  if (!c) { try{ c = sessionStorage.getItem("hondvo_lang"); }catch(e){} }
+  if (!c || !I18N[c]) {
+    const n = (navigator.language||"en").slice(0,2).toLowerCase();
+    /* 站点默认语言是 en（不是 zh）—— 这里必须与 index.html 口径一致，
+       否则中文浏览器打开英文站点的这个页面会突然变中文。 */
+    c = I18N[n] ? n : "en";
+  }
+  apply(c);
+})();
+
+/* 交互 */
+langBtn.addEventListener("click", e=>{
+  e.stopPropagation();
+  const open = langWrap.classList.toggle("open");
+  langBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+langMenu.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-c]");
+  if (b) apply(b.dataset.c);
+});
+document.addEventListener("click", ()=> {
+  langWrap.classList.remove("open");
+  langBtn.setAttribute("aria-expanded","false");
+});
+document.addEventListener("keydown", e=>{
+  if (e.key === "Escape") langWrap.classList.remove("open");
+});
+</script>
+</body>
+</html>

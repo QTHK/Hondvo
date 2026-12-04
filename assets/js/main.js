@@ -1185,6 +1185,16 @@ document.addEventListener('keydown', function(e){
 
       var target = parseInt(numEl.textContent.replace(/[^0-9]/g, '')) || 0;
 
+      /* ⚠️ 2026-12-03：数字后缀必须保留。
+         原实现只用纯数字参与动画、结束时 `numEl.textContent = target`，
+         把非数字部分直接丢掉 ⇒ 写成「100+」的统计格动画结束后会变成「100」，
+         「20+」变「20」。笼统化口径正是靠这个「+」表达的，丢了就变成精确值。
+         取「数字之后的一切」作后缀（"100+" → "+"，"120+" → "+"，纯数字 → ""）。 */
+      var suffix = (function (s) {
+        var m = String(s).match(/^[\s0-9.,]+/);
+        return m ? String(s).slice(m[0].length) : '';
+      })(numEl.textContent);
+
       var duration = 1800;
 
       var start = performance.now();
@@ -1199,11 +1209,11 @@ document.addEventListener('keydown', function(e){
 
         var eased = 1 - Math.pow(1 - progress, 3);
 
-        numEl.textContent = Math.floor(eased * target);
+        numEl.textContent = Math.floor(eased * target) + suffix;
 
         if (progress < 1) requestAnimationFrame(step);
 
-        else { numEl.textContent = target; entry.target.classList.remove('counting'); }
+        else { numEl.textContent = target + suffix; entry.target.classList.remove('counting'); }
 
       }
 

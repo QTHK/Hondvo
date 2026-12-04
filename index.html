@@ -84,6 +84,9 @@
 <link rel="stylesheet" href="assets/css/main.css?v=41a18c7e">
 <link rel="stylesheet" href="assets/css/pages.css?v=a461bfe9">
 <link rel="stylesheet" href="assets/css/home-dyn.css?v=7aae5fb8">
+<!-- 2026-12-03 视觉重构层：去卡片化 / 编辑式两栏 / 发丝线网格。
+     必须排在最后 —— 它按同等或更高特异性覆盖前三个样式表，不改原文件便于整体回滚。 -->
+<link rel="stylesheet" href="assets/css/refine.css?v=20261203">
 <!-- ═══════════ JSON-LD Structured Data (Organization) ═══════════ -->
 
 <script type="application/ld+json">
@@ -495,11 +498,11 @@
 
   <div class="stats-bar">
 
-    <div class="stat-item reveal"><div class="num">109</div><div data-lang-key="stat_machines" class="label">Machining Equipment</div></div>
+    <div class="stat-item reveal"><div class="num">100+</div><div data-lang-key="stat_machines" class="label">Machining Equipment</div></div>
 
-    <div class="stat-item reveal"><div class="num">21</div><div data-lang-key="stat_injection" class="label">Injection Machines</div></div>
+    <div class="stat-item reveal"><div class="num">20+</div><div data-lang-key="stat_injection" class="label">Injection Machines</div></div>
 
-    <div class="stat-item reveal"><div class="num">125</div><div data-lang-key="stat_team" class="label">Professional Team</div></div>
+    <div class="stat-item reveal"><div class="num">120+</div><div data-lang-key="stat_team" class="label">Professional Team</div></div>
 
     <div class="stat-item reveal"><div class="num">3</div><div data-lang-key="stat_certs" class="label">Intl. Certifications</div></div>
 
@@ -512,6 +515,8 @@
   <!-- CLIENT LOGO WALL 已删除（2026-09-22） -->
 
 
+
+  <section class="hb reveal">
 
   <div class="sec-header reveal"><h2 data-lang-key="home_core_title">Core Business</h2><div class="line"></div><p data-lang-key="home_core_sub">Full-chain precision manufacturing capability from mold design to injection mass production</p></div>
 
@@ -600,8 +605,12 @@
     </div>
 
   </div>
+  </section>
+
 
   <!-- ↑ .prod-grid 结束（此前缺失，导致下方区块被吞入栅格） -->
+
+  <section class="hb reveal">
 
   <div class="sec-header reveal" style="padding-top:14px;"><h2 data-lang-key="home_sectors_title">Application Areas</h2><div class="line"></div><p data-lang-key="home_sectors_sub">Precision injection-molded components for Class II medical devices across mainstream clinical scenarios</p></div>
 
@@ -613,15 +622,6 @@
 
       <h3 data-lang-key="home_sec_1_t">IV Therapy & Nutrition Support</h3>
 
-      <ul class="sector-list">
-        <li data-lang-key="home_sec_1_l1">Micron-level precision (±0.005 mm)</li>
-        <li data-lang-key="home_sec_1_l2">Medical-grade PP / PS (biocompatible)</li>
-        <li data-lang-key="home_sec_1_l3">Dead-zone-free design (no residue)</li>
-        <li data-lang-key="home_sec_1_l4">High-cleanliness production (particle-free)</li>
-      </ul>
-
-      <span class="sector-more" data-lang-key="home_sector_more">View Products</span>
-
     </a>
 
     <a class="sector-card" href="#page-products" data-goto-tab="industries">
@@ -629,16 +629,6 @@
       <span class="sector-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
 
       <h3 data-lang-key="home_sec_2_t">Clinical Diagnostics & Sample Handling</h3>
-
-      <ul class="sector-list">
-        <li data-lang-key="home_sec_2_l1">Micron-level precision (±0.005 mm)</li>
-        <li data-lang-key="home_sec_2_l2">Medical-grade PP / PS (biocompatible)</li>
-        <li data-lang-key="home_sec_2_l3">Multi-cavity molds</li>
-        <li data-lang-key="home_sec_2_l4">Cycle time optimization</li>
-        <li data-lang-key="home_sec_2_l5">Long-term stable production</li>
-      </ul>
-
-      <span class="sector-more" data-lang-key="home_sector_more">View Products</span>
 
     </a>
 
@@ -648,17 +638,6 @@
 
       <h3 data-lang-key="home_sec_3_t">Respiratory Therapy & Ventilation</h3>
 
-      <ul class="sector-list">
-        <li data-lang-key="home_sec_3_l1">Micron-level precision (±0.005 mm)</li>
-        <li data-lang-key="home_sec_3_l2">Medical-grade PP / PS (biocompatible)</li>
-        <li data-lang-key="home_sec_3_l3">Flame-retardant molding (UL94 V-0)</li>
-        <li data-lang-key="home_sec_3_l4">Antimicrobial materials (ISO 22196)</li>
-        <li data-lang-key="home_sec_3_l5">Multi-cavity molds</li>
-        <li data-lang-key="home_sec_3_l6">Cleanroom production</li>
-      </ul>
-
-      <span class="sector-more" data-lang-key="home_sector_more">View Products</span>
-
     </a>
 
     <a class="sector-card" href="#page-products" data-goto-tab="industries">
@@ -667,20 +646,15 @@
 
       <h3 data-lang-key="home_sec_4_t">Maternal Care & Food Contact</h3>
 
-      <ul class="sector-list">
-        <li data-lang-key="home_sec_4_l1">Maternal & gynecological care</li>
-        <li data-lang-key="home_sec_4_l2">Wearable medical & monitoring devices</li>
-        <li data-lang-key="home_sec_4_l3">Safety medicine bottles</li>
-        <li data-lang-key="home_sec_4_l4">Pill organizers</li>
-      </ul>
-
-      <span class="sector-more" data-lang-key="home_sector_more">View Products</span>
-
     </a>
 
   </div>
+  </section>
 
 
+
+
+  <section class="hb reveal">
 
   <div class="sec-header reveal"><h2 data-lang-key="home_flow_title">End-to-End Manufacturing</h2><div class="line"></div><p data-lang-key="home_flow_sub">From drawing to mass production in one closed loop — controlled at every stage</p></div>
 
@@ -722,15 +696,30 @@
 
       <h3 data-lang-key="home_flow_4_t">Validation & Delivery</h3>
 
-      <p data-lang-key="home_flow_4_s">Cleanroom assembly & sampling inspection before shipment</p>
+      <p data-lang-key="home_flow_4_s">Cleanroom molding &amp; sampling inspection before shipment</p>
 
     </div>
 
   </div>
+  </section>
 
 
 
 
+
+
+  
+  <!-- 2026-12-03 整幅媒体带：给「白卡一路到底」的首页做节奏断点（参照 smcltd.com 的深色媒体块） -->
+  <section class="hb-band reveal" aria-labelledby="home-band-title">
+    <div class="hb-band-media" aria-hidden="true"><img src="images/grad-band.webp" alt="" loading="lazy"></div>
+    <div class="hb-band-copy">
+      <span class="hb-band-kicker" data-lang-key="home_band_kicker">Cleanroom Manufacturing</span>
+      <h2 id="home-band-title" data-lang-key="home_band_title">Molded and inspected inside ISO Class 8</h2>
+      <a class="hb-band-link" href="#page-qualifications"><span data-lang-key="home_band_link">View qualifications</span><i aria-hidden="true">&#8594;</i></a>
+    </div>
+  </section>
+
+<section class="hb reveal">
 
   <div class="sec-header reveal" style="padding-top:14px;"><h2 data-lang-key="home_news_title">News</h2><div class="line"></div><p data-lang-key="home_news_sub">Company updates & industry insights</p></div>
 
@@ -763,8 +752,26 @@
   </div>
 
   <a class="home-news-more" href="#page-news" data-lang-key="home_news_more">View All News →</a>
+  </section>
 
-    <div class="site-footer-mount"></div>
+
+  
+  <!-- 2026-12-03 参照 smcltd.com 的收尾 CTA：整幅圆角卡 + 左文右图 + 双按钮 -->
+  <section class="hb-cta reveal" aria-labelledby="home-cta-title">
+    <div class="hb-cta-inner">
+      <div class="hb-cta-copy">
+        <h2 id="home-cta-title" data-lang-key="home_cta_title">Talk to a Medical Manufacturing Expert</h2>
+        <p data-lang-key="home_cta_desc">Looking for a partner for your next program? Send us your drawing or sample — a senior engineer responds within 24 hours.</p>
+        <div class="hb-cta-actions">
+          <a class="hb-btn hb-btn--solid" href="#page-contact"><span data-lang-key="home_cta_btn1">Contact Us</span><i class="hb-btn-ar" aria-hidden="true">&#8594;</i></a>
+          <a class="hb-btn hb-btn--ghost" href="#page-mold"><span data-lang-key="home_cta_btn2">View Capabilities</span><i class="hb-btn-ar" aria-hidden="true">&#8594;</i></a>
+        </div>
+      </div>
+    </div>
+    <div class="hb-cta-media" aria-hidden="true"><img src="images/grad-cta.webp" alt="" loading="lazy"></div>
+  </section>
+
+  <div class="site-footer-mount"></div>
 
 
 
@@ -776,7 +783,18 @@
 
 <div class="page" id="page-about">
 
-  <div class="inner-hero"><h1 data-lang-key="about_hero">About Us</h1><p data-lang-key="about_hero_sub">HONDVO Technology · Precision Medical Device Components & Precision Molds</p></div>
+  <div class="inner-hero about-hero">
+    <div class="about-hero-grid">
+      <div class="about-hero-copy">
+        <h1 data-lang-key="about_hero">About Us</h1>
+        <p data-lang-key="about_hero_sub">HONDVO Technology · Precision Medical Device Components & Precision Molds</p>
+        <div class="about-hero-chips">
+          <span>ISO 9001</span><span>ISO 13485</span><span>ISO Class 8</span>
+        </div>
+      </div>
+      <div class="about-hero-media"><img src="images/workshop_1.webp" alt="HONDVO cleanroom injection molding workshop" loading="eager" decoding="async"></div>
+    </div>
+  </div>
 
   <div class="inner-content">
 
@@ -789,6 +807,8 @@
         <h3 id="about-tech-title" data-lang-key="about_tech_title">HONDVO Technology (Dongguan) Co., Ltd.</h3>
 
         <p id="about-tech-desc" data-lang-key="about_tech_desc">Leveraging the strong manufacturing capabilities of HONDVO TOOLING, we undertake R&D and mass production of a wide range of high-precision injection-molded products. Equipped with 21 injection molding machines — including SUMITOMO all-electric, TOYO hydraulic, and dedicated LSR (liquid silicone rubber) models — we deliver everything from precision structural parts, transparent optical components, and overmolded parts to liquid silicone parts in a one-stop process.</p>
+
+        <p data-lang-key="about_tech_points">1. 10,500 sqm modern facility with over 100 employees, covering the entire process from CAD/CAM design to mold manufacturing and production in-house.<br>2. Annual production capacity is about 300 sets. Injection molding machines: 50T–800T<br>3. Certified to ISO 9001 and ISO 13485; plastics &amp; LSR Class 100,000 cleanroom.</p>
 
         <p data-lang-key="about_tech_focus">We are currently focused on the medical device sector, with our main products including:</p>
 
@@ -816,39 +836,55 @@
 
       </div>
 
-      <div class="about-stats-grid">
-
-        <div class="as-item reveal"><div class="num">109</div><div data-lang-key="stat_machines" class="label">Machining Equipment</div></div>
-
-        <div class="as-item reveal"><div class="num">21</div><div data-lang-key="stat_injection" class="label">Injection Machines</div></div>
-
-        <div class="as-item reveal"><div class="num">125</div><div data-lang-key="stat_team" class="label">Professional Team</div></div>
-
-        <div class="as-item reveal"><div class="num">3</div><div data-lang-key="stat_certs" class="label">Intl. Certifications</div></div>
-
-        <div class="as-item reveal"><div class="num">2</div><div data-lang-key="stat_cleanrooms" class="label">Cleanrooms</div></div>
-
-        <div class="as-item reveal"><div class="num">20</div><div data-lang-key="stat_design" class="label">Design Team</div></div>
-
-      </div>
-
     </div>
+
+
+<div class="about-stats-bar reveal">
+  <div class="as-item reveal"><div class="num">100+</div><div data-lang-key="stat_machines" class="label">Machining Equipment</div></div>
+  <div class="as-item reveal"><div class="num">20+</div><div data-lang-key="stat_injection" class="label">Injection Machines</div></div>
+  <div class="as-item reveal"><div class="num">120+</div><div data-lang-key="stat_team" class="label">Professional Team</div></div>
+  <div class="as-item reveal"><div class="num">3</div><div data-lang-key="stat_certs" class="label">Intl. Certifications</div></div>
+  <div class="as-item reveal"><div class="num">2</div><div data-lang-key="stat_cleanrooms" class="label">Cleanrooms</div></div>
+  <div class="as-item reveal"><div class="num">20+</div><div data-lang-key="stat_design" class="label">Design Team</div></div>
+</div>
+
+<!-- 2026-12-03 品牌主张：愿景 / 使命 / 弘欧精神
+     原位于页面末尾、以两排卡片呈现 —— 与"代工厂 brochure"的观感同质，且在最不重要的位置。
+     现上移到公司简介之后，作为品牌叙事的第一落点；版式改发丝线三栏，不用卡片。
+     ⚠️ 仍保留 id="about-vm" / id="about-spirit"：页脚导航的 data-scroll-to 指向它们。 -->
+<section class="belief reveal" aria-labelledby="about-belief-title">
+  <div class="belief-head">
+    <span class="rf-kicker" data-lang-key="about_belief_kicker">What We Believe</span>
+    <h2 id="about-belief-title" data-lang-key="about_belief_title">Vision, Mission &amp; Spirit</h2>
+  </div>
+  <div class="belief-grid">
+    <div class="belief-col" id="about-vm">
+      <span class="bk" data-lang-key="about_vision_title">Vision</span>
+      <p data-lang-key="about_vision_desc">Promote technology, fashion, and healthy living, and become a global leader in the health field.</p>
+    </div>
+    <div class="belief-col">
+      <span class="bk" data-lang-key="about_mission_title">Mission</span>
+      <p data-lang-key="about_mission_desc">We constantly strive for the happiness of all our employees both materially and spiritually; we work hard to provide our customers with products and services that exceed their expectations; and our dream of high-end precision mold manufacturing will never change!</p>
+    </div>
+    <div class="belief-col" id="about-spirit">
+      <span class="bk" data-lang-key="about_spirit_title">Hondvo Spirit</span>
+      <p class="spirit-line" data-lang-key="about_sp1_title">Craftsmanship as the foundation, always striving for perfection</p>
+      <p class="spirit-line" data-lang-key="about_sp2_title">Honesty and responsibility, working together for mutual success</p>
+    </div>
+  </div>
+</section>
 
 <div class="sec-header reveal" id="about-values"><h2 data-lang-key="about_values_title">Core Values</h2><div class="line"></div></div>
 
-<div class="value-grid">
+<div class="value-grid value-grid--2">
 
-  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="2.4"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><h4 data-lang-key="about_val1_title">Title 1</h4><p data-lang-key="about_val1_desc">Description 1</p></div>
+  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2.4"/><circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="2.4"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><h4 data-lang-key="about_val1_title">Customer first, people-oriented, learning and innovating</h4><div class="vc-media"><img src="images/grad-core1.webp" alt="" loading="lazy" decoding="async"></div></div>
 
-  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21-9-4-15-11-15-21V11l15-6z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 24l5 5 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4 data-lang-key="about_val2_title">Title 2</h4><p data-lang-key="about_val2_desc">Description 2</p></div>
-
-  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 24h26M24 14l10 10-10 10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 10v28" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><h4 data-lang-key="about_val3_title">Title 3</h4><p data-lang-key="about_val3_desc">Description 3</p></div>
-
-  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M14 38V10h18M14 24h15" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 32l7 3-3 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4 data-lang-key="about_val4_title">Title 4</h4><p data-lang-key="about_val4_desc">Description 4</p></div>
+  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5l15 6v11c0 10-6 17-15 21-9-4-15-11-15-21V11l15-6z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 24l5 5 10-10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h4 data-lang-key="about_val2_title">Professional and efficient, hardworking and pragmatic, striving for excellence</h4><div class="vc-media"><img src="images/grad-core2.webp" alt="" loading="lazy" decoding="async"></div></div>
 
 </div>
 
-  <div class="sec-header reveal" id="about-cases"><h2 data-lang-key="about_cases_title">Customer Case Studies</h2><div class="line"></div><p data-lang-key="about_cases_sub">Real delivery stories across medical segments — details to be supplemented</p></div>
+  <div class="sec-header reveal" id="about-cases"><h2 data-lang-key="about_cases_title">Customer Case Studies</h2><div class="line"></div></div>
 
 <div class="cases-grid">
 
@@ -871,6 +907,28 @@
   <div class="team-card reveal"><div class="team-avatar"><img src="images/team_3.webp" alt="TBA"></div><h4 data-lang-key="team3_name">TBA</h4><div class="role" data-lang-key="team3_role">Production Supervisor</div><p class="bio" data-lang-key="team3_bio">20 years in process planning and production control. Master of precision machining processes, delivering efficient, high-accuracy solutions for complex molds, resolving numerous process challenges and substantially raising production yield.</p></div>
 
   <div class="team-card reveal"><div class="team-avatar"><img src="images/team_4.webp" alt="Hu"></div><h4 data-lang-key="team4_name">Hu Senwen</h4><div class="role" data-lang-key="team4_role">Quality Manager</div><p class="bio" data-lang-key="team4_bio">10 years in quality control; ISO 13485 internal auditor. Driven by a “zero-defect” philosophy, he has built a full-process quality control system, rigorously controlling every stage from raw material to finished product to ensure consistent quality.</p></div>
+
+</div>
+
+<!-- 2026-12-03 新增：VVIP 项目组（市场部「团队介绍」稿） -->
+<div class="sec-header reveal" id="about-vvip"><h2 data-lang-key="about_vvip_title">Your Dedicated VVIP Project Team</h2><div class="line"></div><p data-lang-key="about_vvip_sub">20+ Years of Engineering Mastery</p></div>
+
+<div class="vvip-wrap reveal">
+
+  <div class="vvip-chips">
+    <span class="vvip-chip" data-lang-key="about_vvip_c1">Sales Interface</span>
+    <span class="vvip-chip" data-lang-key="about_vvip_c2">Engineering</span>
+    <span class="vvip-chip" data-lang-key="about_vvip_c3">Mold Manufacturing</span>
+    <span class="vvip-chip" data-lang-key="about_vvip_c4">Quality Planning</span>
+    <span class="vvip-chip" data-lang-key="about_vvip_c5">Market Coordination</span>
+    <span class="vvip-chip" data-lang-key="about_vvip_c6">Customer Requirements</span>
+  </div>
+
+  <div class="vvip-grid">
+    <div class="vvip-card"><h4 data-lang-key="about_vvip_p1_t">Single Point of Contact</h4><p data-lang-key="about_vvip_p1_d">One project manager coordinates every request — requirements reach the right person directly.</p></div>
+    <div class="vvip-card"><h4 data-lang-key="about_vvip_p2_t">Dedicated Team</h4><p data-lang-key="about_vvip_p2_d">The VVIP project team is configured exclusively for each customer.</p></div>
+    <div class="vvip-card"><h4 data-lang-key="about_vvip_p3_t">End-to-End Follow-up</h4><p data-lang-key="about_vvip_p3_d">Commercial, technical, tooling, quality and delivery — closed-loop follow-up.</p></div>
+  </div>
 
 </div>
 
@@ -898,18 +956,6 @@
 
 </div>
 
-
-<div class="sec-header reveal" id="about-spirit"><h2 data-lang-key="about_spirit_title">Hondvo Spirit</h2><div class="line"></div></div>
-
-<div class="value-grid value-grid--3">
-
-  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 5l15 11-15 27L9 16 24 5z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M9 16h30M24 5l-5 11 5 27 5-27-5-11" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".55"/></svg></span><h4 data-lang-key="about_sp1_title">Craftsmanship</h4><p data-lang-key="about_sp1_desc">Every mold is a finely crafted masterpiece, with eternal reverence for micron-level precision</p></div>
-
-  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="17" cy="16" r="6.5" stroke="currentColor" stroke-width="2.4"/><path d="M5 39c0-6.6 5.4-12 12-12s12 5.4 12 12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M30 13h13v11H35l-5 4v-4" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><h4 data-lang-key="about_sp2_title">Client First</h4><p data-lang-key="about_sp2_desc">Deep understanding of medical device client needs, engineering-driven solutions</p></div>
-
-  <div class="value-card reveal"><span class="vc-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="14" r="6" stroke="currentColor" stroke-width="2.4"/><circle cx="9.5" cy="23" r="4.5" stroke="currentColor" stroke-width="2.2"/><circle cx="38.5" cy="23" r="4.5" stroke="currentColor" stroke-width="2.2"/><path d="M14 40c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M1.5 38c0-4.1 3.2-7.5 7.2-7.8M46.5 38c0-4.1-3.2-7.5-7.2-7.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><h4 data-lang-key="about_sp3_title">Team Collaboration</h4><p data-lang-key="about_sp3_desc">Seamless integration of mold design and injection production, efficient cross-department collaboration</p></div>
-
-</div>
 
   </div>
 
@@ -1012,6 +1058,27 @@
 
   <div class="inner-content">
 
+    <!-- 2026-12-03 新增：模具与注塑能力指标（市场部 Linda 稿，数字按事实校正） -->
+    <section class="mold-sec m-reveal" id="mold-cap2">
+      <div class="sec-header"><h2 data-lang-key="mold_cap2_title">Mold &amp; Molding Capability</h2><div class="line"></div><p data-lang-key="mold_cap2_sub">Cavity range · Tonnage · Cleanroom class</p></div>
+
+      <div class="mold-kpi-grid">
+        <div class="mold-kpi"><div class="mv" data-lang-key="mold_kpi1_v">64</div><div class="ml" data-lang-key="mold_kpi1_l">Max cavities (consumable molds)</div></div>
+        <div class="mold-kpi"><div class="mv" data-lang-key="mold_kpi2_v">10</div><div class="ml" data-lang-key="mold_kpi2_l">Sumitomo injection machines, 50–180 T</div></div>
+        <div class="mold-kpi"><div class="mv" data-lang-key="mold_kpi3_v">±0.01 mm</div><div class="ml" data-lang-key="mold_kpi3_l">Critical-dimension tolerance</div></div>
+        <div class="mold-kpi"><div class="mv" data-lang-key="mold_kpi4_v">5 M shots</div><div class="ml" data-lang-key="mold_kpi4_l">Mold working life</div></div>
+        <div class="mold-kpi"><div class="mv" data-lang-key="mold_kpi5_v">ISO 8</div><div class="ml" data-lang-key="mold_kpi5_l">Certified cleanroom</div></div>
+      </div>
+
+      <div class="mold-cap2-rows">
+        <div class="mc2-row"><div class="mc2-t" data-lang-key="mold_cap2_t1">Tooling technologies</div><div class="mc2-d" data-lang-key="mold_cap2_d1">Multi-cavity up to 64 · 2K / multi-material · Insert &amp; over-molding · LSR cold-runner valve-gate · In-house mold design &amp; build</div></div>
+        <div class="mc2-row"><div class="mc2-t" data-lang-key="mold_cap2_t2">Delivery document chain</div><div class="mc2-d" data-lang-key="mold_cap2_d2">Tool book · ESI &amp; DFM → Mold design → Mold build → T1–Tn trials → FAIR (per cavity) → FAT &amp; mold sign-off → IQ/OQ/PQ → PPAP Level 3 (PSW) → Mass production</div></div>
+        <div class="mc2-row"><div class="mc2-t" data-lang-key="mold_cap2_t3">Quality system</div><div class="mc2-d" data-lang-key="mold_cap2_d3">Operating ISO 13485 site · IQ/OQ/PQ validation · PPAP Level 3 with PSW · Per-cavity FAIR · USP Class VI / ISO 10993 material files available on request</div></div>
+      </div>
+
+      <p class="mold-scope" data-lang-key="mold_scope">We provide precision mold development + cleanroom injection molding (ISO Class 8) only — no finished devices, no assembly / filling / packaging / sterilization.</p>
+    </section>
+
     <section class="mold-sec m-reveal">
       <div class="sec-header"><h2 data-lang-key="mold_cap_title">Molds Focused on Medical Devices</h2><div class="line"></div><p data-lang-key="mold_cap_sub">Click to browse the mold photo gallery</p></div>
       <div class="cap-acc" id="moldCapAcc"></div>
@@ -1065,12 +1132,14 @@
 
     <div class="sec-header reveal" id="qual-env" style="padding:10px 0;"><h2 data-lang-key="qual_env_title">Production Environment</h2><div class="line"></div><p data-lang-key="qual_env_sub">Class 100,000 cleanrooms meeting medical device production requirements</p></div>
 
-    <div class="workshop-gallery" style="padding:0 0 50px;">
-
-      <div class="img-cert-card" data-lightbox="images/workshop_1.webp"><img class="lazy" src="images/workshop_1.webp" data-src="images/workshop_1.webp" alt="Workshop environment" data-alt-key="alt_workshop_env" loading="lazy"></div>
-
-      <div class="img-cert-card" data-lightbox="images/workshop_2.webp"><img class="lazy" src="images/workshop_2.webp" data-src="images/workshop_2.webp" alt="Workshop environment" data-alt-key="alt_workshop_env" loading="lazy"></div>
-
+    <div class="workshop-gallery ws-hero-wrap">
+      <div class="img-cert-card ws-hero">
+        <img class="lazy" src="images/grad-workshop.webp" data-src="images/grad-workshop.webp" alt="HONDVO ISO Class 8 cleanroom" data-alt-key="alt_workshop_env" loading="lazy">
+        <div class="ws-hero-caption">
+          <p class="qual-env-desc" data-lang-key="qual_env_desc">Hondvo operates dedicated ISO Class 8 cleanrooms for both medical-grade thermoplastic injection molding and high-precision LSR molding, with continuous real-time monitoring of particle count, temperature and humidity to guarantee full batch traceability and medical-compliant part quality.</p>
+          <a class="trace-btn ws-hero-cta" id="qual-trace-link" href="traceability.html" data-lang-key="qual_trace_cta">View the full traceability flow</a>
+        </div>
+      </div>
     </div>
 
     <div class="sec-header reveal" id="qual-iqoq" style="padding:10px 0;"><h2 data-lang-key="qual_iq_title">IQ/OQ/PQ Validation System</h2><div class="line"></div><p data-lang-key="qual_iq_sub">Strictly following ISO 13485 and FDA 21 CFR Part 820, we maintain a standardized IQ/OQ/PQ qualification system. Through installation, operational and performance qualification, we ensure compliant equipment, a stable process window and consistent mass-production quality.</p></div>
@@ -1083,6 +1152,17 @@
 
       <div class="iq-item reveal"><div class="letter">PQ</div><h4 data-lang-key="iq_pq2">Performance Qualification</h4><ul class="iq-list"><li data-lang-key="iq_pq2_l1">≥3-batch continuous production validation</li><li data-lang-key="iq_pq2_l2">Cpk/Ppk process capability data analysis</li><li data-lang-key="iq_pq2_l3">Full data retention with auditability and traceability; re-validation after any change</li></ul></div>
 
+    </div>
+
+    <!-- 2026-12-03 新增：检测能力（市场部 Andy 稿，文字按原文照录） -->
+    <div class="sec-header reveal" id="qual-det" style="padding:10px 0;"><h2 data-lang-key="qual_det_title">Inspection Capability</h2><div class="line"></div><p data-lang-key="qual_det_sub">From mold cavity to finished-device function, verified in-house</p></div>
+
+    <div class="qual-det reveal">
+      <p class="qd-intro" data-lang-key="qual_det_intro">CMM, vision systems, appearance, surface, leak-tightness and Connection strength —From mold cavity to finished-device function, full-dimensional and key functional verification is performed in-house, with 100% in-line inspection on critical characteristics.</p>
+      <div class="qd-rows">
+        <div class="qd-row"><span class="qd-k" data-lang-key="qual_det_cal_t">Calibration</span><span class="qd-v" data-lang-key="qual_det_cal_d">All gauges and test equipment on a recall schedule, traceable to national standards; calibration certificates retrievable by asset ID.</span></div>
+        <div class="qd-row"><span class="qd-k" data-lang-key="qual_det_msa_t">MSA</span><span class="qd-v" data-lang-key="qual_det_msa_d">Gage R&amp;R ≤ 10% on critical-to-quality (CTQ) characteristics, repeated annually or on equipment change.</span></div>
+      </div>
     </div>
 
 
@@ -1934,6 +2014,56 @@
 <script src="assets/js/certs.js?v=e87903be" defer></script>
 <!-- 新闻详情（history 路由 /news/<slug>/，2026-11-20） -->
 <script src="assets/js/news-detail.js?v=3caf279e" defer></script>
+<!-- 2026-12-03：追溯页是独立页（自带 8 语言字典与自有语言切换，不能内联本页）。
+     跳转时把当前语言带过去，避免从中文站点点进去看到英文页。 -->
+<script>
+(function () {
+  function sync() {
+    var a = document.getElementById('qual-trace-link');
+    if (!a) return;
+    var lang = (document.documentElement.getAttribute('lang') || 'en').split('-')[0];
+    a.setAttribute('href', 'traceability.html?lang=' + encodeURIComponent(lang));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync);
+  else sync();
+  document.addEventListener('hondvo:lang', sync);
+})();
+</script>
+
+<!-- 2026-12-03 内页滚动渐入：给主要卡片加上浮淡入。
+     ⚠️ 只挑"整块卡片"，不逐元素，避免一屏十几个元素各自动画。
+     ⚠️ 动态渲染的区块（产品品类、模具能力卡）由 buildFlow 生成，
+        需在 hondvo:content-rendered / hondvo:lang 之后重新扫描。 -->
+<script>
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var SEL = '#page-products .flow-block, #page-mold .mold-sec, ' +
+            '#page-about .about-2col, #page-about .belief, #page-about .value-grid, ' +
+            '#page-about .cases-grid, #page-about .team-grid, #page-about .vvip-wrap, ' +
+            '#page-about .partners-map, ' +
+            '#page-qualifications .cert-gallery, #page-qualifications .eq-acc, ' +
+            '#page-qualifications .workshop-gallery, #page-qualifications .iqoq-row, ' +
+            '#page-qualifications .qual-det';
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('rf-in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  function scan() {
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (el.dataset.rfRise) return;
+      el.dataset.rfRise = '1';
+      el.classList.add('rf-rise');
+      io.observe(el);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan);
+  else scan();
+  document.addEventListener('hondvo:content-rendered', function(){ setTimeout(scan, 60); });
+  document.addEventListener('hondvo:lang', function(){ setTimeout(scan, 60); });
+})();
+</script>
 <!-- ================================================================== -->
 </body>
 
