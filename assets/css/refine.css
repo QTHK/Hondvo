@@ -967,33 +967,34 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 #page-home .hb .flow-step p{ font-size: 13px !important; }
 
 /* —— 17.2 收尾 CTA：整幅圆角卡 + 左文右图 + 双按钮 —— */
-#page-home .hb-cta{
+.hb-cta{
   position: relative;
-  width: calc(100% - clamp(40px, 6vw, 96px));
-  max-width: 1320px;
+  /* 与首屏卡/各区块同一容器宽度（原来自己算一套 calc，边缘对不齐） */
+  width: var(--rf-wrap);
+  max-width: none;
   margin: 0 auto clamp(20px, 2.4vw, 32px);
   min-height: 330px;
-  border-radius: 24px;
+  border-radius: 30px;
   overflow: hidden;
   background: #0A2340;
   display: flex;
   align-items: center;
 }
-#page-home .hb-cta-media{ position: absolute; inset: 0; z-index: 0; }
-#page-home .hb-cta-media img{ width: 100%; height: 100%; object-fit: cover; object-position: 65% center; display: block; }
-#page-home .hb-cta::after{
+.hb-cta-media{ position: absolute; inset: 0; z-index: 0; }
+.hb-cta-media img{ width: 100%; height: 100%; object-fit: cover; object-position: 65% center; display: block; }
+.hb-cta::after{
   content: "";
   position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(90deg,
     #0A2340 0%, rgba(10,35,64,.94) 34%,
     rgba(10,35,64,.58) 58%, rgba(10,35,64,.08) 82%, rgba(10,35,64,0) 100%);
 }
-#page-home .hb-cta-inner{
+.hb-cta-inner{
   position: relative; z-index: 2;
   padding: clamp(30px, 3.6vw, 56px);
   max-width: 660px;
 }
-#page-home .hb-cta h2{
+.hb-cta h2{
   margin: 0 0 14px;
   font-size: clamp(24px, 2.8vw, 38px);
   font-weight: 500;
@@ -1001,14 +1002,14 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   letter-spacing: -.015em;
   color: #fff;
 }
-#page-home .hb-cta p{
+.hb-cta p{
   margin: 0 0 26px;
   font-size: 14.5px;
   line-height: 1.8;
   color: rgba(255,255,255,.80);
   max-width: 520px;
 }
-#page-home .hb-cta-actions{ display: flex; flex-wrap: wrap; gap: 14px; }
+.hb-cta-actions{ display: flex; flex-wrap: wrap; gap: 14px; }
 
 .hb-btn{
   display: inline-flex; align-items: center; gap: 10px;
@@ -1033,13 +1034,13 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 
 @media (max-width: 900px){
   #page-home .hb{ width: calc(100% - 32px); padding: 22px 18px; border-radius: 18px; }
-  #page-home .hb-cta{ width: calc(100% - 32px); min-height: 0; border-radius: 18px; }
-  #page-home .hb-cta::after{
+  .hb-cta{ width: calc(100% - 32px); min-height: 0; border-radius: 18px; }
+  .hb-cta::after{
     background: linear-gradient(180deg, rgba(10,35,64,.96) 0%, rgba(10,35,64,.86) 55%, rgba(10,35,64,.62) 100%);
   }
-  #page-home .hb-cta-inner{ padding: 30px 22px 26px; }
-  #page-home .hb-cta h2{ font-size: 23px; }
-  #page-home .hb-cta p{ font-size: 13.5px; }
+  .hb-cta-inner{ padding: 30px 22px 26px; }
+  .hb-cta h2{ font-size: 23px; }
+  .hb-cta p{ font-size: 13.5px; }
   #page-home .hb .sector-card::after{ display: none; }
 }
 
@@ -1073,8 +1074,8 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 #page-home .hb .flow-step{ height: 100%; }
 
 /* —— 17.5 CTA 文案列放宽，中文不再断成"…回/复。" —— */
-#page-home .hb-cta-inner{ max-width: 720px !important; }
-#page-home .hb-cta p{ max-width: 560px !important; }
+.hb-cta-inner{ max-width: 720px !important; }
+.hb-cta p{ max-width: 560px !important; }
 
 
 /* —— 17.6 应用领域：每列做成一块浅灰圆角"胶囊行"（对齐参考站的子链接行）
@@ -1127,7 +1128,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 #page-home .hb .home-news-more:hover{ background: #F1F3F6 !important; }
 
 /* CTA 描述：避免中文断在词中间出现孤字 */
-#page-home .hb-cta p{ max-width: 600px !important; text-wrap: pretty; }
+.hb-cta p{ max-width: 600px !important; text-wrap: pretty; }
 
 
 /* ══ 18. 按钮动效对齐 smcltd.com（2026-12-03 实测）══════════════════════
@@ -2285,9 +2286,9 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 }
 
 /* —— 29.4 首页 CTA：不要「左深右图」，要整幅图 + 统一蓝调 —— */
-#page-home .hb-cta{ min-height: clamp(320px, 30vw, 430px); }
-#page-home .hb-cta-media{ position: absolute; inset: 0; z-index: 0; }
-#page-home .hb-cta-media img{
+.hb-cta{ min-height: clamp(320px, 30vw, 430px); }
+.hb-cta-media{ position: absolute; inset: 0; z-index: 0; }
+.hb-cta-media img{
   width: 100%; height: 100%;
   object-fit: cover;
   object-position: center 45%;
@@ -2295,7 +2296,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   /* 图本身先冷调，叠加层再统一色温 —— SMC 的观感来自"整张照片就是蓝的" */
   filter: saturate(.45) contrast(1.02) brightness(.92);
 }
-#page-home .hb-cta::after{
+.hb-cta::after{
   content: "";
   position: absolute; inset: 0; z-index: 1;
   background:
@@ -2308,14 +2309,14 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   pointer-events: none;
 }
 /* 再叠一层冷蓝，把暖色残留压掉 */
-#page-home .hb-cta::before{
+.hb-cta::before{
   content: "";
   position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(185deg, rgba(20,70,120,.34) 0%, rgba(12,40,70,.22) 100%);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-#page-home .hb-cta-inner{ position: relative; z-index: 2; }
+.hb-cta-inner{ position: relative; z-index: 2; }
 
 /* —— 29.5 页面背景：SMC 的浅蓝→白渐变（灰底可以，但要渐变与层次）—— */
 #page-home,
@@ -2465,10 +2466,10 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 
 /* —— 31.1 取消所有图片滤镜（用户明确：不要铺图上的滤镜）—— */
 #page-home .hero-slides .hero-slide{ filter: none !important; }
-#page-home .hb-cta-media img{ filter: none !important; }
+.hb-cta-media img{ filter: none !important; }
 #page-about .value-grid--2 .vc-media img{ filter: none !important; }
 #page-about .value-grid--2 .vc-media::after{ display: none !important; }
-#page-home .hb-cta::before{ display: none !important; }
+.hb-cta::before{ display: none !important; }
 
 /* —— 31.2 证书：恢复线上原样（白卡 + 340 宽 + 3.5 张 + 自动滚）—— */
 #page-qualifications #qual-overview{
@@ -2666,7 +2667,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 }
 
 /* —— 32.2 首页 CTA：换成同一套左蓝右橙 —— */
-#page-home .hb-cta::after{
+.hb-cta::after{
   background:
     linear-gradient(90deg,
       var(--grad-blue-1) 0%,
@@ -3026,7 +3027,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 
 /* —— 35.4 大图左侧虚化（SMC 做法：文字区背后是磨砂，不是纯色遮罩）—— */
 #page-home .hb-band::before,
-#page-home .hb-cta::before{
+.hb-cta::before{
   content: "";
   position: absolute;
   left: 0; top: 0; bottom: 0;
@@ -3256,8 +3257,8 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 /* —— 36.1 清掉所有 CSS 渐变与虚化层 —— */
 #page-home .hb-band::before,
 #page-home .hb-band::after,
-#page-home .hb-cta::before,
-#page-home .hb-cta::after,
+.hb-cta::before,
+.hb-cta::after,
 #page-qualifications .ws-hero::before,
 #page-qualifications .ws-hero::after{ content: none !important; display: none !important; }
 #page-about .value-grid--2 .value-card::before,
@@ -3266,7 +3267,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 
 /* —— 36.2 三块大图统一高度（SMC 实测 1440×419 ⇒ 3.44:1，取 21:6）—— */
 #page-home .hb-band,
-#page-home .hb-cta,
+.hb-cta,
 #page-qualifications .ws-hero{
   min-height: 0 !important;
   aspect-ratio: 1440 / 420 !important;
@@ -3279,7 +3280,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 
 /* —— 36.3 文案区：垂直居中、左对齐、不再贴底 —— */
 #page-home .hb-band-copy,
-#page-home .hb-cta-inner{
+.hb-cta-inner{
   padding: clamp(28px, 4vw, 56px) !important;
   max-width: 640px !important;
   display: flex;
@@ -3511,7 +3512,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
    用固定 height 而不是 aspect-ratio：四块的容器宽度不同（1320 / 1180），
    aspect-ratio 会算出四个不同的高度，看起来就不齐。 */
 #page-home .hb-band,
-#page-home .hb-cta,
+.hb-cta,
 #page-qualifications .ws-hero,
 #page-about .value-grid--2{
   aspect-ratio: auto !important;
@@ -3864,12 +3865,14 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
    ⇒ 三块左边缘差 20px，一路往下看就是「不对齐」。统一到同一容器宽度。 */
 #page-home .hb,
 #page-home .hb-band,
-#page-home .hb-cta{
+.hb-cta{
   width: var(--rf-wrap) !important;
   max-width: none !important;
   margin-left: auto !important;
   margin-right: auto !important;
 }
+/* 收尾 CTA 与首屏卡同为 30px 圆角（38.1 把四块统一压到 18，这里单独提回来） */
+.hb-cta{ border-radius: 30px !important; }
 
 /* —— 45.2 关于我们：愿景/使命/弘欧精神 的左侧标签放大 ——
    ⚠️ 必须带 #page-about 前缀：原规则是 `#page-about .belief-col .bk`（1,2,0），
