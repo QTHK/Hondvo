@@ -573,7 +573,7 @@ const I18N = {
 
   "about_team_title": {"en":"Our Team"},
 
-  "about_team_sub": {"en":"Experienced engineers and manufacturing specialists — details to be supplemented"},
+  "about_team_sub": {"en":"Engineering and manufacturing specialists with deep experience in medical device tooling and molding","zh":"深耕医疗器械模具与注塑领域的工程与制造专家"},
 
   "about_dd_cases": {"en":"Case Studies"},
 
