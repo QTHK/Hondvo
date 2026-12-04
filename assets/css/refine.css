@@ -3702,7 +3702,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 
 /* —— 段 1：工具条 —— */
 .hnav .hnav-util{
-  height: 38px;
+  height: 46px;
   background: #F4F6F9;
   border-bottom: 1px solid #E6EAEF;
 }
@@ -3764,7 +3764,7 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 
 /* —— 段 2：主导航行 —— */
 .hnav .hnav-inner{
-  height: 76px;
+  height: 96px;
   padding: 0 28px;
   gap: 20px;
   /* 原来 auto 1fr auto 会让菜单在「剩余空间」里居中 ⇒ 因右侧工具比 logo 宽，
@@ -3874,12 +3874,17 @@ body{ background: #F3F3F3 !important; }
 /* —— 44.3 Logo 放大、菜单靠右（SMC 的菜单贴着 CTA，不是居中）—— */
 .hnav .hnav-inner{ grid-template-columns: auto 1fr auto !important; }
 .hnav .hnav-menu{ justify-self: end !important; }
-.hnav .hnav-logo .mark{ height: 34px !important; }
-.hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 21px !important; letter-spacing: .06em !important; }
+.hnav .hnav-logo .mark{ height: 38px !important; }
+.hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 22px !important; letter-spacing: .06em !important; }
+/* 页头加高到 142 后，13.5px 的菜单在 96px 的行里显小，提到 14px（SMC 是 15.9） */
 .hnav .hnav-link{
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   letter-spacing: .04em !important;
   text-transform: uppercase;
+}
+@media (max-width:1380px){
+  .hnav .hnav-link{ font-size: 12.5px !important; padding: 9px 8px !important; }
+  .hnav .hnav-link::after{ left: 8px !important; right: 8px !important; }
 }
 
 /* —— 44.4 搜索：白底胶囊（原橙色 28px 圆钮作废）—— */
@@ -3911,13 +3916,23 @@ body{ background: #F3F3F3 !important; }
   stroke: currentColor; stroke-width: 1.9; stroke-linecap: round;
 }
 
+/* 首屏下方数据条与卡片对齐（原来用另一套 clamp 边距，两边差 8px，看着没对齐） */
+#page-home .stats-bar{
+  width: min(calc(100% - 2 * clamp(12px, 2.8vw, 40px)), 1520px) !important;
+  margin-inline: auto !important;
+  /* 留一道缝：贴着首屏卡下沿时两个圆角会咬在一起，像被切掉一块 */
+  margin-top: clamp(12px, 1.3vw, 18px) !important;
+  border-radius: 24px !important;
+}
+
 /* —— 44.5 首页首屏：整幅 100vh → 圆角卡片（SMC：1313×578 @1440、圆角 30）—— */
 #page-home{ padding-top: var(--nav-h, 115px) !important; }
 #page-home .hero{
-  margin: 0 clamp(20px, 4.4vw, 64px) !important;
-  /* home-dyn.css 给的是 width:100% + min-height:100vh + padding-bottom:40px，
-     不显式复位就会「左边留 64 却仍是满幅宽、高度被 100vh 撑住」。 */
-  width: auto !important;
+  /* 边距按 SMC 实测再收紧一档：1440 下 63.5px → 40px（卡片 1313 → 1360）；大屏封顶 1520。
+     home-dyn.css 还给着 width:100% + min-height:100vh + padding-bottom:40px，必须逐条复位，
+     否则会出现「左边留 40 却仍是满幅宽、高度被 100vh 撑住」。 */
+  margin: 0 auto !important;
+  width: min(calc(100% - 2 * clamp(12px, 2.8vw, 40px)), 1520px) !important;
   min-height: 0 !important;
   padding-bottom: 0 !important;
   height: clamp(400px, 40vw, 600px) !important;
