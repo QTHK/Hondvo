@@ -4169,6 +4169,9 @@ body{ background: #F3F3F3 !important; }
 #page-contact .ct-map .leaflet-control-attribution{ font-size: 9px; padding: 1px 4px; }
 #page-contact .ct-map .leaflet-container{ background: #F1F4F7; font: inherit; }
 @media (max-width: 900px){
-  #page-contact .ct-map-body{ height: 170px; }
+  #page-contact .ct-map-body{ height: 190px; }
+  #page-contact .ct-map-card{ padding: 6px 8px; max-width: calc(100% - 16px); left: 8px; bottom: 8px; }
+  #page-contact .ct-map-card strong{ font-size: 10.5px; }
+  #page-contact .ct-map-card span{ font-size: 9.5px; -webkit-line-clamp: 2; }
   #page-contact .ct-map{ margin: 8px 0 18px; }
 }

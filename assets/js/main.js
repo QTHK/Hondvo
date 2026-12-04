@@ -4189,10 +4189,10 @@ document.addEventListener("hondvo:lang", function () {
         ② Google 在境内直连不通时不要留一张报错图 —— 探活失败自动回落 Leaflet + OSM；
         ③ 图上固定显示公司信息卡（名称 + 地址），不依赖地图厂商是否渲染地名。
 
-   ⚠️ **坐标系**：国内地图（高德 / 百度 / 微信位置）给的是 GCJ-02，"火星坐标"；
-      Google / OSM 用的是 WGS-84。同一组数字直接搬到另一套底图上会偏
-      500m 左右（本页实测：经度 531m、纬度 314m）。所以 markup 里存 GCJ，
-      渲染前统一换算成 WGS；需要改口径时只改一处的 convert 函数即可。
+   ⚠️ **坐标系**：markup 里存的是 **WGS-84（GPS）**，来自高德 POI 换算核对
+      （与市场部给的坐标差 13–16m）。Google 用 WGS，直接给；
+      高德瓦片是 GCJ-02 底图，画之前必须 wgs2gcj 转一次，否则偏 ~530m。
+      反过来（把国内坐标当 GPS 用）也会偏，别搞反方向。
    ⚠️ Leaflet 与 OSM 瓦片只作回落，脚本内置在 assets/vendor/leaflet/，不挂 CDN。 */
 (function () {
   var els = [].slice.call(document.querySelectorAll('.ct-map-body'));
@@ -4220,15 +4220,6 @@ document.addEventListener("hondvo:lang", function () {
     dLat = (dLat * 180) / ((A * (1 - EE)) / (m * sm) * PI);
     dLng = (dLng * 180) / (A / sm * Math.cos(rad) * PI);
     return [lng + dLng, lat + dLat];
-  }
-  function gcj2wgs(lng, lat) {
-    var w = [lng, lat];
-    for (var i = 0; i < 12; i++) {
-      var g = wgs2gcj(w[0], w[1]);
-      w[0] += lng - g[0];
-      w[1] += lat - g[1];
-    }
-    return w;
   }
 
   /* ── Google 探活：no-cors 拿 favicon，2.5s 内没结果就判不可用 ── */
@@ -4265,6 +4256,8 @@ document.addEventListener("hondvo:lang", function () {
     f.setAttribute('allowfullscreen', '');
     f.src = 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=17&hl=' + lang + '&output=embed';
     el.appendChild(f);
+    var link = el.parentNode.querySelector('.ct-map-link');
+    if (link && link.getAttribute('data-gl')) link.href = link.getAttribute('data-gl');
   }
 
   /* ── Leaflet 回落 ── */
@@ -4291,40 +4284,45 @@ document.addEventListener("hondvo:lang", function () {
     document.head.appendChild(sc);
   }
 
+  /* ── 回落地图：高德瓦片 ──
+     为什么不是 OSM：本机实测 tile.openstreetmap.org 12s 超时（0 字节），
+     而 webrd0x.is.autonavi.com 0.18s 返回 —— 境内访客只有高德这条能出图。
+     ⚠️ 高德瓦片是 GCJ-02 底图，标记必须用 GCJ 坐标（WGS→GCJ 换算后再画）。
+     ⚠️ 这是未授权的瓦片端点；正式做法是申请高德 JS API 的免费 key（日额度足够），
+        届时把这里换成 AMap.TileLayer 即可，坐标已经在上面的 wgs2gcj 里备好了。 */
   function renderLeaflet(el, wlat, wlng, label) {
     loadLeaflet(function () {
-      /* ⚠️ 用独立标记：build() 在发起探活前就写了 data-map-init，
-         这里若继续用它判重，回调永远直接 return（实测地图不出现）。 */
       if (el.getAttribute('data-rendered') === '1') return;
       el.setAttribute('data-rendered', '1');
+      var g = wgs2gcj(wlng, wlat);
       var box = document.createElement('div');
-      box.style.cssText = 'position:absolute;inset:0';
+      box.style.cssText = 'position:absolute;inset:0;z-index:0';
       el.insertBefore(box, el.firstChild);
-      var map = window.L.map(box, { scrollWheelZoom: false }).setView([wlat, wlng], 16);
-      window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      var map = window.L.map(box, { scrollWheelZoom: false, attributionControl: true })
+        .setView([g[1], g[0]], 17);
+      window.L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+        subdomains: '1234', maxZoom: 19, attribution: '&copy; 高德地图'
       }).addTo(map);
       var icon = window.L.divIcon({
         className: 'ct-pin-wrap',
         html: '<span class="ct-pin"><i></i>' + label + '</span><span class="ct-pin-dot"></span>',
         iconSize: [0, 0], iconAnchor: [0, 0]
       });
-      window.L.marker([wlat, wlng], { icon: icon, keyboard: false, title: label }).addTo(map);
+      window.L.marker([g[1], g[0]], { icon: icon, keyboard: false, title: label }).addTo(map);
+      var link = el.parentNode.querySelector('.ct-map-link');
+      if (link && link.getAttribute('data-amap')) link.href = link.getAttribute('data-amap');
     });
   }
 
   function build(el) {
     if (el.getAttribute('data-map-init') === '1') return;
     el.setAttribute('data-map-init', '1');
-    var glat = parseFloat(el.getAttribute('data-gcj-lat'));
-    var glng = parseFloat(el.getAttribute('data-gcj-lng'));
-    if (!isFinite(glat) || !isFinite(glng)) return;
-    var w = gcj2wgs(glng, glat);
-    var wlng = Math.round(w[0] * 1e6) / 1e6;
-    var wlat = Math.round(w[1] * 1e6) / 1e6;
+    /* 坐标以 WGS-84（GPS）存：与高德 POI 换算结果误差 13–16m，可直接给 Google/OSM 用。
+       ⚠️ 不要再对这两个值做 GCJ 换算 —— 那是给"国内地图给的坐标"准备的，方向相反。 */
+    var wlat = parseFloat(el.getAttribute('data-wgs-lat'));
+    var wlng = parseFloat(el.getAttribute('data-wgs-lng'));
+    if (!isFinite(wlat) || !isFinite(wlng)) return;
     var label = el.getAttribute('data-label') || '';
-    el.setAttribute('data-wgs', wlat + ',' + wlng);
     probeGoogle(function (ok) {
       if (ok) renderGoogle(el, wlat, wlng, label);
       else renderLeaflet(el, wlat, wlng, label);
