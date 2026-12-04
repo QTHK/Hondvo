@@ -3708,7 +3708,8 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 }
 .hnav .hnav-util-inner{
   height: 100%;
-  display: flex; align-items: center; justify-content: space-between;
+  /* SMC 顶栏是整组右对齐（链接 + 搜索全在右侧，左边留白），不是左右分置 */
+  display: flex; align-items: center; justify-content: flex-end;
   gap: 16px;
   padding: 0 28px;
 }
@@ -3732,7 +3733,10 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
 .hnav .hut-link:hover{ color: #A34B10; }
 .hnav .hut-link:hover svg{ opacity: 1; }
 
-.hnav .hnav-util-right{ display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.hnav .hnav-util-right{
+  display: flex; align-items: center; gap: 8px; flex: 0 0 auto;
+  margin-left: 8px;   /* 与左侧联络组拉开到 ~24px，和 SMC 的「链接 → 搜索」间距一致 */
+}
 
 /* 语言：工具条内收成极简文字胶囊（原 38px 白底描边钮在 38px 条里过重） */
 .hnav .hnav-util .hnav-lang{ height: 26px; }
@@ -3836,6 +3840,12 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   .hnav .hut-cert{ display: none; }  /* 极窄屏只留语言 + 搜索 */
 }
 
+/* 桌面把 logo 放大到 44/26 后，≤640px 会顶到 Contact 按钮上 —— 只在手机档回落 */
+@media (max-width:640px){
+  .hnav .hnav-logo .mark{ height: 32px !important; }
+  .hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 19px !important; }
+}
+
 /* ══ 44. 按 SMC 官网 2026-12-04 实测还原 ══════════════════════════════════
    先把一个误解纠正掉：SMC **没有「整页渐变」**。
    实测（1440 宽，逐项取 computed style）：
@@ -3874,8 +3884,8 @@ body{ background: #F3F3F3 !important; }
 /* —— 44.3 Logo 放大、菜单靠右（SMC 的菜单贴着 CTA，不是居中）—— */
 .hnav .hnav-inner{ grid-template-columns: auto 1fr auto !important; }
 .hnav .hnav-menu{ justify-self: end !important; }
-.hnav .hnav-logo .mark{ height: 38px !important; }
-.hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 22px !important; letter-spacing: .06em !important; }
+.hnav .hnav-logo .mark{ height: 44px !important; }
+.hnav .hnav-logo > span[data-lang-key="hnav_brand"]{ font-size: 26px !important; letter-spacing: .05em !important; }
 /* 页头加高到 142 后，13.5px 的菜单在 96px 的行里显小，提到 14px（SMC 是 15.9） */
 .hnav .hnav-link{
   font-size: 14px !important;
