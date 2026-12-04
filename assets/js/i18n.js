@@ -1468,9 +1468,21 @@ const I18N = {
 
   "about_belief_title": {"en":"Vision, Mission & Spirit"},
 
-  "home_cta_title": {"en":"Talk to a Medical Manufacturing Expert"},
+    "cta_a_title": {"en":"Have a part that needs a mold?"},
+  "cta_a_desc": {"en":"Send a 3D file or a 2D drawing. We review draft, gate, material and cleanroom requirements, then come back with a tooling and molding quote."},
+  "cta_a_btn1": {"en":"Send a Drawing"},
+  "cta_a_btn2": {"en":"See Capabilities"},
+  "cta_b_title": {"en":"Need the documents before you approve us?"},
+  "cta_b_desc": {"en":"ISO 13485 certificate, D-U-N-S number, IQ/OQ/PQ validation reports and material certificates — request the compliance pack and we will send it the same working day."},
+  "cta_b_btn1": {"en":"Request Documents"},
+  "cta_b_btn2": {"en":"See Qualifications"},
+  "cta_c_title": {"en":"Still deciding? Ask a project engineer."},
+  "cta_c_desc": {"en":"Tell us the part, the annual volume and the standard it must meet. A project engineer replies within one working day."},
+  "cta_c_btn1": {"en":"Ask a Question"},
+  "cta_c_btn2": {"en":"Read the FAQ"},
+"home_cta_title": {"en":"Talk to a project engineer"},
 
-  "home_cta_desc": {"en":"Looking for a partner for your next program? Send us your drawing or sample — a senior engineer responds within 24 hours."},
+  "home_cta_desc": {"en":"Looking for a partner for your next program? Send us your drawing or sample — a project engineer replies within one working day."},
 
   "home_cta_btn1": {"en":"Contact Us"},
 
