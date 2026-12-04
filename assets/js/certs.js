@@ -62,7 +62,7 @@
         桌面用箭头 / 拖动滚动条，触屏直接滑。
      ⚠️ 尊重 prefers-reduced-motion：用户在系统里关了动效就只留手动滚动。 */
   var wrapEl = null, prevBtn = null, nextBtn = null;
-  var autoTimer = null, paused = false, pauseUntil = 0, autoAcc = 0;
+  var autoTimer = null, paused = false, pauseUntil = 0;
 
   function isReduceMotion() {
     return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -164,6 +164,39 @@
     pauseUntil = Date.now() + 4000;
   }
 
+  /* ══════════ 自动轮播：整位步进（2026-12-04 第三次调整）══════════
+     为什么不是原来的 2px/32ms 匀速漂移：
+       匀速漂移永远停不到卡片边界上，画面一直半格偏移 —— 用户看到的
+       "证书不居中"其实是这个造成的，当时只能把自动关掉换静止居中，
+       结果又变成"证书不自己滚"。
+     整位步进两个问题一起解决：每 4.2 秒前进一张（含 gap），smooth 动画，
+     停下时正好落在卡片边界 ⇒ 会自己滚，且每次停下都是整齐的一屏。 */
+  var AUTO_MS = 4200;
+
+  function autoAdvance() {
+    var grid = document.getElementById(GRID_ID);
+    if (!grid) return;
+    var kids = grid.children;
+    /* 步长取相邻两张的 offsetLeft 差（含 gap）：写死 340+20 会在不同断点错位 */
+    var step = (kids.length > 1)
+      ? (kids[1].offsetLeft - kids[0].offsetLeft)
+      : Math.round(grid.clientWidth * 0.8);
+    if (!step || step < 2) return;
+
+    if (!cycleW()) {
+      /* 没有循环副本（一份都放不下时才没有）：滚到头平滑回起点 */
+      var mx = grid.scrollWidth - grid.clientWidth;
+      if (mx <= 4) return;
+      if (grid.scrollLeft >= mx - 1) {
+        try { grid.scrollTo({ left: 0, behavior: 'smooth' }); }
+        catch (e) { grid.scrollLeft = 0; }
+        return;
+      }
+    }
+    try { grid.scrollBy({ left: step, behavior: 'smooth' }); }
+    catch (e) { grid.scrollLeft += step; }
+  }
+
   function startAuto() {
     if (autoTimer || isReduceMotion()) return;
     autoTimer = setInterval(function () {
@@ -172,37 +205,8 @@
       if (document.hidden) return;                    /* 标签页在后台就别转 */
       var r = grid.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;   /* 不在视口内也别转 */
-
-      var c = cycleW();
-      if (!c) {
-        /* 没有循环副本（一份都放不下才没有）：退回"到头停一下"的保守行为 */
-        var mx = grid.scrollWidth - grid.clientWidth;
-        if (mx <= 4) return;
-        if (grid.scrollLeft >= mx - 1) {
-          paused = true;
-          window.setTimeout(function () {
-            grid.scrollTo({ left: 0, behavior: 'auto' });
-            paused = false;
-            pauseUntil = Date.now() + 1800;
-            syncNav();
-          }, 900);
-          return;
-        }
-        autoAcc += 2;
-        var m0 = Math.floor(autoAcc);
-        if (m0 > 0) { autoAcc -= m0; grid.scrollLeft += m0; }
-        return;
-      }
-
-      /* 正常循环：一直往前推，越过一个周期就折回，画面完全一致、无停顿 */
-      autoAcc += 2;
-      var move = Math.floor(autoAcc);
-      if (move > 0) {
-        autoAcc -= move;
-        grid.scrollLeft += move;
-        if (grid.scrollLeft >= c) grid.scrollLeft -= c;
-      }
-    }, 32);
+      autoAdvance();
+    }, AUTO_MS);
   }
 
   function initScroll() {
@@ -255,9 +259,12 @@
     ensureLoop();   /* 静态卡片（拿不到产物时）也可能需要循环副本 */
     grid.scrollLeft = 0;   /* 2026-12-04：循环副本会让初始位置偏移（中文尤其明显），强制从最左开始 */
     syncNav();
-    /* 2026-12-04 二次调整：用户要「证书居中」，而自动轮播会让画面一直偏移、
-       看起来永远不居中（中文尤其明显，因为 ensureLoop 建了副本 ⇒ 恒 can-scroll）。
-       ⇒ 关自动，改为静止 + 居中；第 4 张起手动滑（箭头/触控板）。 */
+    /* 2026-12-04 三次调整的最终口径：
+       ① 最早是匀速漂移 ⇒ 永远半格偏移，看着"不居中"；
+       ② 改成静止 + 居中 ⇒ 就变成"证书不自己滚"（用户 12-04 提问）；
+       ③ 现在：整位步进（每 4.2s 前进一张，落点永远在卡片边界），
+          既会自己滚，停下时又是整齐的 —— 两个诉求同时满足。 */
+    startAuto();
   }
 
 
