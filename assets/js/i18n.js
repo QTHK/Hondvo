@@ -205,7 +205,9 @@ const I18N = {
 
   "about_tech_title": {"en":"HONDVO Technology (Dongguan) Co., Ltd."},
 
-  "about_tech_desc": {"en":"Leveraging the strong manufacturing capabilities of HONDVO TOOLING, we undertake R&D and mass production of a wide range of high-precision injection-molded products. Equipped with 21 injection molding machines — including SUMITOMO all-electric, TOYO hydraulic, and dedicated LSR (liquid silicone rubber) models — we deliver everything from precision structural parts, transparent optical components, and overmolded parts to liquid silicone parts in a one-stop process."},
+  "about_intro_lead": {"en":"Focused on the development of molds for medical consumables and medical devices"},
+  "about_intro_body": {"en":"HONDVO TECHNOLOGY CO., LTD. focuses on mold manufacturing for medical consumables, covering LSR (liquid silicon rubber)/overmolding precision molding, Class 100,000/Class 10,000 cleanroom injection molding and assembly, providing high-clean, high-precision manufacturing solutions for medical devices and laboratories. Relying on its sister company HONDVO TOOLING LIMITED, it has over 130 precision machining equipments and testing instruments, a team of more than 40 design, structure, development, and process engineers, and a 100,000-class cleanroom production line, capable of meeting the strict cleanliness and consistency requirements of medical consumables. HONDVO TECHNOLOGY CO., LTD. has passed the ISO13485 Medical Device Quality Management System certification and is steadily advancing on the path to ensuring product and service quality, safeguarding safety, and practicing green development."},
+  "about_tech_desc": {"en":"HONDVO TECHNOLOGY CO., LTD. is a China-based company that was established in December 2021. It focuses on providing medical device and consumables companies with one-stop services for the design, manufacture, and cleanroom injection molding of medical-grade injection molds. With extensive industry experience, it can provide customers with various precision molds and precision injection molding."},
 
   "about_tech_focus": {"en":"We are currently focused on the medical device sector, with our main products including:"},
 
@@ -734,11 +736,11 @@ const I18N = {
 
   "partner_hq": {"en":"HONDVO HQ"},
 
-  "about_val1_title": {"en":"Precision Manufacturing"},
+  "about_val1_title": {"en":"Customer first, people-oriented, learning and innovating"},
 
   "about_val1_desc": {"en":"Micron-level precision as standard, zero-defect quality culture throughout every process"},
 
-  "about_val2_title": {"en":"Medical Compliance"},
+  "about_val2_title": {"en":"Professional and efficient, hardworking and pragmatic, striving for excellence"},
 
   "about_val2_desc": {"en":"ISO 13485 / ISO 9001 system, full IQ/OQ/PQ validation"},
 
@@ -752,13 +754,13 @@ const I18N = {
 
   "about_sp1_icon": {"en":"Craft"},
 
-  "about_sp1_title": {"en":"Craftsmanship"},
+  "about_sp1_title": {"en":"Craftsmanship as the foundation, always striving for perfection"},
 
   "about_sp1_desc": {"en":"Every mold is a finely crafted masterpiece, with eternal reverence for micron-level precision"},
 
   "about_sp2_icon": {"en":"Client"},
 
-  "about_sp2_title": {"en":"Client First"},
+  "about_sp2_title": {"en":"Honesty and responsibility, working together for mutual success"},
 
   "about_sp2_desc": {"en":"Deep understanding of medical device client needs, engineering-driven solutions"},
 
@@ -1362,7 +1364,7 @@ const I18N = {
 
   "slide_browse_3_1_tags": {"en":"Baby & maternal,Soft touch,Durable"},
 
-  "about_tech_points": {"en":"1. 10,500 sqm modern facility with over 100 employees, covering the entire process from CAD/CAM design to mold manufacturing and production in-house.<br>2. Annual production capacity is about 300 sets. Injection molding machines: 50T–800T<br>3. Certified to ISO 9001 and ISO 13485; plastics & LSR Class 100,000 cleanroom."},
+  "about_tech_points": {"en":"1. 10,500sqm modern facility with 150 employees, covering the entire process from CAD/CAM design to mold manufacturing & assembly & production in-house.<br>2. Annual production capacity is about 300 sets. Injection molding machines: 50T-800T<br>3. Certified by ISO9001, ISO13485, IATF16949:2016; plastics & LSR Class 100,000 cleanroom and Class 10,000 assembly room."},
 
   "mold_cap2_title": {"en":"Mold & Molding Capability"},
 

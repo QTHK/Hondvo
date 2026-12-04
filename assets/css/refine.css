@@ -3882,53 +3882,13 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   margin-bottom: 16px !important;
 }
 
-/* —— 45.3 关于我们：核心价值恢复 4 条（用户原文案），2×2 发丝线分格 —— */
-#page-about .value-grid{
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
-  gap: 0 !important;
-}
-#page-about .value-grid .value-card{
-  display: block !important;
-  text-align: left !important;   /* 基础样式是居中：图标在左、文字居中，看着脱节 */
-  background: transparent !important;
-  border: 0 !important;
-  border-left: 1px solid var(--rf-line) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 24px 28px 26px !important;
-  min-height: 0 !important;
-}
-#page-about .value-grid .value-card:nth-child(odd){ border-left: 0 !important; padding-left: 0 !important; }
-#page-about .value-grid .value-card:nth-child(-n+2){ padding-top: 4px !important; }
-#page-about .value-grid .value-card:nth-child(n+3){ border-top: 1px solid var(--rf-line) !important; }
-#page-about .value-grid .vc-icon{
-  width: 44px; height: 44px;
-  margin: 0 0 14px !important;
-  border-radius: 12px;
-  background: #FBF0E6;
-  color: var(--brand, #D87830);
-  display: flex; align-items: center; justify-content: center;
-}
-#page-about .value-grid .vc-icon svg{ width: 22px; height: 22px; }
-#page-about .value-grid .value-card h4{
+/* —— 45.3 关于我们：简介首句（用户 2026-12-04 提供的文案）—— */
+#page-about .about-text .about-lead{
   font-size: 16px !important;
-  font-weight: 600 !important;
-  line-height: 1.6 !important;
-  color: var(--rf-ink) !important;
-  margin: 0 !important;
-}
-#page-about .value-grid .value-card p{
-  margin: 8px 0 0 !important;
-  font-size: 13.5px !important;
   line-height: 1.75 !important;
-  color: var(--rf-body) !important;
-}
-@media (max-width: 900px){
-  #page-about .value-grid{ grid-template-columns: 1fr !important; }
-  #page-about .value-grid .value-card,
-  #page-about .value-grid .value-card:nth-child(odd){ border-left: 0 !important; padding: 20px 0 !important; }
-  #page-about .value-grid .value-card:nth-child(n+2){ border-top: 1px solid var(--rf-line) !important; }
+  font-weight: 600 !important;
+  color: var(--rf-ink) !important;
+  margin: 0 0 16px !important;
 }
 
 /* —— 45.4 模具中心首屏：与首页首屏同款圆角卡 + 蓝橙叠层 —— */
