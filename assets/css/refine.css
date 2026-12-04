@@ -3840,6 +3840,14 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   .hnav .hut-cert{ display: none; }  /* 极窄屏只留语言 + 搜索 */
 }
 
+/* 模具首屏在手机档偏长（774px，CTA 掉到折线下）⇒ 收内距与正文字号 */
+@media (max-width:640px){
+  #page-mold .inner-hero.mold-hero-video{ padding: 44px 18px 36px !important; }
+  #page-mold .mold-hero-video p.mold-hero-sub{ font-size: 13.5px !important; line-height: 1.7 !important; }
+  #page-mold .mold-hero-video .mold-ability-row{ margin-top: 18px !important; }
+  #page-mold .mold-hero-video .mold-hero-ctas{ margin-top: 22px !important; }
+}
+
 /* 桌面把 logo 放大到 44/26 后，≤640px 会顶到 Contact 按钮上 —— 只在手机档回落 */
 @media (max-width:640px){
   .hnav .hnav-logo .mark{ height: 34px !important; }
@@ -3847,6 +3855,98 @@ html[lang="en"] .mflow-step h4 { margin-bottom: 0 !important; }
   /* 手机上 CTA 文案（俄语 "Связаться" 等）会把胶囊撑到 157px，压住 logo 字样
      ⇒ 只留橙色图标块，胶囊收窄到 48px */
   .hnav .hnav-cta-new .button__text{ display: none !important; }
+}
+
+/* ══ 45. 2026-12-04 用户批复第一组（衔接 / 字号 / 文案 / 模具首屏）══════════ */
+
+/* —— 45.1 首页竖向接缝不齐 ——
+   首屏卡与数据条用 --rf-wrap（1440 下 1360），但 .hb 还留着 max-width:1320 的旧上限
+   ⇒ 三块左边缘差 20px，一路往下看就是「不对齐」。统一到同一容器宽度。 */
+#page-home .hb,
+#page-home .hb-band,
+#page-home .hb-cta{
+  width: var(--rf-wrap) !important;
+  max-width: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* —— 45.2 关于我们：愿景/使命/弘欧精神 的左侧标签放大 ——
+   ⚠️ 必须带 #page-about 前缀：原规则是 `#page-about .belief-col .bk`（1,2,0），
+   只写 `.belief-col .bk`（0,2,0）加 !important 也压不过它，实测字号纹丝不动。 */
+#page-about .belief-col .bk{
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .06em !important;
+  color: var(--rf-brand) !important;
+  margin-bottom: 16px !important;
+}
+
+/* —— 45.3 关于我们：核心价值恢复 4 条（用户原文案），2×2 发丝线分格 —— */
+#page-about .value-grid{
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 0 !important;
+}
+#page-about .value-grid .value-card{
+  display: block !important;
+  text-align: left !important;   /* 基础样式是居中：图标在左、文字居中，看着脱节 */
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 1px solid var(--rf-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 24px 28px 26px !important;
+  min-height: 0 !important;
+}
+#page-about .value-grid .value-card:nth-child(odd){ border-left: 0 !important; padding-left: 0 !important; }
+#page-about .value-grid .value-card:nth-child(-n+2){ padding-top: 4px !important; }
+#page-about .value-grid .value-card:nth-child(n+3){ border-top: 1px solid var(--rf-line) !important; }
+#page-about .value-grid .vc-icon{
+  width: 44px; height: 44px;
+  margin: 0 0 14px !important;
+  border-radius: 12px;
+  background: #FBF0E6;
+  color: var(--brand, #D87830);
+  display: flex; align-items: center; justify-content: center;
+}
+#page-about .value-grid .vc-icon svg{ width: 22px; height: 22px; }
+#page-about .value-grid .value-card h4{
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.6 !important;
+  color: var(--rf-ink) !important;
+  margin: 0 !important;
+}
+#page-about .value-grid .value-card p{
+  margin: 8px 0 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.75 !important;
+  color: var(--rf-body) !important;
+}
+@media (max-width: 900px){
+  #page-about .value-grid{ grid-template-columns: 1fr !important; }
+  #page-about .value-grid .value-card,
+  #page-about .value-grid .value-card:nth-child(odd){ border-left: 0 !important; padding: 20px 0 !important; }
+  #page-about .value-grid .value-card:nth-child(n+2){ border-top: 1px solid var(--rf-line) !important; }
+}
+
+/* —— 45.4 模具中心首屏：与首页首屏同款圆角卡 + 蓝橙叠层 —— */
+#page-mold .inner-hero.mold-hero-video{
+  width: var(--rf-wrap) !important;
+  margin: 0 auto !important;
+  min-height: 0 !important;
+  /* 与首页首屏同高度公式（40vw / 封顶 600），两块 hero 的节奏一致；
+     634 时内容只占上半，底部空 229 —— 收到 576 后上下各 ~95 */
+  height: clamp(460px, 40vw, 600px) !important;
+  border-radius: 30px !important;
+  /* 与首页首屏同一内距，两块 hero 的左基线才对得上 */
+  padding: 0 clamp(24px, 7.35vw, 106px) !important;
+}
+#page-mold .mold-hero-video::after{
+  background:
+    linear-gradient(32deg, rgba(3,56,92,.94) 0%, rgba(96,84,86,.62) 58%, rgba(202,131,81,.58) 100%),
+    linear-gradient(100deg, rgba(2,20,36,.52) 0%, rgba(2,20,36,.18) 44%, rgba(2,20,36,.02) 72%) !important;
 }
 
 /* ══ 44. 按 SMC 官网 2026-12-04 实测还原 ══════════════════════════════════
@@ -4006,6 +4106,15 @@ body{ background: #F3F3F3 !important; }
 #page-home .hero .hero-indicators,
 #page-home .hero .hero-content,
 #page-home .hero .hero-scroll-hint{ z-index: 2; }
+
+/* 模具首屏在窄屏塞不进固定高度（实测 390 宽、460 高内容装不下被裁）⇒ 改自适应高度 */
+@media (max-width:1180px){
+  #page-mold .inner-hero.mold-hero-video{
+    height: auto !important;
+    min-height: 420px !important;
+    padding: 72px 22px 52px !important;
+  }
+}
 
 @media (max-width:1180px){
   /* 不要再单独写 margin：宽度已由 --rf-wrap 决定，写死 12px 会让卡片左右不对称（768 下左 12 右 31） */
