@@ -1473,7 +1473,7 @@ const I18N = {
   "cta_a_btn1": {"en":"Send a Drawing"},
   "cta_a_btn2": {"en":"See Capabilities"},
   "cta_b_title": {"en":"Need the documents before you approve us?"},
-  "cta_b_desc": {"en":"ISO 13485 certificate, D-U-N-S number, IQ/OQ/PQ validation reports and material certificates — request the compliance pack and we will send it the same working day."},
+  "cta_b_desc": {"en":"ISO 13485 and ISO 9001 certificates, IQ/OQ/PQ validation reports and material certificates — request the compliance pack and we will send it the same working day."},
   "cta_b_btn1": {"en":"Request Documents"},
   "cta_b_btn2": {"en":"See Qualifications"},
   "cta_c_title": {"en":"Still deciding? Ask a project engineer."},
