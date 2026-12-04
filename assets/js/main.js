@@ -4183,3 +4183,83 @@ document.addEventListener("hondvo:lang", function () {
 
   sync(0);
 })();
+
+/* ═══════════ 联系页地图（Leaflet + OpenStreetMap，2026-12-04）═══════════
+   为什么不用 Google Maps iframe：其 embed 在境内直连会返回
+   「www.google.com 关闭了连接」，用户在自己网络里看到的是一块报错图
+   （2026-12-04 实测截图）。OpenStreetMap 的瓦片在境内可达，且不需要 API key。
+
+   ⚠️ Leaflet 脚本与样式**内置**在 assets/vendor/leaflet/（145K + 15K），
+      不挂 CDN —— 国内 CDN 时通时不通，地图不能建在这种不确定性上。
+   ⚠️ 懒加载：只有滚动到地图附近才注入脚本并建图，首页/其它页不会白背这 160K。
+   ⚠️ 标记用 divIcon 自绘（白药丸 + 橙点）：名称必须显示在图上，
+      而 Leaflet 默认图标只有圆点。 */
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.ct-map-canvas'));
+  if (!els.length) return;
+
+  var loading = false;
+  var queue = [];
+
+  function injectCss() {
+    if (document.getElementById('leaflet-css')) return;
+    var l = document.createElement('link');
+    l.id = 'leaflet-css';
+    l.rel = 'stylesheet';
+    l.href = 'assets/vendor/leaflet/leaflet.css';
+    document.head.appendChild(l);
+  }
+
+  function load(cb) {
+    if (window.L) { cb(); return; }
+    queue.push(cb);
+    if (loading) return;
+    loading = true;
+    injectCss();
+    var s = document.createElement('script');
+    s.src = 'assets/vendor/leaflet/leaflet.js';
+    s.onload = function () {
+      var list = queue.splice(0);
+      for (var i = 0; i < list.length; i++) list[i]();
+    };
+    s.onerror = function () { loading = false; };   /* 拿不到就保留淡网格占位 */
+    document.head.appendChild(s);
+  }
+
+  function build(el) {
+    if (el.getAttribute('data-map-init') === '1') return;
+    var lat = parseFloat(el.getAttribute('data-lat'));
+    var lng = parseFloat(el.getAttribute('data-lng'));
+    if (!isFinite(lat) || !isFinite(lng)) return;
+    el.setAttribute('data-map-init', '1');
+
+    var label = el.getAttribute('data-label') || '';
+    var map = window.L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 16);
+
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+
+    var icon = window.L.divIcon({
+      className: 'ct-pin-wrap',
+      html: '<span class="ct-pin"><i></i>' + label + '</span><span class="ct-pin-dot"></span>',
+      iconSize: [0, 0],
+      iconAnchor: [0, 0]
+    });
+    window.L.marker([lat, lng], { icon: icon, keyboard: false, title: label }).addTo(map);
+  }
+
+  function boot(el) { load(function () { build(el); }); }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (list) {
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].isIntersecting) { io.unobserve(list[i].target); boot(list[i].target); }
+      }
+    }, { rootMargin: '300px' });
+    for (var j = 0; j < els.length; j++) io.observe(els[j]);
+  } else {
+    for (var k = 0; k < els.length; k++) boot(els[k]);
+  }
+})();

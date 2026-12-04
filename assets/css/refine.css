@@ -4087,13 +4087,14 @@ body{ background: #F3F3F3 !important; }
   .hnav .hnav-link{ font-size: 12.5px !important; }
 }
 
-/* ══ 46. 联系页·谷歌地图（2026-12-04 市场部需求）══════════════════
-   结构：科技公司信息 → 其地图 → 模具公司信息 → 其地图 → 电话/邮箱/工作时间。
-   两张图各 ~200px：左栏本来就比表单短，两张 260 反而把卡片拉得比表单还长。 */
+/* ══ 46. 联系页·地图（2026-12-04 市场部需求：两个公司各一张）══════════════════
+   ⚠️ 不用 Google Maps iframe：其 embed 在境内直连会返回「www.google.com 关闭了连接」，
+      用户在自家网络里看到的就是一块报错图。改用 Leaflet + OpenStreetMap 瓦片
+      （tile.openstreetmap.org 在境内实测可达），标记自带公司名，无需 API key。 */
 /* 公司行用类名定位，不用 :first-child / :nth-child(2)：
-   主站原规则按"前两行"给公司名做两行式（标签在上、名称在下），
-   但本页现在是「科技 → 地图 → 模具 → 地图」，模具行已不是第 2 个孩子，
-   两张卡就会出现一行式/两行式混排（实测：科技行标签在上、模具行并排）。 */
+   主站那两条规则按"前两行"给公司名做两行式（标签在上、名称在下），
+   本页现在是「科技 → 地图 → 模具 → 地图」，模具行已不是第 2 个孩子
+   ⇒ 不改就会一行式/两行式混排（实测：科技行两行式、模具行并排）。 */
 #page-contact .ci-block .ci-row.ci-row--org{ flex-direction: column; gap: 4px; }
 #page-contact .ci-block .ci-row.ci-row--org .ci-label{ width: auto; }
 
@@ -4105,24 +4106,13 @@ body{ background: #F3F3F3 !important; }
   overflow: hidden;
   background: #F1F4F7;
 }
-#page-contact .ct-map iframe{
-  display: block; width: 100%; height: 200px; border: 0; background: #EEF2F6;
-}
-/* 图内名称标签：Google 的 `q=lat,lng(名称)` 是否把名称渲染成卡片，取决于其策略，
-   不能指望 —— 这里固定放一个标签，保证「在地图上能看见公司名」。
-   位置选右上：左上被 Google 的信息卡占着，右下是缩放控件。 */
-#page-contact .ct-map-tag{
-  position: absolute; top: 10px; right: 10px; z-index: 2;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 11px; border-radius: 999px;
-  background: rgba(255,255,255,.95);
-  border: 1px solid rgba(16,26,36,.08);
-  box-shadow: 0 6px 16px -10px rgba(16,32,56,.55);
-  font-size: 11.5px; font-weight: 650; letter-spacing: .02em; color: var(--rf-ink);
-  pointer-events: none;
-}
-#page-contact .ct-map-tag i{
-  width: 6px; height: 6px; border-radius: 50%; background: var(--rf-brand-line);
+#page-contact .ct-map-canvas{
+  height: 200px;
+  width: 100%;
+  background:
+    linear-gradient(#E9EEF3 1px, transparent 1px) 0 0 / 100% 26px,
+    linear-gradient(90deg, #E9EEF3 1px, transparent 1px) 0 0 / 26px 100%,
+    #F7F9FB;
 }
 #page-contact .ct-map-bar{
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -4132,7 +4122,30 @@ body{ background: #F3F3F3 !important; }
 #page-contact .ct-map-bar span{ font-variant-numeric: tabular-nums; }
 #page-contact .ct-map-bar a{ color: var(--rf-brand); text-decoration: none; white-space: nowrap; font-size: 12px; }
 #page-contact .ct-map-bar a:hover{ text-decoration: underline; }
+
+/* 标记：白色药丸（公司名）+ 橙色圆点。点位就是坐标本身，药丸浮在点上方。 */
+#page-contact .ct-pin-wrap{ width: 0; height: 0; border: 0; background: none; }
+#page-contact .ct-pin{
+  position: absolute; left: 0; top: 0;
+  transform: translate(-50%, calc(-100% - 10px));
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+  background: #fff; border: 1px solid rgba(16,26,36,.10);
+  box-shadow: 0 8px 20px -12px rgba(16,32,56,.65);
+  font-size: 11.5px; font-weight: 650; letter-spacing: .02em; color: var(--rf-ink);
+}
+#page-contact .ct-pin i{ width: 6px; height: 6px; border-radius: 50%; background: var(--rf-brand-line); }
+#page-contact .ct-pin-dot{
+  position: absolute; left: 0; top: 0; transform: translate(-50%,-50%);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--rf-brand-line); border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(16,26,36,.35);
+}
+/* Leaflet 默认控件在 200px 高的卡里偏大 */
+#page-contact .ct-map .leaflet-control-zoom a{ width: 24px; height: 24px; line-height: 24px; font-size: 15px; }
+#page-contact .ct-map .leaflet-control-attribution{ font-size: 9px; padding: 1px 4px; }
+#page-contact .ct-map .leaflet-container{ background: #F1F4F7; font: inherit; }
 @media (max-width: 900px){
-  #page-contact .ct-map iframe{ height: 170px; }
+  #page-contact .ct-map-canvas{ height: 170px; }
   #page-contact .ct-map{ margin: 8px 0 18px; }
 }
