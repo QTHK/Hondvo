@@ -93,7 +93,7 @@
     {
       "id": 10,
       "type": "case",
-      "slug": "64-cavity-neomed-components",
+      "slug": "64-cavity-medical-closure-components",
       "sort": 8,
       "meta": {
         "industry": "Drug Delivery"
@@ -104,49 +104,49 @@
         "en": {
           "industry": "Medical Consumables",
           "oneline": "Mold solution + cleanroom molding — representative case; details generalized to protect customer confidentiality",
-          "specs": "<strong>MOLD SOLUTION</strong><br>Application: molded components for Neomed cap systems<br>Resin: medical-grade PP<br>Cavity: up to 64, full hot-runner valve-gate system<br>Mold steel: S136 stainless, HRC 48–52<br>Critical-dimension tolerance: ±0.01 mm<br>Per-cavity SPC monitoring<br>Cavity-number laser traceability<br>Mold working life: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Molded in ISO Class 8 cleanroom<br>Critical components produced on ISO Class 8 line<br>Particle-controlled handling of as-molded parts<br>Validation: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Full traceability: resin lot → cavity → shipped carton<br>Operating ISO 13485 site",
-          "title": "64Cavity Neomed Components"
+          "specs": "<strong>MOLD SOLUTION</strong><br>Application: molded components for medical device closure systems<br>Resin: medical-grade PP<br>Cavity: up to 64, full hot-runner valve-gate system<br>Mold steel: S136 stainless, HRC 48–52<br>Critical-dimension tolerance: ±0.01 mm<br>Per-cavity SPC monitoring<br>Cavity-number laser traceability<br>Mold working life: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Molded in ISO Class 8 cleanroom<br>Critical components produced on ISO Class 8 line<br>Particle-controlled handling of as-molded parts<br>Validation: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Full traceability: resin lot → cavity → shipped carton<br>Operating ISO 13485 site",
+          "title": "64-Cavity Medical Closure Components"
         },
         "zh": {
           "industry": "医疗耗材",
           "oneline": "模具方案 + 洁净注塑 —— 代表性案例，细节已做泛化处理以保护客户信息",
-          "specs": "<strong>模具方案</strong><br>应用：Neomed 瓶盖系统注塑组件<br>材料：医用级 PP<br>腔数：最多 64 腔，全热流道针阀系统<br>模具钢：S136 不锈钢，HRC 48–52<br>关键尺寸公差：±0.01 mm<br>逐腔 SPC 监控<br>腔号激光追溯<br>模具寿命：最高 500 万模次<br><br><strong>洁净注塑</strong><br>在 ISO 8 级洁净车间成型<br>关键部件在 ISO 8 级生产线生产<br>成型件颗粒受控搬运<br>验证：逐腔 FAIR → IQ/OQ/PQ → PPAP Level 3（PSW）<br>全程可追溯：原料批 → 型腔 → 出货箱<br>ISO 13485 体系运行",
-          "title": "64 腔 Neomed 瓶盖组件"
+          "specs": "<strong>模具方案</strong><br>应用：某医疗耗材客户瓶盖系统注塑组件<br>材料：医用级 PP<br>腔数：最多 64 腔，全热流道针阀系统<br>模具钢：S136 不锈钢，HRC 48–52<br>关键尺寸公差：±0.01 mm<br>逐腔 SPC 监控<br>腔号激光追溯<br>模具寿命：最高 500 万模次<br><br><strong>洁净注塑</strong><br>在 ISO 8 级洁净车间成型<br>关键部件在 ISO 8 级生产线生产<br>成型件颗粒受控搬运<br>验证：逐腔 FAIR → IQ/OQ/PQ → PPAP Level 3（PSW）<br>全程可追溯：原料批 → 型腔 → 出货箱<br>ISO 13485 体系运行",
+          "title": "64 腔医用瓶盖组件"
         },
         "de": {
           "industry": "Drug Delivery",
           "oneline": "Formlösung + Reinraumformung – repräsentativer Fall; Details werden verallgemeinert, um die Vertraulichkeit des Kunden zu schützen",
-          "specs": "<strong>MOLD SOLUTION</strong><br>Anwendung: molded components for Neomed cap systems<br>Harz: medical-grade PP<br>Hohlraum: up to 64, full hot-runner valve-gate system<br>Formstahl: S136 stainless, HRC 48–52<br>Toleranz der kritischen Dimension: ±0.01 mm<br>SPC-Überwachung pro Kavität<br>Rückverfolgbarkeit per Laser über die Anzahl der Kavitäten<br>Lebensdauer der Form: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Geformt im Reinraum der ISO-Klasse 8<br>Kritische Komponenten werden auf einer Linie der ISO-Klasse 8 hergestellt<br>Partikelkontrolliertes Handling von Rohteilen<br>Validierung: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Vollständige Rückverfolgbarkeit: resin lot → cavity → shipped carton<br>Betrieb einer ISO 13485-Site",
+          "specs": "<strong>MOLD SOLUTION</strong><br>Anwendung: molded components for medical device closure systems<br>Harz: medical-grade PP<br>Hohlraum: up to 64, full hot-runner valve-gate system<br>Formstahl: S136 stainless, HRC 48–52<br>Toleranz der kritischen Dimension: ±0.01 mm<br>SPC-Überwachung pro Kavität<br>Rückverfolgbarkeit per Laser über die Anzahl der Kavitäten<br>Lebensdauer der Form: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Geformt im Reinraum der ISO-Klasse 8<br>Kritische Komponenten werden auf einer Linie der ISO-Klasse 8 hergestellt<br>Partikelkontrolliertes Handling von Rohteilen<br>Validierung: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Vollständige Rückverfolgbarkeit: resin lot → cavity → shipped carton<br>Betrieb einer ISO 13485-Site",
           "title": "Precision Molding of Prefilled Syringe Components"
         },
         "ru": {
           "industry": "Drug Delivery",
           "oneline": "Пресс-форма + формование в чистых помещениях — показательный случай; подробности обобщены для защиты конфиденциальности клиентов",
-          "specs": "<strong>MOLD SOLUTION</strong><br>Приложение: molded components for Neomed cap systems<br>Смола: medical-grade PP<br>Полость: up to 64, full hot-runner valve-gate system<br>Пресс-форма стальная: S136 stainless, HRC 48–52<br>Допуск критических размеров: ±0.01 mm<br>SPC-мониторинг по каждой полости<br>Лазерное отслеживание номера полости<br>Срок службы пресс-формы: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Отлит в чистой комнате класса 8 по ISO.<br>Критические компоненты, производимые на линии ISO класса 8<br>Обработка отлитых деталей с контролем частиц<br>Валидация: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Полная отслеживаемость: resin lot → cavity → shipped carton<br>Работающий сайт ISO 13485",
+          "specs": "<strong>MOLD SOLUTION</strong><br>Приложение: molded components for medical device closure systems<br>Смола: medical-grade PP<br>Полость: up to 64, full hot-runner valve-gate system<br>Пресс-форма стальная: S136 stainless, HRC 48–52<br>Допуск критических размеров: ±0.01 mm<br>SPC-мониторинг по каждой полости<br>Лазерное отслеживание номера полости<br>Срок службы пресс-формы: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Отлит в чистой комнате класса 8 по ISO.<br>Критические компоненты, производимые на линии ISO класса 8<br>Обработка отлитых деталей с контролем частиц<br>Валидация: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Полная отслеживаемость: resin lot → cavity → shipped carton<br>Работающий сайт ISO 13485",
           "title": "Precision Molding of Prefilled Syringe Components"
         },
         "fr": {
           "industry": "Drug Delivery",
           "oneline": "Solution de moule + moulage en salle blanche — cas représentatif ; détails généralisés pour protéger la confidentialité des clients",
-          "specs": "<strong>MOLD SOLUTION</strong><br>Application: molded components for Neomed cap systems<br>Résine: medical-grade PP<br>Cavité: up to 64, full hot-runner valve-gate system<br>Acier moulé: S136 stainless, HRC 48–52<br>Tolérance aux dimensions critiques: ±0.01 mm<br>Surveillance SPC par cavité<br>Traçabilité laser du numéro de cavité<br>Durée de vie du moule: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Moulé en salle blanche ISO classe 8<br>Composants critiques produits sur ligne ISO Classe 8<br>Manipulation contrôlée des particules des pièces moulées<br>Validation: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Traçabilité complète: resin lot → cavity → shipped carton<br>Exploitation du site ISO 13485",
+          "specs": "<strong>MOLD SOLUTION</strong><br>Application: molded components for medical device closure systems<br>Résine: medical-grade PP<br>Cavité: up to 64, full hot-runner valve-gate system<br>Acier moulé: S136 stainless, HRC 48–52<br>Tolérance aux dimensions critiques: ±0.01 mm<br>Surveillance SPC par cavité<br>Traçabilité laser du numéro de cavité<br>Durée de vie du moule: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Moulé en salle blanche ISO classe 8<br>Composants critiques produits sur ligne ISO Classe 8<br>Manipulation contrôlée des particules des pièces moulées<br>Validation: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Traçabilité complète: resin lot → cavity → shipped carton<br>Exploitation du site ISO 13485",
           "title": "Precision Molding of Prefilled Syringe Components"
         },
         "ja": {
           "industry": "Drug Delivery",
           "oneline": "モールドソリューション + クリーンルーム成形 - 代表的なケース;顧客の機密を保護するために詳細を一般化",
-          "specs": "<strong>MOLD SOLUTION</strong><br>応用: molded components for Neomed cap systems<br>樹脂: medical-grade PP<br>キャビティ: up to 64, full hot-runner valve-gate system<br>金型鋼: S136 stainless, HRC 48–52<br>限界寸法公差: ±0.01 mm<br>キャビティごとの SPC モニタリング<br>キャビティ番号のレーザートレーサビリティ<br>金型の寿命: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>ISOクラス8のクリーンルームで成形<br>重要なコンポーネントは ISO クラス 8 ラインで生産されています<br>成形されたままの部品の粒子管理されたハンドリング<br>検証: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>完全なトレーサビリティ: resin lot → cavity → shipped carton<br>ISO13485サイトの運営",
+          "specs": "<strong>MOLD SOLUTION</strong><br>応用: molded components for medical device closure systems<br>樹脂: medical-grade PP<br>キャビティ: up to 64, full hot-runner valve-gate system<br>金型鋼: S136 stainless, HRC 48–52<br>限界寸法公差: ±0.01 mm<br>キャビティごとの SPC モニタリング<br>キャビティ番号のレーザートレーサビリティ<br>金型の寿命: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>ISOクラス8のクリーンルームで成形<br>重要なコンポーネントは ISO クラス 8 ラインで生産されています<br>成形されたままの部品の粒子管理されたハンドリング<br>検証: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>完全なトレーサビリティ: resin lot → cavity → shipped carton<br>ISO13485サイトの運営",
           "title": "Precision Molding of Prefilled Syringe Components"
         },
         "ko": {
           "industry": "Drug Delivery",
           "oneline": "금형 솔루션 + 클린룸 성형 – 대표적인 사례; 고객의 기밀을 보호하기 위해 일반화된 세부정보",
-          "specs": "<strong>MOLD SOLUTION</strong><br>애플리케이션: molded components for Neomed cap systems<br>수지: medical-grade PP<br>공동: up to 64, full hot-runner valve-gate system<br>금형강: S136 stainless, HRC 48–52<br>임계치수 공차: ±0.01 mm<br>캐비티별 SPC 모니터링<br>캐비티 번호 레이저 추적성<br>금형 작업 수명: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>ISO 클래스 8 클린룸에서 성형<br>ISO 클래스 8 라인에서 생산되는 중요 부품<br>성형된 부품의 입자 제어 처리<br>확인: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>완전한 추적성: resin lot → cavity → shipped carton<br>ISO 13485 사이트 운영",
+          "specs": "<strong>MOLD SOLUTION</strong><br>애플리케이션: molded components for medical device closure systems<br>수지: medical-grade PP<br>공동: up to 64, full hot-runner valve-gate system<br>금형강: S136 stainless, HRC 48–52<br>임계치수 공차: ±0.01 mm<br>캐비티별 SPC 모니터링<br>캐비티 번호 레이저 추적성<br>금형 작업 수명: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>ISO 클래스 8 클린룸에서 성형<br>ISO 클래스 8 라인에서 생산되는 중요 부품<br>성형된 부품의 입자 제어 처리<br>확인: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>완전한 추적성: resin lot → cavity → shipped carton<br>ISO 13485 사이트 운영",
           "title": "Precision Molding of Prefilled Syringe Components"
         },
         "es": {
           "industry": "Drug Delivery",
           "oneline": "Solución de molde + moldeado para sala blanca: caso representativo; Detalles generalizados para proteger la confidencialidad del cliente.",
-          "specs": "<strong>MOLD SOLUTION</strong><br>Solicitud: molded components for Neomed cap systems<br>Resina: medical-grade PP<br>Cavidad: up to 64, full hot-runner valve-gate system<br>Acero para moldes: S136 stainless, HRC 48–52<br>Tolerancia de dimensión crítica: ±0.01 mm<br>Monitoreo SPC por cavidad<br>Trazabilidad láser del número de cavidades<br>Vida laboral del molde: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Moldeado en sala limpia ISO Clase 8<br>Componentes críticos producidos en la línea ISO Clase 8<br>Manipulación controlada por partículas de piezas moldeadas<br>Validación: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Trazabilidad total: resin lot → cavity → shipped carton<br>Sitio operativo ISO 13485",
+          "specs": "<strong>MOLD SOLUTION</strong><br>Solicitud: molded components for medical device closure systems<br>Resina: medical-grade PP<br>Cavidad: up to 64, full hot-runner valve-gate system<br>Acero para moldes: S136 stainless, HRC 48–52<br>Tolerancia de dimensión crítica: ±0.01 mm<br>Monitoreo SPC por cavidad<br>Trazabilidad láser del número de cavidades<br>Vida laboral del molde: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Moldeado en sala limpia ISO Clase 8<br>Componentes críticos producidos en la línea ISO Clase 8<br>Manipulación controlada por partículas de piezas moldeadas<br>Validación: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Trazabilidad total: resin lot → cavity → shipped carton<br>Sitio operativo ISO 13485",
           "title": "Precision Molding of Prefilled Syringe Components"
         }
       }

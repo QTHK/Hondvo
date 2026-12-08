@@ -207,31 +207,18 @@ const I18N = {
 
   "about_tech_desc": {"en":"HONDVO TECHNOLOGY CO., LTD. is a China-based company that was established in December 2021. It focuses on providing medical device and consumables companies with one-stop services for the design, manufacture, and cleanroom injection molding of medical-grade injection molds. With extensive industry experience, it can provide customers with various precision molds and precision injection molding."},
 
-  "about_tech_focus": {"en":"We are currently focused on the medical device sector, with our main products including:"},
 
-  "about_tech_c1_t": {"en":"IVD Consumables"},
 
-  "about_tech_c1_i": {"en":"Reaction cups, reagent strips, microfluidic chips, cuvettes, and other precision micro-molded components"},
 
-  "about_tech_c2_t": {"en":"Drug Delivery Devices"},
 
-  "about_tech_c2_i": {"en":"Insulin pen components, pre-filled syringe plungers, spray pumps, and valve assemblies"},
 
-  "about_tech_c3_t": {"en":"Surgical Instrument Parts"},
 
-  "about_tech_c3_i": {"en":"Disposable surgical handles, trocar assemblies, and stapler structural components"},
 
-  "about_tech_c4_t": {"en":"Medical Electronics Housings"},
 
-  "about_tech_c4_i": {"en":"Housings and panels for medical devices such as monitors, infusion pumps, and portable diagnostic equipment"},
 
-  "about_tech_c5_t": {"en":"High-Value Overmolded Components"},
 
-  "about_tech_c5_i": {"en":"Metal-insert molding, LSR seals, medical catheter connectors, and Luer fittings"},
 
-  "about_tech_cert": {"en":"Our production environment features two Class 100,000 cleanrooms, with full support for IQ/OQ/PQ validation services, and strictly follows the ISO 13485 quality management system."},
 
-  "about_tech_more": {"en":"In parallel, we also accept industrial-grade injection orders for intelligent robot structural parts and automotive functional parts, enabling concurrent multi-sector delivery."},
 
   "prod_hero": {"en":"Products & Services"},
 
@@ -519,9 +506,7 @@ const I18N = {
 
   "news_summary_4": {"en":"The Hauser S35 jig grinder with 0.001mm precision has completed installation and commissioning in the mold workshop, further enhancing precision mold manufacturing capabilities."},
 
-  "news_title_5": {"en":"HONDVO TOOLING Passed IATF 16949 Recertification Audit"},
 
-  "news_summary_5": {"en":"HONDVO TOOLING successfully passed the IATF 16949 automotive quality management system recertification audit. System effectiveness was highly praised by auditors, continuing to meet stringent automotive supply chain requirements."},
 
   "news_title_6": {"en":"Class 100K Cleanroom Passed International Client Annual On-Site Audit"},
 
@@ -1361,7 +1346,7 @@ const I18N = {
 
   "slide_browse_3_1_tags": {"en":"Baby & maternal,Soft touch,Durable"},
 
-  "about_tech_points": {"en":"1. 10,500sqm modern facility with 150 employees, covering the entire process from CAD/CAM design to mold manufacturing & assembly & production in-house.<br>2. Annual production capacity is about 300 sets. Injection molding machines: 50T-800T<br>3. Certified by ISO9001, ISO13485, IATF16949:2016; plastics & LSR Class 100,000 cleanroom and Class 10,000 assembly room."},
+  "about_tech_points": {"en":"1. 10,500sqm modern facility with 150 employees, covering the entire process from CAD/CAM design to mold manufacturing & assembly & production in-house.<br>2. Annual production capacity is about 300 sets. Injection molding machines: 50T-800T<br>3. Certified by ISO 9001 and ISO 13485; plastics & LSR Class 100,000 cleanroom and Class 10,000 assembly room."},
 
   "mold_cap2_title": {"en":"Mold & Molding Capability"},
 
@@ -1411,7 +1396,7 @@ const I18N = {
 
   "qual_det_sub": {"en":"From mold cavity to finished-device function, verified in-house"},
 
-  "qual_det_intro": {"en":"CMM, vision systems, appearance, surface, leak-tightness and Connection strength —From mold cavity to finished-device function, full-dimensional and key functional verification is performed in-house, with 100% in-line inspection on critical characteristics."},
+  "qual_det_intro": {"en":"CMM, vision systems, appearance, surface, leak-tightness and Connection strength — From mold cavity to finished-device function, full-dimensional and key functional verification is performed in-house, with 100% in-line inspection on critical characteristics."},
 
   "qual_det_cal_t": {"en":"Calibration"},
 
@@ -1914,7 +1899,7 @@ var HONDVO_META = {
   products:       { t: 'prod_hero',        d: ['prod_hero_sub', 'home_core_sub'] },
   mold:           { t: 'mold_hero',        d: ['mold_hero_sub', 'mold_cap_sub'] },
   qualifications: { t: 'qual_hero',        d: ['qual_hero_sub', 'qual_iq_sub'] },
-  about:          { t: 'about_hero',       d: ['about_hero_sub', 'about_tech_cert'] },
+  about:          { t: 'about_hero',       d: ['about_hero_sub'] },
   news:           { t: 'news_hero',        d: ['news_hero_sub'] },
   faq:            { t: 'm7_faq_title',     d: ['m7_faq_sub'] },
   careers:        { t: 'cr_concept_title', d: ['cr_concept_body'] },

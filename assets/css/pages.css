@@ -729,7 +729,7 @@ html.launch-armed.launch-leave .hnav{
 .eq-item.open .eq-body { max-height: 420px; }
 @media (max-width: 900px) { .eq-card { flex: 0 0 165px; } }
 
-/* ═══════════ 2026-11-19：IATF 徽章删除后只剩 2 个，3 列网格会空一格 → 改居中弹性 ═══════════ */
+/* ═══════════ 2026-11-19：证书徽章删除后只剩 2 个，3 列网格会空一格 → 改居中弹性 ═══════════ */
 .mcert-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
 .mcert-row > .mcert { flex: 1 1 300px; max-width: 380px; }
 @media (max-width: 700px) {

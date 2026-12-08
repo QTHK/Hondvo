@@ -3433,7 +3433,6 @@ function bindLists(){
           ],
           /* —— 资质实力：证书 / 环境与验证 / 加工与检测设备 —— */
           qual_browse_items: [
-            { page:"page-qualifications", id:"qual-cert-iatf" },
             { page:"page-qualifications", id:"qual-cert-13485" },
             { page:"page-qualifications", id:"qual-cert-9001" }
           ],

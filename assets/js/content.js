@@ -88,8 +88,8 @@
         被反馈成「有的点不动」——点击热区必须覆盖整块。
      没有动态内容时不动 .news-list 静态兜底（渐进增强）。 */
   /* 封面兜底：后台没填 meta.cover 时按顺序取这些**实拍场景图**。
-     ⚠️ 绝不能拿证书图兜底 —— 曾把 cert_1_page1（其实是 IATF 证书）
-        兜给了 ISO 13485 那条新闻，图文对不上，且 IATF 已被整体下线。 */
+     ⚠️ 绝不能拿证书图兜底 —— 曾把 cert_1_page1（已下线的证书）
+        兜给了 ISO 13485 那条新闻，图文对不上，且该证书已被整体下线。 */
   var NEWS_COVER_FALLBACK = [
     'images/workshop_1.webp',
     'images/workshop_2.webp',
