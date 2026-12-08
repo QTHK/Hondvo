@@ -141,6 +141,8 @@ window.__I18N_PACK={lang:"ja",dict:{
   "mold_hero_sub":"当社は、ライフサイエンスおよび医療機器業界向けの高精度医療用射出成形金型製造を専門としています。厳格な医療グレード基準に従い、汚染のない、高公差で完全適合の金型ソリューションを提供し、医療用プラスチック部品の信頼性の高い量産を支えます。",
   "mold_hero_eyebrow":"医療機器の精密製造",
   "mold_cap_title":"医療機器に特化した金型",
+
+  "mold_cap_sub":"クリックして金型ギャラリーを閲覧",
   "mold_flow_title":"医療用金型はどう造られるか",
   "mold_flow_sub":"設計から検証済み量産までの全工程",
   "mold_qa_title":"医療用金型の品質管理",
@@ -177,6 +179,8 @@ window.__I18N_PACK={lang:"ja",dict:{
   "qual_eq_title":"充実した生産設備",
   "qual_eq_sub":"精密加工・射出成形・検査をカバーする一貫生産設備",
   "news_hero":"ニュース",
+
+  "nd_back":"ニュース一覧へ戻る",
   "news_hero_sub":"企業ニュース · 業界情報",
   "ct_hero":"お問い合わせ",
   "ct_hero_sub":"2社の住所 · ご来訪・ご相談を歓迎します",
@@ -206,6 +210,8 @@ window.__I18N_PACK={lang:"ja",dict:{
   "ct_tech_name":"弘欧科技（東莞）有限公司",
   "ct_mold_addr":"中国広東省東莞市長安鎮上沙社区中南中路博業工業団地84号",
   "ct_tech_addr":"中国広東省東莞市長安鎮長安建安路790号2棟2単元301室",
+
+  "map_open_larger":"大きな地図を開く",
   "ct_hours_val":"月〜金 8:00 - 17:30",
   "ct_placeholder_name":"お名前",
   "ct_placeholder_company":"会社名",

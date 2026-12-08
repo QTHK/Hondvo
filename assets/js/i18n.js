@@ -304,6 +304,9 @@ const I18N = {
 
   "mold_cap_title": {"en":"Molds Focused on Medical Devices"},
 
+
+  "mold_cap_sub":{"en":"Click to browse the mold photo gallery"},
+
   "mold_flow_title": {"en":"How Medical Molds Are Made"},
 
   "mold_flow_sub": {"en":"The full chain from design to validated mass production"},
@@ -376,6 +379,9 @@ const I18N = {
 
   "news_hero": {"en":"News"},
 
+
+  "nd_back":{"en":"Back to News"},
+
   "news_hero_sub": {"en":"Company News · Industry Updates"},
 
   "ct_hero": {"en":"Contact Us"},
@@ -433,6 +439,9 @@ const I18N = {
   "ct_mold_addr": {"en":"Boyes Industrial Park, 84# Zhong Nan Zhong Road, Shang Sha Community, Chang'an Town, Dongguan City, Guangdong Province, China"},
 
   "ct_tech_addr": {"en":"Room 301, Unit 2, Building 2, 790 Chang'an Jian'an Road, Chang'an Town, Dongguan, Guangdong Province, China"},
+
+
+  "map_open_larger":{"en":"Open larger map"},
 
   "ct_hours_val": {"en":"Mon - Fri 8:00 - 17:30"},
 

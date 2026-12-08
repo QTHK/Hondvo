@@ -141,6 +141,8 @@ window.__I18N_PACK={lang:"zh",dict:{
   "mold_hero_sub":"我们专注于生命科学与医疗器械行业的高精密医疗注塑模具制造。遵循严格的医疗级标准，交付无污染、高公差、完全合规的模具解决方案，支撑医疗塑料零件的可靠量产。",
   "mold_hero_eyebrow":"医疗器械精密制造",
   "mold_cap_title":"聚焦医疗器械的模具",
+
+  "mold_cap_sub":"点击浏览模具图库",
   "mold_flow_title":"医疗器械模具怎么造",
   "mold_flow_sub":"从设计到验证量产的全链路",
   "mold_qa_title":"医疗模具质量怎么控",
@@ -177,6 +179,8 @@ window.__I18N_PACK={lang:"zh",dict:{
   "qual_eq_title":"完备的生产设备",
   "qual_eq_sub":"覆盖精密加工、注塑成型与检测的全流程设备",
   "news_hero":"新闻动态",
+
+  "nd_back":"返回新闻列表",
   "news_hero_sub":"公司新闻 · 行业资讯",
   "ct_hero":"联系我们",
   "ct_hero_sub":"双公司地址 · 欢迎来访洽谈",
@@ -206,6 +210,8 @@ window.__I18N_PACK={lang:"zh",dict:{
   "ct_tech_name":"弘欧科技（东莞）有限公司",
   "ct_mold_addr":"中国广东省东莞市长安镇上沙社区中南中路博业工业园84号",
   "ct_tech_addr":"中国广东省东莞市长安镇长安建安路790号2栋2单元301室",
+
+  "map_open_larger":"查看大地图",
   "ct_hours_val":"周一至周五 8:00 - 17:30",
   "ct_placeholder_name":"您的姓名",
   "ct_placeholder_company":"您的公司名称",

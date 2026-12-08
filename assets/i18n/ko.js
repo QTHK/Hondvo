@@ -141,6 +141,8 @@ window.__I18N_PACK={lang:"ko",dict:{
   "mold_hero_sub":"당사는 생명과학 및 의료기기 산업을 위한 고정밀 의료용 사출 금형 제조를 전문으로 합니다. 엄격한 의료 등급 표준을 준수하여 오염 없는 고공차, 완전 규정 준수 금형 솔루션을 제공하며 의료용 플라스틱 부품의 안정적인 양산을 지원합니다.",
   "mold_hero_eyebrow":"정밀 의료기기 제조",
   "mold_cap_title":"의료기기에 집중한 금형",
+
+  "mold_cap_sub":"클릭하여 금형 사진 갤러리 보기",
   "mold_flow_title":"의료용 금형은 어떻게 제작되나",
   "mold_flow_sub":"설계부터 검증된 양산까지 전 과정",
   "mold_qa_title":"의료용 금형 품질 관리 방법",
@@ -177,6 +179,8 @@ window.__I18N_PACK={lang:"ko",dict:{
   "qual_eq_title":"완비된 생산 설비",
   "qual_eq_sub":"정밀 가공·사출 성형·검사를 아우르는 전 공정 설비",
   "news_hero":"뉴스",
+
+  "nd_back":"뉴스 목록으로 돌아가기",
   "news_hero_sub":"회사 뉴스 · 업계 정보",
   "ct_hero":"문의하기",
   "ct_hero_sub":"양사 주소 · 방문 상담 환영",
@@ -206,6 +210,8 @@ window.__I18N_PACK={lang:"ko",dict:{
   "ct_tech_name":"HONDVO Technology (Dongguan) Co., Ltd.",
   "ct_mold_addr":"중국 광둥성 둥관시 창안진 상사 커뮤니티 중난중로 보예 공업단지 84호",
   "ct_tech_addr":"중국 광둥성 둥관시 창안진 창안젠안루 790호 2동 2유닛 301호",
+
+  "map_open_larger":"큰 지도 열기",
   "ct_hours_val":"월~금 8:00 - 17:30",
   "ct_placeholder_name":"이름",
   "ct_placeholder_company":"회사명",

@@ -141,6 +141,8 @@ window.__I18N_PACK={lang:"fr",dict:{
   "mold_hero_sub":"Nous sommes spécialisés dans la fabrication de moules d'injection médicaux de haute précision pour les industries des sciences de la vie et des dispositifs médicaux. En respectant des normes médicales strictes, nous livrons des solutions de moules sans contamination, à haute tolérance et entièrement conformes pour soutenir la production en série fiable de composants plastiques médicaux.",
   "mold_hero_eyebrow":"Fabrication médicale de précision",
   "mold_cap_title":"Moules dédiés aux dispositifs médicaux",
+
+  "mold_cap_sub":"Cliquez pour parcourir la galerie de moules",
   "mold_flow_title":"Comment sont fabriqués les moules médicaux",
   "mold_flow_sub":"Toute la chaîne, de la conception à la production en série validée",
   "mold_qa_title":"Comment la qualité des moules médicaux est maîtrisée",
@@ -177,6 +179,8 @@ window.__I18N_PACK={lang:"fr",dict:{
   "qual_eq_title":"Équipement de production complet",
   "qual_eq_sub":"Équipements complets pour l'usinage de précision, le moulage et le contrôle",
   "news_hero":"Actualités",
+
+  "nd_back":"Retour aux actualités",
   "news_hero_sub":"Actualités de l'entreprise · Informations sectorielles",
   "ct_hero":"Contact",
   "ct_hero_sub":"Adresses des deux sociétés · Bienvenue pour visiter et discuter",
@@ -206,6 +210,8 @@ window.__I18N_PACK={lang:"fr",dict:{
   "ct_tech_name":"HONDVO Technology (Dongguan) Co., Ltd.",
   "ct_mold_addr":"Parc industriel Boyes, 84 Zhong Nan Zhong Road, Communauté Shang Sha, Bourg de Chang'an, Ville de Dongguan, Province du Guangdong, Chine",
   "ct_tech_addr":"Salle 301, Unité 2, Bâtiment 2, 790 Chang'an Jian'an Road, Bourg de Chang'an, Ville de Dongguan, Province du Guangdong, Chine",
+
+  "map_open_larger":"Ouvrir la carte en grand",
   "ct_hours_val":"Lun - Ven 8:00 - 17:30",
   "ct_placeholder_name":"Votre nom",
   "ct_placeholder_company":"Votre entreprise",

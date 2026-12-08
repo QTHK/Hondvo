@@ -141,6 +141,8 @@ window.__I18N_PACK={lang:"de",dict:{
   "mold_hero_sub":"Wir sind auf die Herstellung hochpräziser medizinischer Spritzgießformen für die Life-Science- und Medizintechnikindustrie spezialisiert. Nach strengen Medizinstandards liefern wir kontaminationsfreie, hochtolerante und vollständig konforme Formenlösungen für die zuverlässige Serienfertigung medizinischer Kunststoffkomponenten.",
   "mold_hero_eyebrow":"Präzisionsfertigung für Medizintechnik",
   "mold_cap_title":"Formen für Medizinprodukte",
+
+  "mold_cap_sub":"Klicken Sie, um die Formengalerie zu öffnen",
   "mold_flow_title":"Wie medizinische Formen entstehen",
   "mold_flow_sub":"Die komplette Kette von der Konstruktion bis zur validierten Serie",
   "mold_qa_title":"Wie die Qualität medizinischer Formen gesichert wird",
@@ -177,6 +179,8 @@ window.__I18N_PACK={lang:"de",dict:{
   "qual_eq_title":"Umfassende Produktionsanlagen",
   "qual_eq_sub":"End-to-end equipment for precision machining, injection molding and inspection",
   "news_hero":"Nachrichten",
+
+  "nd_back":"Zurück zu News",
   "news_hero_sub":"Unternehmensnachrichten · Brancheninformationen",
   "ct_hero":"Kontakt",
   "ct_hero_sub":"Zwei Standorte · Wir freuen uns auf Ihren Besuch",
@@ -206,6 +210,8 @@ window.__I18N_PACK={lang:"de",dict:{
   "ct_tech_name":"HONDVO Technology (Dongguan) Co., Ltd.",
   "ct_mold_addr":"Boyes Industriepark, Nr. 84 Zhong Nan Zhong Road, Shang Sha Gemeinde, Stadt Chang'an, Stadt Dongguan, Provinz Guangdong, China",
   "ct_tech_addr":"Raum 301, Einheit 2, Gebäude 2, Nr. 790 Chang'an Jian'an Road, Stadt Chang'an, Stadt Dongguan, Provinz Guangdong, China",
+
+  "map_open_larger":"Größere Karte öffnen",
   "ct_hours_val":"Mo - Fr 8:00 - 17:30",
   "ct_placeholder_name":"Ihr Name",
   "ct_placeholder_company":"Ihr Unternehmen",

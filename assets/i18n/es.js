@@ -141,6 +141,8 @@ window.__I18N_PACK={lang:"es",dict:{
   "mold_hero_sub":"Estamos especializados en la fabricación de moldes de inyección médicos de alta precisión para las industrias de ciencias de la vida y dispositivos médicos. Cumpliendo estrictos estándares de grado médico, entregamos soluciones de moldes libres de contaminación, de alta tolerancia y totalmente conformes para respaldar la producción en serie fiable de componentes plásticos médicos.",
   "mold_hero_eyebrow":"Fabricación médica de precisión",
   "mold_cap_title":"Moldes enfocados a dispositivos médicos",
+
+  "mold_cap_sub":"Haga clic para ver la galería de moldes",
   "mold_flow_title":"Cómo se fabrican los moldes médicos",
   "mold_flow_sub":"Toda la cadena, del diseño a la producción en serie validada",
   "mold_qa_title":"Cómo se controla la calidad de los moldes médicos",
@@ -177,6 +179,8 @@ window.__I18N_PACK={lang:"es",dict:{
   "qual_eq_title":"Equipo de producción completo",
   "qual_eq_sub":"Equipos de proceso completo para mecanizado de precisión, moldeo e inspección",
   "news_hero":"Noticias",
+
+  "nd_back":"Volver a noticias",
   "news_hero_sub":"Noticias de la empresa · Información del sector",
   "ct_hero":"Contacto",
   "ct_hero_sub":"Direcciones de dos empresas · Bienvenidos a visitar y conversar",
@@ -206,6 +210,8 @@ window.__I18N_PACK={lang:"es",dict:{
   "ct_tech_name":"HONDVO Technology (Dongguan) Co., Ltd.",
   "ct_mold_addr":"Parque Industrial Boyes, 84# Zhong Nan Zhong Road, Comunidad Shang Sha, Pueblo de Chang'an, Ciudad de Dongguan, Provincia de Guangdong, China",
   "ct_tech_addr":"Sala 301, Unidad 2, Edificio 2, 790 Chang'an Jian'an Road, Pueblo de Chang'an, Ciudad de Dongguan, Provincia de Guangdong, China",
+
+  "map_open_larger":"Abrir mapa más grande",
   "ct_hours_val":"Lun - Vie 8:00 - 17:30",
   "ct_placeholder_name":"Su nombre",
   "ct_placeholder_company":"Su empresa",
