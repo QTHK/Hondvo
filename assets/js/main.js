@@ -3139,7 +3139,7 @@ document.addEventListener('DOMContentLoaded', function(){
 
       + '#hondvo-consent .hc-actions{display:flex;gap:10px;flex:0 0 auto;}'
 
-      + '#hondvo-consent .hc-btn{border:none;cursor:pointer;padding:10px 20px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap;transition:background .18s,border-color .18s;}'
+      + '#hondvo-consent .hc-btn{border:none;cursor:pointer;padding:10px 20px;border-radius:4px;font-size:13px;font-weight:600;white-space:normal;line-height:1.3;min-width:0;text-align:center;transition:background .18s,border-color .18s;}'
 
       + '#hondvo-consent .hc-accept{background:var(--brand-strong);color:#fff;}'
 
@@ -3155,9 +3155,9 @@ document.addEventListener('DOMContentLoaded', function(){
 
       + '#hondvo-consent .hc-text{font-size:11.5px;line-height:1.55;}'
 
-      + '#hondvo-consent .hc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;}'
+      + '#hondvo-consent .hc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}'
 
-      + '#hondvo-consent .hc-btn{padding:11px 14px;font-size:12.5px;}}'
+      + '#hondvo-consent .hc-btn{padding:10px 8px;font-size:12.5px;min-height:44px;}}'
 
       + '#hondvo-manage{position:fixed;right:14px;bottom:14px;z-index:100000;border:none;cursor:pointer;background:var(--accent);color:var(--white);font-size:12px;padding:7px 13px;border-radius:20px;box-shadow:0 4px 14px var(--black-25);}'
       // P1-25：移动端 #mobile-cta 占满底部（约 68px 高），原 bottom:14px 会与其重叠。

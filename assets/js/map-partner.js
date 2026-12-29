@@ -376,7 +376,7 @@
       '.map-marker-label,.map-leader{display:none}',
       '.hmp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 6px}',
       '}',
-      '.hmp-chip{font:inherit;font-size:11px;line-height:1.6;padding:2px 9px;border-radius:999px;',
+      '.hmp-chip{font:inherit;font-size:11px;line-height:1.6;padding:4px 10px;border-radius:999px;',
       'border:1px solid rgba(0,0,0,.14);background:#fff;color:var(--t1,#1F2328);cursor:pointer;white-space:nowrap}',
       '.hmp-chip:active{background:var(--brand,#D87830);color:#fff;border-color:transparent}',
       '.map-marker-group{transition:transform .25s ease;transform-box:fill-box;transform-origin:center}',

@@ -50,6 +50,9 @@ ul,ol,dl{margin:0 0 16px}
 .sh-lang a{color:var(--muted);padding:3px 6px;border-radius:999px;white-space:nowrap}
 .sh-lang a:hover{background:var(--bg-soft);color:var(--ink);text-decoration:none}
 .sh-lang a.is-cur{background:var(--brand-soft);color:var(--brand-strong);font-weight:600}
+/* 2026-12-29 响应式修复：触控热区 ≥24px（原链接高约 20px） */
+.sh-lang a,.sh-nav a{display:inline-flex;align-items:center;min-height:24px}
+.sh-foot-line a{display:inline-block;padding:1px 0}
 
 /* ── Hero ── */
 .sh-hero{background:linear-gradient(180deg,#FFFFFF 0%,#FAFBFC 100%);border-bottom:1px solid var(--line-soft)}
@@ -122,11 +125,13 @@ ul,ol,dl{margin:0 0 16px}
   .sh-offices{grid-template-columns:1fr}
 }
 @media (max-width:720px){
-  .sh-head-in{flex-wrap:wrap;gap:10px;padding-top:10px;padding-bottom:10px}
-  .sh-head-in{flex-wrap:wrap}
-  .sh-nav{order:2;width:100%;margin-left:0;gap:14px;font-size:13px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
-  .sh-lang{order:3;width:100%;flex-wrap:wrap;justify-content:flex-start;border-left:0;padding-left:0}
-  .sh-lang a{padding:2px 6px}
+  /* 2026-12-29 响应式修复：页头由三行（152px）压成两行 ——
+     第 1 行 品牌 + 语言（横向滚动条带），第 2 行 导航（横向滚动）；触控热区 ≥24px */
+  .sh-head-in{flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  .sh-brand{flex:0 0 auto}
+  .sh-nav{order:2;width:100%;margin-left:0;gap:14px;font-size:13px;overflow-x:auto;white-space:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .sh-lang{order:1;flex:1 1 0;min-width:0;width:auto;flex-wrap:nowrap;justify-content:flex-start;border-left:0;padding-left:0;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .sh-lang a{flex:0 0 auto;padding:3px 7px}
   .sh-stats{grid-template-columns:repeat(2,1fr)}
   .sh-stat b{font-size:22px}
   .sh-dl{grid-template-columns:1fr;gap:4px}
