@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T07:35:51.715Z",
+  "generatedAt": "2026-12-29T08:03:55.153Z",
   "sourceLang": "en",
   "langs": [
     "en",
@@ -51,42 +51,42 @@
           "industry": "IVD",
           "oneline": "当社は、世界中の IVD 体外診断顧客向けに、マルチキャビティの超精密使い捨てピペットチップ金型を開発および量産し、安定したクリーンルーム生産で ±0.002 mm の精度を達成しました。",
           "specs": "部品名: Pipette Tips<br>キャビティ構成: 1×16<br>製品サイズ: 52×Φ6.8mm<br>材料: PP Purell HP501H<br>金型サイズ: 400×400×260 mm<br>インジェクションシステム: hot runner to cold runner<br>ゲートタイプ: subgate<br>鋼鉄: ASSAB S136 HRC48-52<br>金型の寿命: 5 million shots<br>表面仕上げ: high polish",
-          "title": "Microfluidic Chip Mass Production"
+          "title": "体外診断用使い捨てピペットチップ（IVD）"
         },
         "de": {
           "advantages": "<strong>Ultrapräzise Dimensionskontrolle</strong><br>Das hochpräzise Formdesign in Kombination mit ausgereiften Spritzgussverfahren hält kritische Konizitäts- und Schnittstellenabmessungen innerhalb von ±0,002 mm und gewährleistet so eine perfekte Passform mit gängigen Pipetten. Dies garantiert eine zuverlässige Abdichtung, eliminiert Leckagen und Lockerheit und sorgt für genaue Pipettiervolumina mit hervorragender Chargenkonsistenz.<br><br><strong>Multi-Cavity-Hochvolumenproduktion</strong><br>Unsere symmetrischen Multi-Cavity-Layouts, unabhängigen Kühlkanäle und stabilen Klemmstrukturen maximieren die Zykluseffizienz und minimieren gleichzeitig die Verformung dünner Wände und Grate. Dies ermöglicht eine Lieferung hoher Stückzahlen und eine kostengünstige Herstellung, um den Anforderungen der IVD-Massenproduktion gerecht zu werden.<br><br><strong>Sauberer, kontaminationsfreier Prozess</strong><br>Formstahl in medizinischer Qualität mit mehrstufigem Spiegelpolieren schafft glatte Innenflächen, die Probenrückstände reduzieren. Unser Prozess unterstützt die ISO-Klasse 8-Reinraumproduktion und Biokompatibilitätsanforderungen, minimiert Assay-Fehler und hilft Kunden, FDA/CE-Registrierungen zu bestehen.",
           "industry": "IVD",
           "oneline": "Für weltweite Kunden im Bereich IVD-In-vitro-Diagnostik haben wir ultrapräzise Einweg-Pipettenspitzenformen mit mehreren Kavitäten entwickelt und in Massenproduktion hergestellt und dabei eine Genauigkeit von ±0,002 mm bei stabiler Reinraumproduktion erreicht.",
           "specs": "Teilename: Pipette Tips<br>Hohlraumkonfiguration: 1×16<br>Produktgröße: 52×Φ6.8mm<br>Material: PP Purell HP501H<br>Formgröße: 400×400×260 mm<br>Einspritzsystem: hot runner to cold runner<br>Tortyp: subgate<br>Stahl: ASSAB S136 HRC48-52<br>Schimmelleben: 5 million shots<br>Oberflächenbeschaffenheit: high polish",
-          "title": "Microfluidic Chip Mass Production"
+          "title": "Einweg-Pipettenspitzen für die IVD"
         },
         "fr": {
           "advantages": "<strong>Contrôle dimensionnel ultra-précis</strong><br>La conception du moule de haute précision combinée à des processus de moulage par injection matures maintient les dimensions critiques de conicité et d'interface à ± 0,002 mm, garantissant un ajustement parfait avec les pipettes grand public. Cela garantit une étanchéité fiable, élimine les fuites et le jeu, et garantit des volumes de pipetage précis avec une excellente cohérence d'un lot à l'autre.<br><br><strong>Production multi-cavité à grand volume</strong><br>Nos configurations multi-cavités symétriques, canaux de refroidissement indépendants et structures de serrage stables maximisent l'efficacité du cycle tout en minimisant la déformation et le flash des parois minces. Cela permet un approvisionnement en grand volume et une fabrication rentable pour répondre aux exigences de la production de masse des DIV.<br><br><strong>Processus propre et sans contamination</strong><br>L'acier moulé de qualité médicale avec polissage miroir en plusieurs étapes crée des surfaces internes lisses qui réduisent les résidus d'échantillon. Notre processus prend en charge les exigences de production et de biocompatibilité en salle blanche ISO classe 8, minimisant les erreurs de test et aidant les clients à passer les enregistrements FDA/CE.",
           "industry": "IVD",
           "oneline": "Nous avons développé et produit en série des moules de pointes de pipettes jetables multi-cavités ultra-précises pour les clients mondiaux du diagnostic in vitro DIV, atteignant une précision de ± 0,002 mm avec une production stable en salle blanche.",
           "specs": "Nom de la pièce: Pipette Tips<br>Configuration de la cavité: 1×16<br>Taille du produit: 52×Φ6.8mm<br>Matériel: PP Purell HP501H<br>Taille du moule: 400×400×260 mm<br>Système d'injection: hot runner to cold runner<br>Type de porte: subgate<br>Acier: ASSAB S136 HRC48-52<br>Durée de vie du moule: 5 million shots<br>Finition de surface: high polish",
-          "title": "Microfluidic Chip Mass Production"
+          "title": "Pointes de pipette à usage unique pour le diagnostic in vitro (IVD)"
         },
         "es": {
           "advantages": "<strong>Control dimensional de ultraprecisión</strong><br>El diseño de molde de alta precisión combinado con procesos maduros de moldeo por inyección mantiene las dimensiones críticas de la interfaz y el cono dentro de ±0,002 mm, lo que garantiza un ajuste perfecto con las pipetas convencionales. Esto garantiza un sellado confiable, elimina fugas y holguras y asegura volúmenes de pipeteo precisos con una excelente consistencia entre lotes.<br><br><strong>Producción de alto volumen con múltiples cavidades</strong><br>Nuestros diseños simétricos de múltiples cavidades, canales de enfriamiento independientes y estructuras de sujeción estables maximizan la eficiencia del ciclo y minimizan la deformación de paredes delgadas y las rebabas. Esto permite un suministro de gran volumen y una fabricación rentable para satisfacer las demandas de la producción en masa de DIV.<br><br><strong>Proceso limpio y libre de contaminación</strong><br>Molde de acero de grado médico con pulido de espejo de varias etapas que crea superficies internas lisas que reducen los residuos de muestras. Nuestro proceso respalda los requisitos de biocompatibilidad y producción en salas blancas ISO Clase 8, lo que minimiza los errores de ensayo y ayuda a los clientes a aprobar los registros FDA/CE.",
           "industry": "IVD",
           "oneline": "Desarrollamos y producimos en masa moldes de puntas de pipeta desechables de ultraprecisión y múltiples cavidades para clientes globales de diagnóstico in vitro de DIV, logrando una precisión de ±0,002 mm con una producción estable en salas blancas.",
           "specs": "Nombre de la pieza: Pipette Tips<br>Configuración de la cavidad: 1×16<br>Tamaño del producto: 52×Φ6.8mm<br>Material: PP Purell HP501H<br>Tamaño del molde: 400×400×260 mm<br>Sistema de inyección: hot runner to cold runner<br>Tipo de puerta: subgate<br>Acero: ASSAB S136 HRC48-52<br>Vida del molde: 5 million shots<br>Acabado superficial: high polish",
-          "title": "Microfluidic Chip Mass Production"
+          "title": "Puntas de pipeta desechables para diagnóstico in vitro (IVD)"
         },
         "ru": {
           "advantages": "​0​Сверхточный контроль размеров​1⁣⁣2​Высокоточная конструкция пресс-формы в сочетании с отработанными процессами литья под давлением удерживает критические размеры конусности и интерфейса в пределах ±0,002 мм, обеспечивая идеальную совместимость с обычными пипетками. Это гарантирует надежную герметизацию, устраняет утечки и ослабление, а также обеспечивает точные объемы пипетирования с превосходной стабильностью от партии к партии. 3⁣<br>⁣5 Большое объемное производство с несколькими полостями 6⁣⁣7 Наши симметричные конструкции с несколькими полостями, независимые каналы охлаждения и стабильные зажимные конструкции максимизируют эффективность цикла, сводя к минимуму деформацию тонких стенок и обломки. Это обеспечивает большие объемы поставок и экономически эффективное производство, отвечающее потребностям массового производства IVD. 8⁣<br>⁣10. Чистый процесс без загрязнений. 11. 12. Сталь медицинской формы с многоступенчатой ​​зеркальной полировкой создает гладкие внутренние поверхности, что уменьшает количество остатков образца. Наш процесс соответствует требованиям производства в чистых помещениях класса 8 по стандарту ISO и требованиям биосовместимости, сводя к минимуму ошибки анализа и помогая клиентам пройти регистрацию FDA/CE.",
           "industry": "IVD",
           "oneline": "Мы разработали и серийно произвели многоместные, сверхточные одноразовые формы для наконечников пипеток для клиентов по всему миру, занимающихся IVD-диагностикой in vitro, достигая точности ±0,002 мм при стабильном производстве в чистых помещениях.",
           "specs": "Название детали: Pipette Tips<br>Конфигурация полости: 1×16<br>Размер продукта: 52×Φ6.8mm<br>Материал: PP Purell HP501H<br>Размер пресс-формы: 400×400×260 mm<br>Система впрыска: hot runner to cold runner<br>Тип ворот: subgate<br>Сталь: ASSAB S136 HRC48-52<br>Жизнь пресс-формы: 5 million shots<br>Поверхностная обработка: high polish",
-          "title": "Microfluidic Chip Mass Production"
+          "title": "Одноразовые наконечники для пипеток (IVD)"
         },
         "ko": {
           "advantages": "<strong>초정밀 치수 제어</strong><br>성숙한 사출 성형 공정과 결합된 고정밀 금형 설계로 중요한 테이퍼와 인터페이스 치수를 ±0.002mm 이내로 유지하여 주류 피펫터와 완벽하게 맞습니다. 이는 안정적인 밀봉을 보장하고, 누출 및 느슨함을 제거하며, 탁월한 배치 간 일관성으로 정확한 피펫팅 용량을 보장합니다.<br><br><strong>멀티 캐비티 대량 생산</strong><br>대칭적인 멀티 캐비티 레이아웃, 독립적인 냉각 채널 및 안정적인 클램핑 구조는 사이클 효율성을 극대화하는 동시에 얇은 벽 변형 및 플래시를 최소화합니다. 이를 통해 IVD 대량 생산 요구 사항을 충족하는 대량 공급 및 비용 효과적인 제조가 가능합니다.<br><br><strong>깨끗하고 오염 없는 공정</strong><br>다단계 경면 연마가 적용된 의료용 금형강은 내부 표면을 매끄럽게 만들어 샘플 잔류물을 줄입니다. 당사의 프로세스는 ISO 클래스 8 클린룸 생산 및 생체 적합성 요구 사항을 지원하여 분석 오류를 최소화하고 고객이 FDA/CE 등록을 통과하도록 돕습니다.",
           "industry": "IVD",
           "oneline": "글로벌 IVD 체외진단 고객을 위한 멀티 캐비티, 초정밀 일회용 피펫 팁 몰드를 개발, 양산하여 안정적인 클린룸 생산으로 ±0.002mm 정밀도를 달성하고 있습니다.",
           "specs": "부품명: Pipette Tips<br>캐비티 구성: 1×16<br>제품 크기: 52×Φ6.8mm<br>재료: PP Purell HP501H<br>금형 크기: 400×400×260 mm<br>주입 시스템: hot runner to cold runner<br>게이트 유형: subgate<br>강철: ASSAB S136 HRC48-52<br>금형 수명: 5 million shots<br>표면 마감: high polish",
-          "title": "Microfluidic Chip Mass Production"
+          "title": "체외진단(IVD)용 일회용 피펫 팁"
         }
       }
     },
@@ -99,7 +99,7 @@
         "industry": "Drug Delivery"
       },
       "publishedAt": "2026-10-14 03:54:20",
-      "updatedAt": "2026-12-04 02:05:13",
+      "updatedAt": "2026-12-08 06:44:01",
       "texts": {
         "en": {
           "industry": "Medical Consumables",
@@ -114,40 +114,40 @@
           "title": "64 腔医用瓶盖组件"
         },
         "de": {
-          "industry": "Drug Delivery",
+          "industry": "Medizinische Verbrauchsmaterialien",
           "oneline": "Formlösung + Reinraumformung – repräsentativer Fall; Details werden verallgemeinert, um die Vertraulichkeit des Kunden zu schützen",
           "specs": "<strong>MOLD SOLUTION</strong><br>Anwendung: molded components for medical device closure systems<br>Harz: medical-grade PP<br>Hohlraum: up to 64, full hot-runner valve-gate system<br>Formstahl: S136 stainless, HRC 48–52<br>Toleranz der kritischen Dimension: ±0.01 mm<br>SPC-Überwachung pro Kavität<br>Rückverfolgbarkeit per Laser über die Anzahl der Kavitäten<br>Lebensdauer der Form: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Geformt im Reinraum der ISO-Klasse 8<br>Kritische Komponenten werden auf einer Linie der ISO-Klasse 8 hergestellt<br>Partikelkontrolliertes Handling von Rohteilen<br>Validierung: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Vollständige Rückverfolgbarkeit: resin lot → cavity → shipped carton<br>Betrieb einer ISO 13485-Site",
-          "title": "Precision Molding of Prefilled Syringe Components"
+          "title": "Medizinische Verschlusskomponenten aus einem 64-fach-Werkzeug"
         },
         "ru": {
-          "industry": "Drug Delivery",
+          "industry": "Медицинские расходные материалы",
           "oneline": "Пресс-форма + формование в чистых помещениях — показательный случай; подробности обобщены для защиты конфиденциальности клиентов",
           "specs": "<strong>MOLD SOLUTION</strong><br>Приложение: molded components for medical device closure systems<br>Смола: medical-grade PP<br>Полость: up to 64, full hot-runner valve-gate system<br>Пресс-форма стальная: S136 stainless, HRC 48–52<br>Допуск критических размеров: ±0.01 mm<br>SPC-мониторинг по каждой полости<br>Лазерное отслеживание номера полости<br>Срок службы пресс-формы: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Отлит в чистой комнате класса 8 по ISO.<br>Критические компоненты, производимые на линии ISO класса 8<br>Обработка отлитых деталей с контролем частиц<br>Валидация: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Полная отслеживаемость: resin lot → cavity → shipped carton<br>Работающий сайт ISO 13485",
-          "title": "Precision Molding of Prefilled Syringe Components"
+          "title": "Компоненты медицинских крышек из 64-гнёздной пресс-формы"
         },
         "fr": {
-          "industry": "Drug Delivery",
+          "industry": "Consommables médicaux",
           "oneline": "Solution de moule + moulage en salle blanche — cas représentatif ; détails généralisés pour protéger la confidentialité des clients",
           "specs": "<strong>MOLD SOLUTION</strong><br>Application: molded components for medical device closure systems<br>Résine: medical-grade PP<br>Cavité: up to 64, full hot-runner valve-gate system<br>Acier moulé: S136 stainless, HRC 48–52<br>Tolérance aux dimensions critiques: ±0.01 mm<br>Surveillance SPC par cavité<br>Traçabilité laser du numéro de cavité<br>Durée de vie du moule: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Moulé en salle blanche ISO classe 8<br>Composants critiques produits sur ligne ISO Classe 8<br>Manipulation contrôlée des particules des pièces moulées<br>Validation: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Traçabilité complète: resin lot → cavity → shipped carton<br>Exploitation du site ISO 13485",
-          "title": "Precision Molding of Prefilled Syringe Components"
+          "title": "Composants de bouchons médicaux (moule à 64 empreintes)"
         },
         "ja": {
-          "industry": "Drug Delivery",
+          "industry": "医療用消耗品",
           "oneline": "モールドソリューション + クリーンルーム成形 - 代表的なケース;顧客の機密を保護するために詳細を一般化",
           "specs": "<strong>MOLD SOLUTION</strong><br>応用: molded components for medical device closure systems<br>樹脂: medical-grade PP<br>キャビティ: up to 64, full hot-runner valve-gate system<br>金型鋼: S136 stainless, HRC 48–52<br>限界寸法公差: ±0.01 mm<br>キャビティごとの SPC モニタリング<br>キャビティ番号のレーザートレーサビリティ<br>金型の寿命: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>ISOクラス8のクリーンルームで成形<br>重要なコンポーネントは ISO クラス 8 ラインで生産されています<br>成形されたままの部品の粒子管理されたハンドリング<br>検証: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>完全なトレーサビリティ: resin lot → cavity → shipped carton<br>ISO13485サイトの運営",
-          "title": "Precision Molding of Prefilled Syringe Components"
+          "title": "64個取り金型による医療用ボトルキャップ部品"
         },
         "ko": {
-          "industry": "Drug Delivery",
+          "industry": "의료용 소모품",
           "oneline": "금형 솔루션 + 클린룸 성형 – 대표적인 사례; 고객의 기밀을 보호하기 위해 일반화된 세부정보",
           "specs": "<strong>MOLD SOLUTION</strong><br>애플리케이션: molded components for medical device closure systems<br>수지: medical-grade PP<br>공동: up to 64, full hot-runner valve-gate system<br>금형강: S136 stainless, HRC 48–52<br>임계치수 공차: ±0.01 mm<br>캐비티별 SPC 모니터링<br>캐비티 번호 레이저 추적성<br>금형 작업 수명: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>ISO 클래스 8 클린룸에서 성형<br>ISO 클래스 8 라인에서 생산되는 중요 부품<br>성형된 부품의 입자 제어 처리<br>확인: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>완전한 추적성: resin lot → cavity → shipped carton<br>ISO 13485 사이트 운영",
-          "title": "Precision Molding of Prefilled Syringe Components"
+          "title": "64캐비티 금형으로 생산한 의료용 병마개 부품"
         },
         "es": {
-          "industry": "Drug Delivery",
+          "industry": "Consumibles médicos",
           "oneline": "Solución de molde + moldeado para sala blanca: caso representativo; Detalles generalizados para proteger la confidencialidad del cliente.",
           "specs": "<strong>MOLD SOLUTION</strong><br>Solicitud: molded components for medical device closure systems<br>Resina: medical-grade PP<br>Cavidad: up to 64, full hot-runner valve-gate system<br>Acero para moldes: S136 stainless, HRC 48–52<br>Tolerancia de dimensión crítica: ±0.01 mm<br>Monitoreo SPC por cavidad<br>Trazabilidad láser del número de cavidades<br>Vida laboral del molde: up to 5 million shots<br><br><strong>CLEANROOM MOLDING</strong><br>Moldeado en sala limpia ISO Clase 8<br>Componentes críticos producidos en la línea ISO Clase 8<br>Manipulación controlada por partículas de piezas moldeadas<br>Validación: FAIR per cavity → IQ/OQ/PQ → PPAP Level 3 (PSW)<br>Trazabilidad total: resin lot → cavity → shipped carton<br>Sitio operativo ISO 13485",
-          "title": "Precision Molding of Prefilled Syringe Components"
+          "title": "Componentes de tapones médicos (molde de 64 cavidades)"
         }
       }
     },
@@ -176,39 +176,39 @@
         },
         "es": {
           "advantages": "<strong>Análisis preciso de la cadena de tolerancia en 3D</strong><br>Aplicamos software de análisis de tolerancia profesional para evaluar la sensibilidad y la contribución de cadenas de dimensiones críticas, incluida la hoja del trocar, la membrana de sellado y la cánula exterior. Los riesgos potenciales de acumulación de tolerancias extremas se identifican en la etapa de diseño, lo que reduce los ciclos de retrabajo del molde y acorta el tiempo de desarrollo.<br><br><strong>Rendimiento de ensamblaje significativamente mejorado</strong><br>A través de la reasignación de tolerancias y la validación del proceso de ensamblaje, aumentamos la tasa de aprobación estadística de las cadenas de dimensiones de espacio crítico de ~89 % inicialmente a más del 99 %. Esto garantiza un sellado y ensamblaje de trocar consistentes, lo que reduce los riesgos de fugas y atascos durante el uso clínico.<br><br><strong>Cumplimiento normativo y mitigación de riesgos</strong><br>Nuestro proceso de diseño se alinea con los requisitos QSR 21 CFR 820 de la FDA desde el principio, lo que garantiza la seguridad y previsibilidad del producto. La verificación de prototipos digitales reduce las pérdidas de producción de prueba y ofrece soluciones de producción en masa rentables y de alta confiabilidad para clientes de dispositivos de cirugía mínimamente invasiva desechables.",
-          "industry": "Surgical Instruments",
+          "industry": "Instrumentos quirúrgicos",
           "oneline": "Para los componentes estructurales de trocares médicos desechables, aprovechamos el análisis de la cadena de tolerancia 3D y la optimización del proceso de ensamblaje para aumentar el rendimiento del ensamblaje del primer paso a más del 99 %, reduciendo significativamente los riesgos de fugas clínicas y fallas operativas.",
-          "title": "Disposable Trocar Structural Components"
+          "title": "Componentes estructurales de trócares desechables"
         },
         "fr": {
           "advantages": "<strong>Analyse précise de la chaîne de tolérance 3D</strong><br>Nous appliquons un logiciel d'analyse de tolérance professionnel pour évaluer la sensibilité et la contribution des chaînes de dimensions critiques, y compris la lame du trocart, la membrane d'étanchéité et la canule externe. Les risques potentiels d'empilement de tolérances extrêmes sont identifiés dès la phase de conception, réduisant ainsi les cycles de retouche des moules et les délais de développement.<br><br><strong>Rendement d'assemblage considérablement amélioré</strong><br>Grâce à la réaffectation des tolérances et à la validation du processus d'assemblage, nous avons augmenté le taux de réussite statistique des chaînes de dimensions de dégagement critique de ~ 89 % initialement à plus de 99 %. Cela garantit une étanchéité et un assemblage de trocart cohérents, réduisant ainsi les risques de fuite et de blocage pendant l'utilisation clinique.<br><br><strong>Conformité réglementaire et atténuation des risques</strong><br>Notre processus de conception s'aligne dès le départ avec les exigences FDA QSR 21 CFR 820, garantissant la sécurité et la prévisibilité du produit. La vérification du prototypage numérique réduit les pertes liées à la production d'essais, offrant ainsi des solutions de production de masse hautement fiables et rentables aux clients de dispositifs chirurgicaux mini-invasifs jetables.",
-          "industry": "Surgical Instruments",
+          "industry": "Instruments chirurgicaux",
           "oneline": "Pour les composants structurels des trocarts médicaux jetables, nous avons tiré parti de l'analyse de la chaîne de tolérance 3D et de l'optimisation du processus d'assemblage pour augmenter le rendement d'assemblage au premier passage à plus de 99 %, réduisant ainsi considérablement les risques de fuite clinique et de défaillance opérationnelle.",
-          "title": "Disposable Trocar Structural Components"
+          "title": "Composants structurels de trocarts à usage unique"
         },
         "de": {
           "advantages": "<strong>Präzise 3D-Toleranzkettenanalyse</strong><br>Wir verwenden professionelle Toleranzanalysesoftware, um die Empfindlichkeit und den Beitrag kritischer Dimensionsketten zu bewerten – einschließlich der Trokarklinge, der Verschlussmembran und der Außenkanüle. Potenzielle extreme Toleranzstapelrisiken werden bereits in der Konstruktionsphase identifiziert, was die Formnacharbeitszyklen verkürzt und die Entwicklungsvorlaufzeit verkürzt.<br><br><strong>Deutlich verbesserte Montageausbeute</strong><br>Durch Toleranzneuzuweisung und Validierung des Montageprozesses haben wir die statistische Erfolgsquote kritischer Abstandsmaßketten von ursprünglich ~89 % auf über 99 % erhöht. Dies sorgt für eine konsistente Abdichtung und Trokarmontage und verringert das Risiko von Leckagen und Verklemmungen während des klinischen Einsatzes.<br><br><strong>Konformität mit gesetzlichen Vorschriften und Risikominderung</strong><br>Unser Designprozess richtet sich von Anfang an an den Anforderungen von FDA QSR 21 CFR 820 und gewährleistet so Produktsicherheit und Vorhersehbarkeit. Die digitale Prototyping-Verifizierung reduziert Verluste bei der Versuchsproduktion und liefert hochzuverlässige, kostengünstige Massenproduktionslösungen für Kunden von Einweggeräten für die minimal-invasive Chirurgie.",
-          "industry": "Surgical Instruments",
+          "industry": "Chirurgische Instrumente",
           "oneline": "Bei den Strukturkomponenten für medizinische Einwegtrokare haben wir die 3D-Toleranzkettenanalyse und die Optimierung des Montageprozesses genutzt, um die Ausbeute bei der Erstmontage auf über 99 % zu steigern und so das Risiko von klinischen Leckagen und Betriebsausfällen deutlich zu reduzieren.",
-          "title": "Disposable Trocar Structural Components"
+          "title": "Strukturbauteile für Einweg-Trokare"
         },
         "ko": {
           "advantages": "<strong>정확한 3D 공차 체인 분석</strong><br>우리는 전문 공차 분석 소프트웨어를 적용하여 투관침 블레이드, 밀봉 멤브레인 및 외부 캐뉼라를 포함한 중요한 치수 체인의 민감도와 기여도를 평가합니다. 설계 단계에서 잠재적인 극단적 공차 누적 위험이 식별되어 금형 재작업 주기가 단축되고 개발 리드 타임이 단축됩니다.<br><br><strong>조립 수율이 크게 향상</strong><br>공차 재할당 및 조립 프로세스 검증을 통해 임계 여유 치수 체인의 통계적 합격률을 초기 ~89%에서 99% 이상으로 높였습니다. 이를 통해 일관된 밀봉 및 투관침 조립이 보장되어 임상 사용 중 누출 및 방해 위험이 줄어듭니다.<br><br><strong>규정 준수 및 위험 완화</strong><br>우리의 설계 프로세스는 처음부터 FDA QSR 21 CFR 820 요구 사항에 맞춰 제품 안전과 예측 가능성을 보장합니다. 디지털 프로토타이핑 검증은 시험 생산 손실을 줄여 일회용 최소 침습 수술 장치 고객에게 높은 신뢰성과 비용 효율적인 대량 생산 솔루션을 제공합니다.",
-          "industry": "Surgical Instruments",
+          "industry": "수술용 기구",
           "oneline": "일회용 의료용 투관침 구조 부품의 경우 3D 공차 체인 분석 및 조립 프로세스 최적화를 활용하여 1차 조립 수율을 99% 이상으로 높이고 임상 누출 및 작동 실패 위험을 크게 줄였습니다.",
-          "title": "Disposable Trocar Structural Components"
+          "title": "일회용 투관침 구조 부품"
         },
         "ja": {
           "advantages": "<strong>正確な 3D 公差チェーン分析</strong><br>当社では、プロ仕様の公差分析ソフトウェアを適用して、トロカール ブレード、シーリング メンブレン、外側カニューレなどの重要な寸法のチェーンの感度と寄与を評価します。潜在的な極度の公差スタックアップリスクが設計段階で特定され、金型のやり直しサイクルが減り、開発リードタイムが短縮されます。<br><br><strong>組立歩留まりが大幅に向上</strong><br>公差の再割り当てと組立プロセスの検証を通じて、当社はクリティカルクリアランス寸法チェーンの統計的合格率を当初の約 89% から 99% 以上に引き上げました。これにより、一貫したシーリングとトロカールの組み立てが保証され、臨床使用中の漏れや詰まりのリスクが軽減されます。<br><br>10⁣規制遵守とリスク軽減</strong>12⁣当社の設計プロセスは、最初から FDA QSR 21 CFR 820 要件に準拠しており、製品の安全性と予測可能性を保証します。デジタルプロトタイピング検証により試作ロスが削減され、使い捨て低侵襲手術装置の顧客に信頼性が高くコスト効率の高い量産ソリューションが提供されます。",
-          "industry": "Surgical Instruments",
+          "industry": "手術用器具",
           "oneline": "使い捨ての医療用トロカール構造コンポーネントについては、3D 公差チェーン解析と組み立てプロセスの最適化を活用して、初回パスの組み立て歩留まりを 99% 以上に高め、臨床上の漏れや操作上の失敗のリスクを大幅に軽減しました。",
-          "title": "Disposable Trocar Structural Components"
+          "title": "使い捨てトロカールの構造部品"
         },
         "ru": {
           "advantages": "​0​Точный 3D-анализ цепочки допусков​1⁣⁣2​Мы применяем профессиональное программное обеспечение для анализа допусков, чтобы оценить чувствительность и вклад цепочек критических размеров, включая лезвие троакара, уплотняющую мембрану и внешнюю канюлю. Потенциальные риски превышения допусков выявляются на этапе проектирования, что сокращает циклы доработки пресс-формы и сокращает время разработки. 3⁣<br>⁣5 ―Значительно повышенная производительность сборки 6⁣⁣7.Благодаря перераспределению допусков и проверке процесса сборки мы подняли статистический процент прохождения цепочек размеров с критическими зазорами с ~ 89% на начальном этапе до более чем 99%. Это обеспечивает единообразное уплотнение и сборку троакара, снижая риски утечек и заклинивания во время клинического использования. 8⁣<br>⁣10 Соответствие нормативным требованиям и снижение рисков 11 12 Наш процесс проектирования с самого начала соответствует требованиям FDA QSR 21 CFR 820, обеспечивая безопасность и предсказуемость продукта. Проверка цифрового прототипирования снижает потери при пробном производстве, обеспечивая высоконадежные и экономичные решения для массового производства для клиентов одноразовых устройств для малоинвазивной хирургии.",
-          "industry": "Surgical Instruments",
+          "industry": "Хирургические инструменты",
           "oneline": "Для структурных компонентов одноразовых медицинских троакаров мы использовали трехмерный анализ цепочки допусков и оптимизацию процесса сборки, чтобы повысить выход сборки при первом проходе до более чем 99%, что значительно снизило риски клинических утечек и эксплуатационных сбоев.",
-          "title": "Disposable Trocar Structural Components"
+          "title": "Конструктивные элементы одноразовых троакаров"
         }
       }
     },

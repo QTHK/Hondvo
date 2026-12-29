@@ -585,7 +585,7 @@ const I18N = {
 
   "case_c1_industry": {"en":"IVD"},
 
-  "case_c1_title": {"en":"Microfluidic Chip Mass Production"},
+  "case_c1_title": {"en":"IVD Disposable Pipette Tips"},
 
   "case_c1_challenge": {"en":"Case details to be added"},
 
@@ -593,9 +593,9 @@ const I18N = {
 
   "case_c1_result": {"en":"Key outcomes to be added"},
 
-  "case_c2_industry": {"en":"Drug Delivery"},
+  "case_c2_industry": {"en":"Medical Consumables"},
 
-  "case_c2_title": {"en":"Precision Molding of Prefilled Syringe Components"},
+  "case_c2_title": {"en":"64-Cavity Medical Closure Components"},
 
   "case_c2_challenge": {"en":"Case details to be added"},
 
