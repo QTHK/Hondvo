@@ -4372,3 +4372,148 @@ body{ background: #F3F3F3 !important; }
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){
   .hnav-drawer-brand span{ -webkit-text-fill-color: initial; color: #A34B10; }
 }
+
+/* ══ 40. FAQ 页面改版（2026-12-29）════════════════════════════════════════
+   方案 A：左侧吸顶分类目录 + 右侧单列卡片（官方 21 条全部展开、无折叠）
+           + 访客问答区 + 提问弹窗。用户明确撤销原 6 组手风琴互斥结构。
+   颜色沿用站点：ink #16232F / muted #5B6875 / line #E3EAF1 / brand #D87830。 */
+
+#page-faq .faq-page{ max-width: 1180px; margin: 0 auto; }
+
+/* —— 40.1 页头 —— */
+.faq-hero{ display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid #E3EAF1; margin-bottom: 28px; }
+.faq-eyebrow{ font-size: 11.5px; font-weight: 700; letter-spacing: .18em; color: #A34B10; }
+.faq-hero h1{ font-size: clamp(26px, 3.4vw, 38px); line-height: 1.2; letter-spacing: -.01em; margin: 8px 0; color: #16232F; font-weight: 800; overflow-wrap: anywhere; }
+.faq-hero-sub{ font-size: 14px; color: #5B6875; max-width: 620px; line-height: 1.65; margin: 0; overflow-wrap: anywhere; }
+.faq-metrics{ display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px; }
+.faq-metrics span{ display: inline-flex; align-items: baseline; gap: 4px; font-size: 12px; color: #5B6875; }
+.faq-metrics b{ font-size: 16px; color: #16232F; font-weight: 800; }
+.faq-metrics em{ font-style: normal; }
+
+.faq-ask-cta{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #D87830; background: #D87830; color: #fff; border-radius: 999px; padding: 12px 22px; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap; box-shadow: 0 10px 24px -12px rgba(216,120,48,.65); transition: background .18s, border-color .18s, color .18s; }
+.faq-ask-cta:hover{ background: #C76A24; border-color: #C76A24; }
+.faq-ask-cta i{ font-style: normal; }
+.faq-ask-cta--ghost{ background: #fff; color: #16232F; border-color: #E3EAF1; box-shadow: none; }
+.faq-ask-cta--ghost:hover{ border-color: #D87830; color: #A34B10; background: #fff; }
+.faq-ask-cta--sm{ padding: 9px 16px; font-size: 12.5px; }
+
+/* —— 40.2 两栏：左目录 + 右侧内容 —— */
+.faq-layout{ display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: start; }
+.faq-side{ position: sticky; top: calc(var(--nav-h, 96px) + 14px); }
+.faq-side-label{ font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #8A94A0; text-transform: uppercase; margin-bottom: 10px; }
+.faq-side-nav{ display: flex; flex-direction: column; gap: 2px; }
+.faq-side-link{ display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 9px 12px; border: 0; background: transparent; border-radius: 9px; font-family: inherit; font-size: 13.5px; line-height: 1.35; color: #3E4B58; text-align: left; cursor: pointer; transition: background .18s, color .18s; }
+.faq-side-link span{ min-width: 0; overflow-wrap: anywhere; }
+.faq-side-link i{ font-style: normal; font-size: 11.5px; color: #8A94A0; font-weight: 600; flex: 0 0 auto; }
+.faq-side-link:hover{ background: #F7F9FB; }
+.faq-side-link.on{ background: #FFF4EC; color: #A34B10; font-weight: 600; }
+.faq-side-link.on i{ color: #A34B10; }
+.faq-side-rule{ border-top: 1px solid #E3EAF1; margin: 14px 0 8px; }
+.faq-side-tip{ font-size: 12.5px; color: #5B6875; line-height: 1.6; margin: 8px 4px 10px; overflow-wrap: anywhere; }
+.faq-side-btn{ width: 100%; border: 1px solid #D87830; background: #D87830; color: #fff; border-radius: 999px; padding: 10px 14px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .18s; }
+.faq-side-btn:hover{ background: #C76A24; }
+
+.faq-mnav{ display: none; }
+
+/* —— 40.3 官方问答（全部展开卡片） —— */
+.faq-group{ scroll-margin-top: 96px; margin-bottom: 38px; }
+.faq-group:last-child{ margin-bottom: 0; }
+.faq-group-head{ display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.faq-group-no{ font-size: 12px; font-weight: 700; color: #D87830; letter-spacing: .06em; flex: 0 0 auto; }
+.faq-group-head h2{ font-size: 19px; letter-spacing: -.01em; color: #16232F; margin: 0; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.faq-group-n{ margin-left: auto; font-size: 12px; color: #8A94A0; flex: 0 0 auto; }
+.faq-list{ display: flex; flex-direction: column; gap: 10px; }
+.faq-item{ background: #fff; border: 1px solid #E3EAF1; border-radius: 12px; padding: 18px 20px 19px; transition: border-color .18s, box-shadow .18s; }
+.faq-item:hover{ border-color: #D5DFE9; box-shadow: 0 10px 24px -18px rgba(16,26,36,.25); }
+.faq-q{ display: flex; align-items: flex-start; gap: 10px; }
+.faq-q-no{ flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 24px; padding: 0 7px; border-radius: 7px; background: #FFF4EC; color: #A34B10; font-size: 11.5px; font-weight: 800; letter-spacing: .03em; margin-top: 1px; }
+.faq-q h3{ font-size: 15.5px; font-weight: 650; line-height: 1.45; letter-spacing: -.005em; color: #16232F; margin: 0; overflow-wrap: anywhere; }
+.faq-a{ margin: 9px 0 0 44px; font-size: 13.8px; line-height: 1.72; color: #45525F; overflow-wrap: anywhere; }
+
+/* —— 40.4 访客问答（M16，qa.js 渲染） —— */
+.faq-visitor{ margin-top: 44px; padding-top: 30px; border-top: 1px solid #E3EAF1; scroll-margin-top: 96px; }
+.faq-visitor-head{ display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.faq-visitor-title-row{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.faq-visitor-title-row h2{ font-size: 22px; letter-spacing: -.01em; color: #16232F; margin: 0; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.faq-visitor-badge{ font-size: 10.5px; font-weight: 700; letter-spacing: .06em; background: #EAF7EF; color: #1E7B45; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.faq-visitor-sub{ font-size: 13px; color: #5B6875; margin: 8px 0 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.faq-visitor-list{ display: flex; flex-direction: column; gap: 10px; }
+.faq-visitor-empty{ border: 1px dashed #E3EAF1; border-radius: 12px; padding: 22px; text-align: center; font-size: 13px; color: #8A94A0; }
+.fv-item{ background: #fff; border: 1px solid #E3EAF1; border-radius: 12px; padding: 16px 18px; }
+.fv-q{ display: flex; gap: 10px; align-items: flex-start; }
+.fv-mark{ flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: #F7F9FB; border: 1px solid #E3EAF1; font-size: 11px; font-weight: 800; color: #5B6875; }
+.fv-qt{ font-size: 14.5px; font-weight: 650; line-height: 1.5; color: #16232F; margin: 0; overflow-wrap: anywhere; }
+.fv-a{ margin: 9px 0 0 36px; font-size: 13.6px; color: #45525F; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fv-meta{ margin: 10px 0 0 36px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 11.5px; color: #8A94A0; }
+.fv-meta .fv-by{ color: #A34B10; font-weight: 600; }
+.fv-cat{ background: #F7F9FB; border: 1px solid #EEF2F6; border-radius: 999px; padding: 1px 8px; color: #5B6875; }
+.faq-visitor-more{ display: flex; justify-content: center; margin-top: 14px; }
+.faq-more-btn{ border: 1px solid #E3EAF1; background: #fff; color: #16232F; font-family: inherit; font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: .18s; }
+.faq-more-btn:hover{ border-color: #D87830; color: #A34B10; }
+.faq-more-btn[hidden]{ display: none !important; }
+.faq-cta{ margin-top: 22px; border: 1px solid #D87830; border-radius: 14px; padding: 22px 24px; background: linear-gradient(120deg, #FFF9F4 0%, #fff 70%); display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.faq-cta-copy{ min-width: 0; flex: 1 1 320px; }
+.faq-cta h3{ font-size: 16.5px; margin: 0 0 4px; color: #16232F; font-weight: 700; overflow-wrap: anywhere; }
+.faq-cta p{ font-size: 12.5px; color: #5B6875; line-height: 1.65; margin: 0; max-width: 560px; overflow-wrap: anywhere; }
+
+/* —— 40.5 提交疑问弹窗（置于 #page-faq 外，fixed 覆盖全屏） —— */
+.qa-modal{ position: fixed; inset: 0; z-index: 9999; background: rgba(16,26,36,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.qa-modal[hidden]{ display: none !important; }
+.qa-modal-box{ position: relative; width: min(560px, 100%); max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff; border-radius: 16px; padding: 28px 26px 22px; box-shadow: 0 30px 80px -20px rgba(16,26,36,.5); }
+.qa-modal-close{ position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border: 0; background: transparent; color: #8A94A0; font-size: 24px; line-height: 1; cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.qa-modal-close:hover{ background: #F4F7FA; color: #16232F; }
+.qa-modal-title{ font-size: 19px; font-weight: 700; color: #16232F; margin: 0 28px 6px 0; line-height: 1.35; overflow-wrap: anywhere; }
+.qa-modal-sub{ font-size: 12.5px; color: #5B6875; line-height: 1.6; margin: 0 0 16px; overflow-wrap: anywhere; }
+.qa-fld{ margin-bottom: 14px; }
+.qa-fld label{ display: block; font-size: 12px; font-weight: 600; color: #5B6875; margin-bottom: 6px; }
+.qa-fld textarea, .qa-select{ width: 100%; font-family: inherit; font-size: 14px; color: #16232F; border: 1px solid #E2E7EC; background: #FAFBFC; border-radius: 8px; padding: 11px 13px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+.qa-fld textarea{ min-height: 110px; resize: vertical; line-height: 1.6; }
+.qa-fld textarea:focus, .qa-select:focus{ border-color: #D87830; background: #fff; box-shadow: 0 0 0 3px rgba(216,120,48,.12); }
+.qa-fld-foot{ display: flex; justify-content: space-between; gap: 10px; margin-top: 5px; font-size: 11px; color: #8A94A0; }
+.qa-fld-foot span:first-child{ overflow-wrap: anywhere; }
+.qa-counter{ flex: 0 0 auto; }
+.qa-hp{ position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.qa-consent{ display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 1.55; color: #45525F; margin: 12px 0 14px; cursor: pointer; }
+.qa-consent input{ margin-top: 3px; accent-color: #D87830; flex: 0 0 auto; }
+.qa-consent a{ color: #A34B10; text-decoration: underline; }
+.qa-form-err{ font-size: 12px; color: #DC2626; margin: 0 0 12px; }
+.qa-form-err[hidden]{ display: none !important; }
+.qa-form-actions{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.qa-form-note{ margin-right: auto; flex: 1 1 200px; font-size: 11px; color: #8A94A0; }
+.qa-btn{ border: 1px solid #E3EAF1; background: #fff; color: #16232F; border-radius: 999px; padding: 10px 18px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: .18s; }
+.qa-btn:hover{ border-color: #D87830; color: #A34B10; }
+.qa-btn--primary{ background: #D87830; border-color: #D87830; color: #fff; }
+.qa-btn--primary:hover{ background: #C76A24; border-color: #C76A24; color: #fff; }
+.qa-btn[disabled]{ opacity: .6; cursor: default; }
+.qa-success{ text-align: center; padding: 8px 0 4px; }
+.qa-success[hidden]{ display: none !important; }
+.qa-success-ico{ width: 46px; height: 46px; margin: 0 auto 12px; border-radius: 50%; background: #EAF7EF; color: #1E7B45; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+.qa-success p{ font-size: 14px; color: #16232F; line-height: 1.6; margin: 0 0 16px; overflow-wrap: anywhere; }
+
+/* —— 40.6 响应式 —— */
+@media (max-width: 920px){
+  .faq-layout{ grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .faq-layout > *{ min-width: 0; }
+  .faq-side{ display: none; }
+  .faq-mnav{ display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 14px; margin: -6px 0 12px; }
+  .faq-mnav button{ flex: 0 0 auto; border: 1px solid #E3EAF1; background: #fff; border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 12.5px; color: #3E4B58; white-space: nowrap; cursor: pointer; }
+  .faq-mnav button.on{ background: #FFF4EC; border-color: #F0D6BF; color: #A34B10; font-weight: 600; }
+  .faq-group{ scroll-margin-top: 84px; }
+  .faq-visitor{ scroll-margin-top: 84px; }
+}
+@media (max-width: 560px){
+  .faq-hero{ gap: 16px; padding-bottom: 18px; margin-bottom: 20px; }
+  .faq-hero h1{ font-size: 25px; }
+  .faq-hero .faq-ask-cta{ width: 100%; }
+  .faq-item{ padding: 16px; }
+  .faq-a{ margin-left: 0; }
+  .faq-group-head h2{ font-size: 17px; }
+  .fv-a, .fv-meta{ margin-left: 0; }
+  .faq-cta{ padding: 18px; }
+  .faq-cta .faq-ask-cta{ width: 100%; }
+  .qa-modal{ padding: 10px; }
+  .qa-modal-box{ padding: 22px 16px 16px; max-height: 92vh; }
+  .qa-form-actions .qa-form-note{ flex-basis: 100%; margin-bottom: 4px; }
+  .qa-form-actions .qa-btn{ flex: 1 1 auto; justify-content: center; text-align: center; }
+  .qa-fld textarea, .qa-select{ font-size: 16px; }
+}

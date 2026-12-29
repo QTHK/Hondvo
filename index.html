@@ -90,7 +90,7 @@
 <link rel="stylesheet" href="assets/css/home-dyn.css?v=7aae5fb8">
 <!-- 2026-12-03 视觉重构层：去卡片化 / 编辑式两栏 / 发丝线网格。
      必须排在最后 —— 它按同等或更高特异性覆盖前三个样式表，不改原文件便于整体回滚。 -->
-<link rel="stylesheet" href="assets/css/refine.css?v=20261229c">
+<link rel="stylesheet" href="assets/css/refine.css?v=da6b9c13">
 <!-- ═══════════ JSON-LD Structured Data (Organization) ═══════════ -->
 
 <script type="application/ld+json">
@@ -1366,173 +1366,218 @@
 
 <div class="page" id="page-faq">
 
-  <!-- 2026-09-29 按批注删除：本页 hero（原「帮助中心 / 常见问题解答 · 资料下载 · 邮件订阅 · 友情链接」）与下方版块标题及导航重复 -->
-  <div class="inner-content">
+  <div class="inner-content faq-page">
 
-    <div class="m7-section" id="faq-qa">
-      <div class="sec-header reveal"><h2 data-lang-key="m7_faq_title">FAQ</h2><div class="line"></div><p data-lang-key="m7_faq_sub">Answers to common questions about products, qualifications and cooperation</p></div>
-      <div class="fq-tools">
-        <button type="button" class="fq-collapse-all" hidden>
-          <span data-lang-key="faq_collapse_all">Collapse All</span>
-        </button>
+    <!-- 页头（2026-12-29 改版：官方问答全部展开 + 访客问答 + 提问入口 一页融合） -->
+    <div class="faq-hero">
+      <div class="faq-hero-copy">
+        <div class="faq-eyebrow" aria-hidden="true">FAQ</div>
+        <h1 data-lang-key="qa_title">Frequently Asked Questions</h1>
+        <p class="faq-hero-sub" data-lang-key="qa_sub">All official answers are shown in full — no clicking to expand. Browse visitor questions or submit your own below.</p>
+        <div class="faq-metrics">
+          <span><b>21</b><em data-lang-key="qa_stat_official">official answers</em></span>
+          <span><b>6</b><em data-lang-key="qa_stat_cats">categories</em></span>
+          <span><b id="faq-visitor-count">0</b><em data-lang-key="qa_stat_visitor">visitor questions</em></span>
+        </div>
       </div>
-      <div class="m7-faq-list" id="m7-faq-list" data-acc-group="1">
-        <div class="fq-group" data-cat="1">
-          <button type="button" class="fq-group-head" aria-expanded="false" aria-controls="fq-group-1">
-            <span class="fq-group-title" data-lang-key="faq_cat_1">Core Capabilities</span>
-            <span class="fq-group-n" aria-hidden="true"></span>
-            <span class="fq-group-chev" aria-hidden="true">&#9660;</span>
-          </button>
-          <div class="fq-group-body" id="fq-group-1">
-            <div class="fq-group-inner">
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q1</span><span class="acc-label" data-lang-key="faq_q1">What is your minimum order quantity?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a1">We have no fixed minimum order quantity. Projects of any volume are welcome — unit pricing is simply adjusted according to order quantity.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q2</span><span class="acc-label" data-lang-key="faq_q2">What is your core competency?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a2">We specialize in high-precision LSR (liquid silicone rubber) and 2K/multi-shot injection molds, flashless cold-runner tooling design, micro-molding inserts, and high-cavitation tooling for medical and high-precision technical applications.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q3</span><span class="acc-label" data-lang-key="faq_q3">What do you do differently than your competition?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a3">We combine 0.5μm micro-precision machining with ISO 13485 medical standards. This delivers 30–40% cost efficiency and tooling lead times 4–6 weeks faster than Western suppliers, backed by strong DFM and engineering co-development support.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q4</span><span class="acc-label" data-lang-key="faq_q4">What are your key capabilities (materials, processes, tonnage range)?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a4">We offer an ESI (Early Supplier Involvement) team active in the new-product development stage, extensive medical-industry experience, and a full understanding of ISO 13485. Our quality management system complies with both QMSR 820 and ISO 13485, and every medical project is supported by a dedicated core team to guarantee each procedure.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q5</span><span class="acc-label" data-lang-key="faq_q5">Is your equipment at capacity? Do you have room for our business?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a5">Yes. We maintain dedicated production capacity and can accommodate new customer programs.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q6</span><span class="acc-label" data-lang-key="faq_q6">What CAD/Moldflow software do you use — can you exchange files with our formats?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a6">We use UG NX, Pro/E (Creo), SolidWorks and Moldflow, and fully support all standard file exchanges including STEP, IGES, X_T and DWG.</p></div></div>
-              </div>
-            </div>
+      <button type="button" class="faq-ask-cta" data-qa-open><span data-lang-key="qa_ask_cta">Submit your question</span><i aria-hidden="true">&#8594;</i></button>
+    </div>
+
+    <div class="faq-layout">
+      <aside class="faq-side">
+        <div class="faq-side-label" data-lang-key="qa_side_official">Official Q&amp;A</div>
+        <nav class="faq-side-nav" id="faq-side-nav" aria-label="FAQ">
+          <button type="button" class="faq-side-link on" data-faq-jump="1"><span data-lang-key="faq_cat_1">Core Capabilities</span><i aria-hidden="true">6</i></button>
+          <button type="button" class="faq-side-link" data-faq-jump="2"><span data-lang-key="faq_cat_2">Quality &amp; Regulatory (Medical)</span><i aria-hidden="true">6</i></button>
+          <button type="button" class="faq-side-link" data-faq-jump="3"><span data-lang-key="faq_cat_3">Sourcing &amp; Compliance</span><i aria-hidden="true">2</i></button>
+          <button type="button" class="faq-side-link" data-faq-jump="4"><span data-lang-key="faq_cat_4">Tooling &amp; Engineering</span><i aria-hidden="true">2</i></button>
+          <button type="button" class="faq-side-link" data-faq-jump="5"><span data-lang-key="faq_cat_5">Production &amp; QC</span><i aria-hidden="true">2</i></button>
+          <button type="button" class="faq-side-link" data-faq-jump="6"><span data-lang-key="faq_cat_6">Business &amp; Relationship</span><i aria-hidden="true">3</i></button>
+        </nav>
+        <div class="faq-side-rule"></div>
+        <button type="button" class="faq-side-link faq-side-link--visitor" data-faq-jump="visitor"><span data-lang-key="qa_side_visitor">Visitor Q&amp;A</span><i aria-hidden="true">&#8594;</i></button>
+        <p class="faq-side-tip" data-lang-key="qa_side_tip">Didn't find your answer? Ask us.</p>
+        <button type="button" class="faq-side-btn" data-qa-open data-lang-key="qa_ask_cta_short">Ask a question</button>
+      </aside>
+
+      <div class="faq-main">
+        <nav class="faq-mnav" id="faq-mnav" aria-label="FAQ">
+          <button type="button" class="on" data-faq-jump="1" data-lang-key="faq_cat_1">Core Capabilities</button>
+          <button type="button" class="" data-faq-jump="2" data-lang-key="faq_cat_2">Quality &amp; Regulatory (Medical)</button>
+          <button type="button" class="" data-faq-jump="3" data-lang-key="faq_cat_3">Sourcing &amp; Compliance</button>
+          <button type="button" class="" data-faq-jump="4" data-lang-key="faq_cat_4">Tooling &amp; Engineering</button>
+          <button type="button" class="" data-faq-jump="5" data-lang-key="faq_cat_5">Production &amp; QC</button>
+          <button type="button" class="" data-faq-jump="6" data-lang-key="faq_cat_6">Business &amp; Relationship</button>
+        </nav>
+
+        <!-- 官方问答：6 组 21 条全部展开，无折叠（2026-12-29 用户指示撤销手风琴） -->
+        <div class="faq-official" id="faq-qa">
+        <section class="faq-group" id="fq-group-1" data-faq-cat="1" aria-labelledby="faq-cat-1">
+          <div class="faq-group-head">
+            <span class="faq-group-no" aria-hidden="true">01</span>
+            <h2 id="faq-cat-1" data-lang-key="faq_cat_1">Core Capabilities</h2>
+            <span class="faq-group-n" aria-hidden="true">6</span>
           </div>
-        </div>
-        <div class="fq-group" data-cat="2">
-          <button type="button" class="fq-group-head" aria-expanded="false" aria-controls="fq-group-2">
-            <span class="fq-group-title" data-lang-key="faq_cat_2">Quality &amp; Regulatory (Medical)</span>
-            <span class="fq-group-n" aria-hidden="true"></span>
-            <span class="fq-group-chev" aria-hidden="true">&#9660;</span>
-          </button>
-          <div class="fq-group-body" id="fq-group-2">
-            <div class="fq-group-inner">
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q7</span><span class="acc-label" data-lang-key="faq_q7">Do you have ISO 13485 certification?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a7">Yes. Our ISO 13485 certification is approved by Bureau Veritas (BV), an internationally accredited body.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q8</span><span class="acc-label" data-lang-key="faq_q8">Do you have experience building tooling/parts for FDA-regulated devices?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a8">Yes. We have proven experience manufacturing tooling and molded parts for FDA-regulated medical devices, and can provide project references on request.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q9</span><span class="acc-label" data-lang-key="faq_q9">How do you manage material traceability and lot control for medical-grade resins?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a9">We operate a complete traceability and batch control system fully aligned with ISO 13485:2016. Every incoming lot arrives with the supplier's Certificate of Analysis (one lot, one certificate) and receives its own batch number under our Batch Number Management System (WI-QA-007). All incoming material passes IQC inspection and release per our Product Identification and Traceability Procedure (HO-2-011), with non-conforming material quarantined under our Nonconforming Control Procedure (HO-2-016). We apply First-In, First-Out (FIFO) storage and release, and each production batch is logged together with raw-material batch, machine, mold, operator and process parameters — one production batch always uses one raw-material batch. This gives 100% traceability in both directions: forward from raw material to finished product to customer, and backward from a finished product or complaint to the raw-material supplier. We run a traceability drill at least once a year, confirming we can retrieve all records of a randomly selected batch within 4 hours. Batch records are kept for one year after product shelf-life expiry, or at least 10 years, whichever is longer.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q10</span><span class="acc-label" data-lang-key="faq_q10">Do you support IQ/OQ/PQ mold qualification and process validation documentation?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a10">Yes. We fully support IQ/OQ/PQ mold qualification and provide complete process validation documentation for medical projects.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q11</span><span class="acc-label" data-lang-key="faq_q11">What is your change-control process if a tool or process needs modification after approval?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a11">We follow a structured six-step ECN process: (1) ECN application and approval, defining change reasons and before/after specifications with customer and Management Representative sign-off; (2) change evaluation and classification (e.g., Minor Change) covering mold feasibility, product-performance impact and affected controlled documents; (3) change verification via a small sample run and Verification Report; (4) document control and version updates; (5) training and pilot production; and (6) ECN closure and archiving of all records for full quality traceability.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q12</span><span class="acc-label" data-lang-key="faq_q12">Do you have cleanroom molding/assembly capability? What class?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a12">Yes. A Class 8 (100,000) cleanroom environment is available for medical molding, assembly and packaging.</p></div></div>
-              </div>
-            </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q1</span><h3 data-lang-key="faq_q1">What is your minimum order quantity?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a1">We have no fixed minimum order quantity. Projects of any volume are welcome — unit pricing is simply adjusted according to order quantity.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q2</span><h3 data-lang-key="faq_q2">What is your core competency?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a2">We specialize in high-precision LSR (liquid silicone rubber) and 2K/multi-shot injection molds, flashless cold-runner tooling design, micro-molding inserts, and high-cavitation tooling for medical and high-precision technical applications.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q3</span><h3 data-lang-key="faq_q3">What do you do differently than your competition?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a3">We combine 0.5μm micro-precision machining with ISO 13485 medical standards. This delivers 30–40% cost efficiency and tooling lead times 4–6 weeks faster than Western suppliers, backed by strong DFM and engineering co-development support.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q4</span><h3 data-lang-key="faq_q4">What are your key capabilities (materials, processes, tonnage range)?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a4">We offer an ESI (Early Supplier Involvement) team active in the new-product development stage, extensive medical-industry experience, and a full understanding of ISO 13485. Our quality management system complies with both QMSR 820 and ISO 13485, and every medical project is supported by a dedicated core team to guarantee each procedure.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q5</span><h3 data-lang-key="faq_q5">Is your equipment at capacity? Do you have room for our business?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a5">Yes. We maintain dedicated production capacity and can accommodate new customer programs.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q6</span><h3 data-lang-key="faq_q6">What CAD/Moldflow software do you use — can you exchange files with our formats?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a6">We use UG NX, Pro/E (Creo), SolidWorks and Moldflow, and fully support all standard file exchanges including STEP, IGES, X_T and DWG.</p>
+            </article>
           </div>
-        </div>
-        <div class="fq-group" data-cat="3">
-          <button type="button" class="fq-group-head" aria-expanded="false" aria-controls="fq-group-3">
-            <span class="fq-group-title" data-lang-key="faq_cat_3">Sourcing &amp; Compliance</span>
-            <span class="fq-group-n" aria-hidden="true"></span>
-            <span class="fq-group-chev" aria-hidden="true">&#9660;</span>
-          </button>
-          <div class="fq-group-body" id="fq-group-3">
-            <div class="fq-group-inner">
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q13</span><span class="acc-label" data-lang-key="faq_q13">How do you protect IP and handle NDAs for proprietary tooling designs?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a13">We use strict Non-Disclosure Agreements (NDAs), encrypted server storage, role-based document access control, and physically restricted toolroom areas for proprietary customer projects.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q14</span><span class="acc-label" data-lang-key="faq_q14">Do you have export experience to the US for regulated products — how do you handle customs/duties?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a14">Yes, we have extensive export experience to the US and EU. We support flexible Incoterms including EXW, FOB, DAP and DDP (door-to-door, fully cleared with duties paid via our logistics partners).</p></div></div>
-              </div>
-            </div>
+        </section>
+        <section class="faq-group" id="fq-group-2" data-faq-cat="2" aria-labelledby="faq-cat-2">
+          <div class="faq-group-head">
+            <span class="faq-group-no" aria-hidden="true">02</span>
+            <h2 id="faq-cat-2" data-lang-key="faq_cat_2">Quality &amp; Regulatory (Medical)</h2>
+            <span class="faq-group-n" aria-hidden="true">6</span>
           </div>
-        </div>
-        <div class="fq-group" data-cat="4">
-          <button type="button" class="fq-group-head" aria-expanded="false" aria-controls="fq-group-4">
-            <span class="fq-group-title" data-lang-key="faq_cat_4">Tooling &amp; Engineering</span>
-            <span class="fq-group-n" aria-hidden="true"></span>
-            <span class="fq-group-chev" aria-hidden="true">&#9660;</span>
-          </button>
-          <div class="fq-group-body" id="fq-group-4">
-            <div class="fq-group-inner">
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q15</span><span class="acc-label" data-lang-key="faq_q15">What steel types/mold classifications do you build for medical-grade tools?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a15">We build to SPI Class 101 and 102 standards using premium hardened steels such as Assab S136 (HRC 48–52), 1.2083, NAK80 and H13, ensuring high corrosion resistance and long tool life of 1,000,000+ shots.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q16</span><span class="acc-label" data-lang-key="faq_q16">Do you provide DFM feedback before cutting steel? What is the turnaround time?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a16">Yes. We complete the DFM report within 2–3 business days (timelines may vary slightly by product structure). Approval depends on the client — urgent feedback is often received within 2 days, also it might take up to a week depending on the client's schedule.</p></div></div>
-              </div>
-            </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q7</span><h3 data-lang-key="faq_q7">Do you have ISO 13485 certification?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a7">Yes. Our ISO 13485 certification is approved by Bureau Veritas (BV), an internationally accredited body.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q8</span><h3 data-lang-key="faq_q8">Do you have experience building tooling/parts for FDA-regulated devices?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a8">Yes. We have proven experience manufacturing tooling and molded parts for FDA-regulated medical devices, and can provide project references on request.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q9</span><h3 data-lang-key="faq_q9">How do you manage material traceability and lot control for medical-grade resins?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a9">We operate a complete traceability and batch control system fully aligned with ISO 13485:2016. Every incoming lot arrives with the supplier's Certificate of Analysis (one lot, one certificate) and receives its own batch number under our Batch Number Management System (WI-QA-007). All incoming material passes IQC inspection and release per our Product Identification and Traceability Procedure (HO-2-011), with non-conforming material quarantined under our Nonconforming Control Procedure (HO-2-016). We apply First-In, First-Out (FIFO) storage and release, and each production batch is logged together with raw-material batch, machine, mold, operator and process parameters — one production batch always uses one raw-material batch. This gives 100% traceability in both directions: forward from raw material to finished product to customer, and backward from a finished product or complaint to the raw-material supplier. We run a traceability drill at least once a year, confirming we can retrieve all records of a randomly selected batch within 4 hours. Batch records are kept for one year after product shelf-life expiry, or at least 10 years, whichever is longer.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q10</span><h3 data-lang-key="faq_q10">Do you support IQ/OQ/PQ mold qualification and process validation documentation?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a10">Yes. We fully support IQ/OQ/PQ mold qualification and provide complete process validation documentation for medical projects.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q11</span><h3 data-lang-key="faq_q11">What is your change-control process if a tool or process needs modification after approval?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a11">We follow a structured six-step ECN process: (1) ECN application and approval, defining change reasons and before/after specifications with customer and Management Representative sign-off; (2) change evaluation and classification (e.g., Minor Change) covering mold feasibility, product-performance impact and affected controlled documents; (3) change verification via a small sample run and Verification Report; (4) document control and version updates; (5) training and pilot production; and (6) ECN closure and archiving of all records for full quality traceability.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q12</span><h3 data-lang-key="faq_q12">Do you have cleanroom molding/assembly capability? What class?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a12">Yes. A Class 8 (100,000) cleanroom environment is available for medical molding, assembly and packaging.</p>
+            </article>
           </div>
-        </div>
-        <div class="fq-group" data-cat="5">
-          <button type="button" class="fq-group-head" aria-expanded="false" aria-controls="fq-group-5">
-            <span class="fq-group-title" data-lang-key="faq_cat_5">Production &amp; QC</span>
-            <span class="fq-group-n" aria-hidden="true"></span>
-            <span class="fq-group-chev" aria-hidden="true">&#9660;</span>
-          </button>
-          <div class="fq-group-body" id="fq-group-5">
-            <div class="fq-group-inner">
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q17</span><span class="acc-label" data-lang-key="faq_q17">What is your first-article/sampling process — do you provide dimensional inspection reports (CMM, etc.)?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a17">Yes. T1 samples are shipped together with full CMM dimensional inspection reports, material certificates and parameter sheets for formal customer approval.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q18</span><span class="acc-label" data-lang-key="faq_q18">What in-process quality controls do you use?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a18">We use real-time monitoring with CMM, optical comparators, automated vision inspection, and SPC tracking for critical-to-quality (CTQ) dimensions during mass production.</p></div></div>
-              </div>
-            </div>
+        </section>
+        <section class="faq-group" id="fq-group-3" data-faq-cat="3" aria-labelledby="faq-cat-3">
+          <div class="faq-group-head">
+            <span class="faq-group-no" aria-hidden="true">03</span>
+            <h2 id="faq-cat-3" data-lang-key="faq_cat_3">Sourcing &amp; Compliance</h2>
+            <span class="faq-group-n" aria-hidden="true">2</span>
           </div>
-        </div>
-        <div class="fq-group" data-cat="6">
-          <button type="button" class="fq-group-head" aria-expanded="false" aria-controls="fq-group-6">
-            <span class="fq-group-title" data-lang-key="faq_cat_6">Business &amp; Relationship</span>
-            <span class="fq-group-n" aria-hidden="true"></span>
-            <span class="fq-group-chev" aria-hidden="true">&#9660;</span>
-          </button>
-          <div class="fq-group-body" id="fq-group-6">
-            <div class="fq-group-inner">
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q19</span><span class="acc-label" data-lang-key="faq_q19">Are you open to a third-party or customer facility audit?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a19">Yes. We welcome both virtual tours and physical facility or quality-system audits by customers or accredited third-party auditing firms.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q20</span><span class="acc-label" data-lang-key="faq_q20">What is your ownership/financial structure?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a20">We are a privately held company with stable financial status, continuous reinvestment in high-end machinery (CNC, EDM, CMM), and zero long-term liability risk.</p></div></div>
-              </div>
-              <div class="acc-item m7-faq-item" data-acc-item="1">
-                <button type="button" class="acc-header" data-acc-head="1"><span class="acc-icon">Q21</span><span class="acc-label" data-lang-key="faq_q21">What after-sales support do you provide — tooling maintenance, spare cavities, repairs?</span><span class="acc-arrow">&#9660;</span></button>
-                <div class="acc-body"><div class="acc-content"><p class="acc-desc" data-lang-key="faq_a21">Yes. We provide full after-sales support including tooling maintenance, spare cavities/wear parts, and mold repair services.</p></div></div>
-              </div>
-      
-            </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q13</span><h3 data-lang-key="faq_q13">How do you protect IP and handle NDAs for proprietary tooling designs?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a13">We use strict Non-Disclosure Agreements (NDAs), encrypted server storage, role-based document access control, and physically restricted toolroom areas for proprietary customer projects.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q14</span><h3 data-lang-key="faq_q14">Do you have export experience to the US for regulated products — how do you handle customs/duties?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a14">Yes, we have extensive export experience to the US and EU. We support flexible Incoterms including EXW, FOB, DAP and DDP (door-to-door, fully cleared with duties paid via our logistics partners).</p>
+            </article>
           </div>
+        </section>
+        <section class="faq-group" id="fq-group-4" data-faq-cat="4" aria-labelledby="faq-cat-4">
+          <div class="faq-group-head">
+            <span class="faq-group-no" aria-hidden="true">04</span>
+            <h2 id="faq-cat-4" data-lang-key="faq_cat_4">Tooling &amp; Engineering</h2>
+            <span class="faq-group-n" aria-hidden="true">2</span>
+          </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q15</span><h3 data-lang-key="faq_q15">What steel types/mold classifications do you build for medical-grade tools?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a15">We build to SPI Class 101 and 102 standards using premium hardened steels such as Assab S136 (HRC 48–52), 1.2083, NAK80 and H13, ensuring high corrosion resistance and long tool life of 1,000,000+ shots.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q16</span><h3 data-lang-key="faq_q16">Do you provide DFM feedback before cutting steel? What is the turnaround time?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a16">Yes. We complete the DFM report within 2–3 business days (timelines may vary slightly by product structure). Approval depends on the client — urgent feedback is often received within 2 days, also it might take up to a week depending on the client's schedule.</p>
+            </article>
+          </div>
+        </section>
+        <section class="faq-group" id="fq-group-5" data-faq-cat="5" aria-labelledby="faq-cat-5">
+          <div class="faq-group-head">
+            <span class="faq-group-no" aria-hidden="true">05</span>
+            <h2 id="faq-cat-5" data-lang-key="faq_cat_5">Production &amp; QC</h2>
+            <span class="faq-group-n" aria-hidden="true">2</span>
+          </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q17</span><h3 data-lang-key="faq_q17">What is your first-article/sampling process — do you provide dimensional inspection reports (CMM, etc.)?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a17">Yes. T1 samples are shipped together with full CMM dimensional inspection reports, material certificates and parameter sheets for formal customer approval.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q18</span><h3 data-lang-key="faq_q18">What in-process quality controls do you use?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a18">We use real-time monitoring with CMM, optical comparators, automated vision inspection, and SPC tracking for critical-to-quality (CTQ) dimensions during mass production.</p>
+            </article>
+          </div>
+        </section>
+        <section class="faq-group" id="fq-group-6" data-faq-cat="6" aria-labelledby="faq-cat-6">
+          <div class="faq-group-head">
+            <span class="faq-group-no" aria-hidden="true">06</span>
+            <h2 id="faq-cat-6" data-lang-key="faq_cat_6">Business &amp; Relationship</h2>
+            <span class="faq-group-n" aria-hidden="true">3</span>
+          </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q19</span><h3 data-lang-key="faq_q19">Are you open to a third-party or customer facility audit?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a19">Yes. We welcome both virtual tours and physical facility or quality-system audits by customers or accredited third-party auditing firms.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q20</span><h3 data-lang-key="faq_q20">What is your ownership/financial structure?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a20">We are a privately held company with stable financial status, continuous reinvestment in high-end machinery (CNC, EDM, CMM), and zero long-term liability risk.</p>
+            </article>
+            <article class="faq-item">
+              <div class="faq-q"><span class="faq-q-no" aria-hidden="true">Q21</span><h3 data-lang-key="faq_q21">What after-sales support do you provide — tooling maintenance, spare cavities, repairs?</h3></div>
+              <p class="faq-a" data-lang-key="faq_a21">Yes. We provide full after-sales support including tooling maintenance, spare cavities/wear parts, and mold repair services.</p>
+            </article>
+          </div>
+        </section>
         </div>
+
+        <!-- 访客问答（M16）：数据来自 assets/data/qa.json（随一键上线生成）；单语原文展示 -->
+        <section class="faq-visitor" id="visitor" aria-labelledby="faq-visitor-title">
+          <div class="faq-visitor-head">
+            <div class="faq-visitor-title-row">
+              <h2 id="faq-visitor-title" data-lang-key="qa_visitor_title">Visitor Q&amp;A</h2>
+              <span class="faq-visitor-badge" data-lang-key="qa_visitor_badge">Public</span>
+            </div>
+            <button type="button" class="faq-ask-cta faq-ask-cta--ghost faq-ask-cta--sm" data-qa-open><span data-lang-key="qa_ask_cta_short">Ask a question</span></button>
+          </div>
+          <p class="faq-visitor-sub" data-lang-key="qa_visitor_sub">Questions submitted by visitors and answered by our team are shown publicly in their original language.</p>
+          <div class="faq-visitor-list" id="faq-visitor-list">
+            <div class="faq-visitor-empty" data-lang-key="qa_visitor_empty">No public visitor questions yet — be the first to ask.</div>
+          </div>
+          <div class="faq-visitor-more"><button type="button" class="faq-more-btn" id="faq-visitor-more" data-lang-key="qa_load_more" hidden>Load more</button></div>
+          <div class="faq-cta">
+            <div class="faq-cta-copy">
+              <h3 data-lang-key="qa_cta_title">Didn't find the answer you need?</h3>
+              <p data-lang-key="qa_cta_desc">Submit your question — our team will publish it once reviewed and answered. Please do not include patient data, ID numbers or other personal information.</p>
+            </div>
+            <button type="button" class="faq-ask-cta" data-qa-open><span data-lang-key="qa_ask_cta">Submit your question</span><i aria-hidden="true">&#8594;</i></button>
+          </div>
+        </section>
       </div>
     </div>
 
-
-
+    <!-- 邮件订阅（保留原结构：main.js 的 m7-sub-form 逻辑依赖这些 id） -->
     <div class="m7-section" id="faq-subscribe">
       <div class="sec-header reveal"><h2 data-lang-key="m7_sub_title">Newsletter</h2><div class="line"></div><p data-lang-key="m7_sub_sub">Subscribe to our latest news and product updates</p></div>
       <form class="m7-sub-form" id="m7-sub-form" novalidate>
@@ -1542,11 +1587,9 @@
       <div class="m7-sub-msg" id="m7-sub-msg" role="status" aria-live="polite"></div>
     </div>
 
-
-
   </div>
 
-    <!-- 页尾 CTA 带（c 组）：SMC 每页底部同款 -->
+  <!-- 页尾 CTA 带（c 组）：SMC 每页底部同款 -->
   <section class="hb-cta reveal" aria-labelledby="cta-title-page-faq">
     <div class="hb-cta-inner">
       <div class="hb-cta-copy">
@@ -1842,13 +1885,15 @@
 
 <div class="page" id="page-privacy">
 
-  <div class="inner-hero"><h1 data-legal-key="privacy.title">Privacy Policy</h1><p class="legal-updated" data-legal-key="privacy.updated">Last updated: August 2026</p></div>
+  <div class="inner-hero"><h1 data-legal-key="privacy.title">Privacy Policy</h1><p class="legal-updated" data-legal-key="privacy.updated">Last updated: December 2026</p></div>
 
   <div class="legal-content">
 
     <section class="legal-sec"><h2 data-legal-key="privacy.s1_t">Introduction</h2><p data-legal-key="privacy.s1_b">This Privacy Policy explains how HONDVO Technology (Dongguan) Co., Ltd. and HONDVO TOOLING LIMITED (Dongguan) Co., Ltd. (collectively “HONDVO” or “we”) collect, use, store and protect the information you provide when using this website. This site is the official corporate website of HONDVO Technology and HONDVO Precision Tooling, focused primarily on business cooperation for medical-device precision injection-molded parts and precision molds.</p></section>
 
     <section class="legal-sec"><h2 data-legal-key="privacy.s2_t">Information We Collect</h2><p data-legal-key="privacy.s2_b">When you submit information through the website forms (inquiry modals or the contact form), we may collect your name, company name, phone number, email address, inquiry type and requirement description. This information is provided voluntarily by you and is used to respond to your business inquiries. We do not collect such personal data unless you submit it voluntarily.</p></section>
+
+    <section class="legal-sec"><h2 data-legal-key="privacy.s11_t">Public Q&amp;A (Visitor Questions)</h2><p data-legal-key="privacy.s11_b">Our FAQ page includes a public Q&amp;A area where any visitor may submit a question without registering. When you submit a question, we collect only: the question text, the category you optionally select, the interface language, and technical anti-abuse data (a salted hash of your IP address and the submission time; the hash is retained for no more than 30 days and is never shown publicly). We do not ask for or display your name, e-mail address or phone number. Submissions are reviewed by our team; a question and the official answer are published only after approval, anonymously and in the language in which they were submitted, and remain publicly visible until we edit or remove them. Unapproved submissions are not published and are deleted according to our internal retention practice. Please do not include personal data, patient information or trade secrets in your question. To request removal of a published question or exercise your privacy rights, contact us using the details in Section 9.</p></section>
 
     <section class="legal-sec"><h2 data-legal-key="privacy.s3_t">How We Use Information</h2><p data-legal-key="privacy.s3_b">We use the information you provide solely to: respond to business inquiries, provide product and mold solution materials, arrange technical follow-up, and contact you when necessary. We do not use your information for marketing unrelated to business cooperation, nor do we sell your personal information.</p></section>
 
@@ -2083,6 +2128,49 @@
 
 
 
+
+<!-- ═══════════ 公开问答：提交疑问弹窗（M16，2026-12-29）═══════════ -->
+<div class="qa-modal" id="qa-modal" role="dialog" aria-modal="true" aria-labelledby="qa-modal-title" hidden>
+  <div class="qa-modal-box">
+    <button type="button" class="qa-modal-close" data-qa-close aria-label="Close" data-aria-key="qa_close">&times;</button>
+    <h2 class="qa-modal-title" id="qa-modal-title" data-lang-key="qa_modal_title">Submit your question</h2>
+    <p class="qa-modal-sub" data-lang-key="qa_modal_sub">Questions are published only after review and an official answer. Please do not include personal data, patient information or trade secrets.</p>
+    <form id="qa-form" class="qa-form" novalidate>
+      <div class="qa-fld">
+        <label for="qa-question" data-lang-key="qa_field_question">Your question</label>
+        <textarea id="qa-question" name="question" rows="5" maxlength="800" placeholder="Describe your question clearly (10–800 characters)" data-ph-key="qa_placeholder_question" required></textarea>
+        <div class="qa-fld-foot"><span data-lang-key="qa_hint_question">Example: Can you make 16+ cavity molds for medical consumables?</span><span class="qa-counter"><b id="qa-count">0</b>/800</span></div>
+      </div>
+      <div class="qa-fld">
+        <label for="qa-category" data-lang-key="qa_field_category">Category</label>
+        <select id="qa-category" name="category" class="qa-select">
+          <option value="" data-lang-key="qa_cat_optional">Select (optional)</option>
+          <option value="cat1" data-lang-key="faq_cat_1">Core Capabilities</option>
+          <option value="cat2" data-lang-key="faq_cat_2">Quality &amp; Regulatory (Medical)</option>
+          <option value="cat3" data-lang-key="faq_cat_3">Sourcing &amp; Compliance</option>
+          <option value="cat4" data-lang-key="faq_cat_4">Tooling &amp; Engineering</option>
+          <option value="cat5" data-lang-key="faq_cat_5">Production &amp; QC</option>
+          <option value="cat6" data-lang-key="faq_cat_6">Business &amp; Relationship</option>
+          <option value="other" data-lang-key="qa_cat_other">Other</option>
+        </select>
+      </div>
+      <div class="qa-hp" aria-hidden="true"><label>Website<input type="text" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+      <label class="qa-consent"><input type="checkbox" id="qa-consent" required><span><span data-lang-key="qa_consent">I understand that my question and the official answer may be published anonymously on this website. See our </span> <a href="#page-privacy" data-lang-key="qa_privacy_link" data-qa-close>Privacy Policy</a></span></label>
+      <div class="qa-form-err" id="qa-form-err" role="alert" hidden></div>
+      <div class="qa-form-actions">
+        <span class="qa-form-note" data-lang-key="qa_req_note">Published only after review and an official answer</span>
+        <button type="button" class="qa-btn qa-btn--ghost" data-qa-close data-lang-key="qa_cancel">Cancel</button>
+        <button type="submit" class="qa-btn qa-btn--primary" data-lang-key="qa_submit">Submit (published after review)</button>
+      </div>
+    </form>
+    <div class="qa-success" id="qa-success" hidden>
+      <div class="qa-success-ico" aria-hidden="true">&#10003;</div>
+      <p data-lang-key="qa_success">Received. Your question will appear after review and an answer.</p>
+      <button type="button" class="qa-btn qa-btn--primary" data-qa-close data-lang-key="qa_close">Close</button>
+    </div>
+  </div>
+</div>
+
 <!-- ════════ HONDVO 真实数据采集 + Cookie 同意（数据由后台 admin-system 接收） ════════ -->
 
 
@@ -2110,8 +2198,9 @@
 <script src="assets/js/i18n-pack.js?v=f0e1bce7" defer></script>
 <script src="assets/js/inquiry-meta.js?v=029e1c7d" defer></script>
 <script src="assets/js/render.js?v=bec65f2f" defer></script>
-<script src="assets/js/main.js?v=b38d1939" defer></script>
+<script src="assets/js/main.js?v=428b8c14" defer></script>
 <script src="assets/js/home-dyn.js?v=9ba62ff3" defer></script>
+<script src="assets/js/qa.js?v=f116a7a5" defer></script>
 <!-- 地图模块按需加载（2026-11-05）：
      map.js 130KB + map-partner.js 18KB 原本在每个页面首屏都下载，但只在「关于我们」页用。
      改为进入 #page-about（点击链接或首次直接落地该 hash）时才加载，首屏省约 48KB gzip。

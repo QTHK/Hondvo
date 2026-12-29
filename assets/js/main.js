@@ -974,74 +974,9 @@ document.addEventListener('click', function (e) {
 
 
 
-/* ═══════════ FAQ 分组折叠（2026-09-29 方案 P3）═══════════
-   6 个分组头点击切换整组，**手风琴式互斥**：打开一组会关掉其余组（2026-09-29 Alex 要求）。
-   折叠用 .open 类 + grid-template-rows 过渡（不用 display:none —— 幽灵序号走 CSS
-   计数器，display:none 的元素不参与计数，会把 01–21 编号搞乱）。
-   组内题数在这里统计后写入徽标，不在 HTML 里写死数字，内容增删会自动跟着变。
-   组内问答仍由上面那个全文档唯一的 [data-acc-head] 委托处理，互斥范围不变（本就单开）。 */
-(function () {
-  var groups = document.querySelectorAll('.fq-group');
-  if (!groups.length) return;
-
-  var collapseAllBtn = document.querySelector('.fq-collapse-all');
-
-  Array.prototype.forEach.call(groups, function (g) {
-    var badge = g.querySelector('.fq-group-n');
-    if (badge) badge.textContent = g.querySelectorAll('.acc-item').length;
-  });
-
-  function setGroup(g, on) {
-    g.classList.toggle('open', on);
-    var h = g.querySelector('.fq-group-head');
-    if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
-  }
-
-  /* 「全部收起」按钮只在有组展开时出现；全收起后自己隐藏，不留空占位 */
-  function syncTools() {
-    if (!collapseAllBtn) return;
-    collapseAllBtn.hidden = !document.querySelector('.fq-group.open');
-  }
-
-  /* 互斥展开：先关掉其余组，再开目标组 */
-  function openExclusive(target) {
-    Array.prototype.forEach.call(groups, function (g) {
-      if (g !== target) setGroup(g, false);
-    });
-    setGroup(target, true);
-    syncTools();
-  }
-
-  document.addEventListener('click', function (e) {
-    var head = e.target && e.target.closest && e.target.closest('.fq-group-head');
-    if (!head) return;
-    var g = head.closest('.fq-group');
-    if (!g) return;
-    if (g.classList.contains('open')) { setGroup(g, false); syncTools(); } // 点已展开的 → 收起，全收起也允许
-    else { openExclusive(g); }
-  });
-
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      Array.prototype.forEach.call(groups, function (g) { setGroup(g, false); });
-      syncTools();
-    });
-  }
-
-  /* 供站内搜索跳转时程序化展开（同样走互斥）。用 .fq-instant 跳过过渡并强制一次布局，
-     这样调用方紧接着读 offsetTop 拿到的是展开后的最终位置，滚动不会偏。 */
-  window.HONDVO_openFaqGroup = function (el) {
-    var g = el && el.closest && el.closest('.fq-group');
-    if (!g || g.classList.contains('open')) return false;
-    g.classList.add('fq-instant');
-    openExclusive(g);
-    void g.offsetHeight;
-    requestAnimationFrame(function () { g.classList.remove('fq-instant'); });
-    return true;
-  };
-
-  syncTools();
-})();
+/* 2026-12-29 FAQ 改版：官方问答全部展开，取消 6 组手风琴互斥与「全部收起」。
+   原分组折叠 IIFE 与 window.HONDVO_openFaqGroup 已移除；站内搜索的
+   #fq-group-1..6 锚点仍有效（现在直接指向展开的 section，无需程序化展开）。 */
 
 /* ═══════════ 减少动效判定（P1-22）═══════════
    供轮播、指针跟随等「自动/持续动效」统一使用。
