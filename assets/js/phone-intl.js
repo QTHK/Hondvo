@@ -439,10 +439,13 @@
 
     if (LPN()) buildAllCountrySelects();
 
-    /* 站内其它原生 <select> 同样换皮（当前仅联系表单「需求类型」#ct-type；
-       询价弹窗里只有区号，已由 buildAllCountrySelects 处理） */
+    /* 站内其它原生 <select> 同样换皮：联系表单「需求类型」#ct-type、
+       FAQ 页提问弹窗「所属分类」#qa-category（2026-12-29 加入）；
+       询价弹窗里只有区号，已由 buildAllCountrySelects 处理 */
     var typeSel = document.getElementById('ct-type');
     if (typeSel) decorateSelect(typeSel);
+    var qaCat = document.getElementById('qa-category');
+    if (qaCat) decorateSelect(qaCat);
 
     // 触发点：路由命中联系页 / 聚焦电话框 / 点开产品询盘
     function pageHit() { return (location.hash || '').indexOf('page-contact') !== -1; }

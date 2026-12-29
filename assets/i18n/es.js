@@ -742,7 +742,7 @@ window.__I18N_PACK={lang:"es",dict:{
   "about_intro_lead":"Especializados en el desarrollo de moldes para consumibles médicos y dispositivos médicos",
   "about_intro_body":"HONDVO TECHNOLOGY CO., LTD. se centra en la fabricación de moldes para consumibles médicos: moldeo de precisión LSR (silicona líquida)/sobremoldeo, inyección y montaje en sala limpia clase 100.000/10.000, con soluciones de fabricación de alta limpieza y precisión para dispositivos médicos y laboratorios. Apoyada en su empresa hermana HONDVO TOOLING LIMITED, cuenta con más de 130 equipos de mecanizado e instrumentos de medición de precisión, un equipo de más de 40 ingenieros de diseño, estructura, desarrollo y proceso, y una línea de producción en sala limpia clase 100.000, capaz de cumplir los estrictos requisitos de limpieza y consistencia de los consumibles médicos. HONDVO TECHNOLOGY CO., LTD. está certificada según ISO 13485 y avanza de forma constante en calidad, seguridad y desarrollo sostenible.",
   "qa_title":"Preguntas frecuentes",
-  "qa_sub":"Todas las respuestas oficiales se muestran completas, sin necesidad de desplegar. Consulte las preguntas de visitantes o envíe la suya abajo.",
+  "qa_sub":"Preguntas frecuentes sobre moldes de precisión y moldeo médico, respondidas por nuestro equipo. ¿No encuentra la suya? Consulte las preguntas de visitantes o pregúntenos directamente.",
   "qa_stat_official":"respuestas oficiales",
   "qa_stat_cats":"categorías",
   "qa_stat_visitor":"preguntas de visitantes",

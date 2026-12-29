@@ -742,7 +742,7 @@ window.__I18N_PACK={lang:"de",dict:{
   "about_intro_lead":"Fokus auf die Entwicklung von Formen für medizinische Verbrauchsgüter und Medizinprodukte",
   "about_intro_body":"HONDVO TECHNOLOGY CO., LTD. konzentriert sich auf den Formenbau für medizinische Verbrauchsgüter: LSR (Flüssigsilikon)/Umspritzung, Spritzguss und Montage im Reinraum Klasse 100.000/10.000 sowie hochreine, hochpräzise Fertigungslösungen für Medizinprodukte und Labore. Gestützt auf das Schwesterunternehmen HONDVO TOOLING LIMITED verfügt das Unternehmen über mehr als 130 Präzisionsbearbeitungs- und Messgeräte, ein Team von über 40 Konstruktions-, Entwicklungs- und Prozessingenieuren sowie eine Reinraumproduktionslinie der Klasse 100.000. Damit lassen sich die strengen Anforderungen medizinischer Verbrauchsgüter an Reinheit und Konsistenz erfüllen. HONDVO TECHNOLOGY CO., LTD. ist nach ISO 13485 zertifiziert und geht den Weg zu Produkt- und Servicequalität, Sicherheit und grüner Entwicklung konsequent weiter.",
   "qa_title":"Häufig gestellte Fragen",
-  "qa_sub":"Alle offiziellen Antworten werden vollständig angezeigt – kein Aufklappen nötig. Lesen Sie Besucherfragen oder stellen Sie unten Ihre eigene Frage.",
+  "qa_sub":"Häufige Fragen zu Präzisionsformen und medizinischem Spritzgießen – hier von unserem Team beantwortet. Ihre Frage ist nicht dabei? Lesen Sie die Besucherfragen oder fragen Sie uns direkt.",
   "qa_stat_official":"offizielle Antworten",
   "qa_stat_cats":"Kategorien",
   "qa_stat_visitor":"Besucherfragen",

@@ -742,7 +742,7 @@ window.__I18N_PACK={lang:"fr",dict:{
   "about_intro_lead":"Spécialisés dans le développement de moules pour consommables médicaux et dispositifs médicaux",
   "about_intro_body":"HONDVO TECHNOLOGY CO., LTD. se concentre sur la fabrication de moules pour consommables médicaux : moulage de précision LSR (silicone liquide)/surmoulage, injection et assemblage en salle blanche classe 100 000/10 000, avec des solutions de fabrication très propres et très précises pour les dispositifs médicaux et les laboratoires. Appuyée sur sa société sœur HONDVO TOOLING LIMITED, elle dispose de plus de 130 équipements d’usinage et instruments de mesure de précision, d’une équipe de plus de 40 ingénieurs en conception, structure, développement et procédés, ainsi que d’une ligne de production en salle blanche classe 100 000, capable de répondre aux exigences strictes de propreté et de régularité des consommables médicaux. HONDVO TECHNOLOGY CO., LTD. est certifiée ISO 13485 et poursuit sa progression en matière de qualité, de sécurité et de développement durable.",
   "qa_title":"Questions fréquentes",
-  "qa_sub":"Toutes les réponses officielles sont affichées intégralement, sans clic pour déplier. Consultez les questions des visiteurs ou posez la vôtre ci-dessous.",
+  "qa_sub":"Questions fréquentes sur les moules de précision et le moulage médical — réponses de notre équipe. Vous ne trouvez pas la vôtre ? Consultez les questions des visiteurs ou posez-la directement.",
   "qa_stat_official":"réponses officielles",
   "qa_stat_cats":"catégories",
   "qa_stat_visitor":"questions de visiteurs",

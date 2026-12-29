@@ -1505,7 +1505,7 @@ const I18N = {
 
   /* ── 2026-12-29 M16 公开问答（FAQ 改版 + 访客问答 + 提问弹窗）── */
   "qa_title": {"en":"Frequently Asked Questions"},
-  "qa_sub": {"en":"All official answers are shown in full — no clicking to expand. Browse visitor questions or submit your own below."},
+  "qa_sub": {"en":"Common questions about precision molds and medical injection molding — answered by our team. Can't find yours? Browse visitor Q&A or ask us directly."},
   "qa_stat_official": {"en":"official answers"},
   "qa_stat_cats": {"en":"categories"},
   "qa_stat_visitor": {"en":"visitor questions"},
