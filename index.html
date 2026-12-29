@@ -90,7 +90,7 @@
 <link rel="stylesheet" href="assets/css/home-dyn.css?v=7aae5fb8">
 <!-- 2026-12-03 视觉重构层：去卡片化 / 编辑式两栏 / 发丝线网格。
      必须排在最后 —— 它按同等或更高特异性覆盖前三个样式表，不改原文件便于整体回滚。 -->
-<link rel="stylesheet" href="assets/css/refine.css?v=5ef4dab6">
+<link rel="stylesheet" href="assets/css/refine.css?v=31a23baf">
 <!-- ═══════════ JSON-LD Structured Data (Organization) ═══════════ -->
 
 <script type="application/ld+json">
@@ -1366,6 +1366,9 @@
 
 <div class="page" id="page-faq">
 
+  <!-- 滚动时保持白卡顶部圆角（sticky 封顶：上半灰缝、下半白卡圆角）；见 refine.css §40.0 -->
+  <div class="faq-cap" aria-hidden="true"></div>
+
   <div class="inner-content faq-page">
 
     <!-- 页头（2026-12-29 改版：官方问答全部展开 + 访客问答 + 提问入口 一页融合） -->
@@ -1556,7 +1559,6 @@
             </div>
             <button type="button" class="faq-ask-cta faq-ask-cta--ghost faq-ask-cta--sm" data-qa-open><span data-lang-key="qa_ask_cta_short">Ask a question</span></button>
           </div>
-          <p class="faq-visitor-sub" data-lang-key="qa_visitor_sub">Questions submitted by visitors and answered by our team are shown publicly in their original language.</p>
           <div class="faq-visitor-list" id="faq-visitor-list">
             <div class="faq-visitor-empty" data-lang-key="qa_visitor_empty">No public visitor questions yet — be the first to ask.</div>
           </div>
@@ -2195,7 +2197,7 @@
 <script src="assets/js/render.js?v=bec65f2f" defer></script>
 <script src="assets/js/main.js?v=428b8c14" defer></script>
 <script src="assets/js/home-dyn.js?v=9ba62ff3" defer></script>
-<script src="assets/js/qa.js?v=f116a7a5" defer></script>
+<script src="assets/js/qa.js?v=b2458584" defer></script>
 <!-- 地图模块按需加载（2026-11-05）：
      map.js 130KB + map-partner.js 18KB 原本在每个页面首屏都下载，但只在「关于我们」页用。
      改为进入 #page-about（点击链接或首次直接落地该 hash）时才加载，首屏省约 48KB gzip。

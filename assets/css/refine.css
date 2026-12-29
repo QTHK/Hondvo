@@ -4380,6 +4380,34 @@ body{ background: #F3F3F3 !important; }
 
 #page-faq .faq-page{ max-width: 1180px; margin: 0 auto; }
 
+/* —— 40.0 滚动时保持白卡顶部圆角（2026-12-29 R6）——
+   原白卡 .inner-content 的圆角随卡片一起滚出屏幕，下滑后顶边贴导航呈直角。
+   用一个 sticky「封顶」条永远停在导航下方：上半段是卡片上方灰缝，下半段是白卡圆角顶端；
+   负 margin 不占流，pointer-events:none 不挡点击。 */
+#page-faq{
+  --faq-cap-gap: clamp(14px, 1.8vw, 26px);
+  --faq-cap-lip: 24px;
+  --faq-cap: calc(var(--faq-cap-gap) + var(--faq-cap-lip));
+}
+#page-faq .faq-cap{
+  position: sticky; top: 0; z-index: 30;
+  height: var(--faq-cap); margin-bottom: calc(0px - var(--faq-cap));
+  pointer-events: none;
+  background: linear-gradient(to bottom, #F3F3F3 0 var(--faq-cap-gap), transparent var(--faq-cap-gap));
+}
+#page-faq .faq-cap::after{
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  /* 与白卡 .inner-content 完全同宽同位置（max-width 1180 居中；<1180 铺满），
+     否则封顶白条会横贯整个视口、两边灰缝被盖掉（用户 2026-12-29 截图红框） */
+  max-width: 1180px; margin: 0 auto;
+  height: var(--faq-cap-lip); background: #FFFFFF;
+  border-radius: 24px 24px 0 0;
+}
+@media (max-width: 900px){
+  #page-faq{ --faq-cap-lip: 16px; }
+  #page-faq .faq-cap::after{ border-radius: 16px 16px 0 0; }
+}
+
 /* —— 40.1 页头 —— */
 .faq-hero{ display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid #E3EAF1; margin-bottom: 28px; }
 .faq-eyebrow{ font-size: 11.5px; font-weight: 700; letter-spacing: .18em; color: #A34B10; }
@@ -4399,7 +4427,7 @@ body{ background: #F3F3F3 !important; }
 
 /* —— 40.2 两栏：左目录 + 右侧内容 —— */
 .faq-layout{ display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; align-items: start; }
-.faq-side{ position: sticky; top: 14px; }
+.faq-side{ position: sticky; top: calc(var(--faq-cap, 50px) + 14px); }
 /* 2026-12-29：原写 top: calc(var(--nav-h) + 14px)。实测 SPA 的 .page 自身就是滚动容器
    且带 padding-top: var(--nav-h)（桌面 142px），sticky 的 top 会在该内边距之后再叠加一次
    ⇒ 侧栏实际落在 156+142=298px，比导航底边(142)多悬空 156px。top 只留间距本身（14px）
@@ -4420,7 +4448,7 @@ body{ background: #F3F3F3 !important; }
 .faq-mnav{ display: none; }
 
 /* —— 40.3 官方问答（全部展开卡片） —— */
-.faq-group{ scroll-margin-top: 96px; margin-bottom: 38px; }
+.faq-group{ scroll-margin-top: calc(var(--nav-h, 142px) + var(--faq-cap, 50px) + 16px); margin-bottom: 38px; }
 .faq-group:last-child{ margin-bottom: 0; }
 .faq-group-head{ display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
 .faq-group-no{ font-size: 12px; font-weight: 700; color: #D87830; letter-spacing: .06em; flex: 0 0 auto; }
@@ -4435,8 +4463,8 @@ body{ background: #F3F3F3 !important; }
 .faq-a{ margin: 9px 0 0 44px; font-size: 13.8px; line-height: 1.72; color: #45525F; overflow-wrap: anywhere; }
 
 /* —— 40.4 访客问答（M16，qa.js 渲染） —— */
-.faq-visitor{ margin-top: 44px; padding-top: 30px; border-top: 1px solid #E3EAF1; scroll-margin-top: 96px; }
-.faq-visitor-head{ display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.faq-visitor{ margin-top: 44px; padding-top: 30px; border-top: 1px solid #E3EAF1; scroll-margin-top: calc(var(--nav-h, 142px) + var(--faq-cap, 50px) + 16px); }
+.faq-visitor-head{ display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
 .faq-visitor-title-row{ display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .faq-visitor-title-row h2{ font-size: 22px; letter-spacing: -.01em; color: #16232F; margin: 0; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
 .faq-visitor-badge{ font-size: 10.5px; font-weight: 700; letter-spacing: .06em; background: #EAF7EF; color: #1E7B45; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
@@ -4536,4 +4564,13 @@ body{ background: #F3F3F3 !important; }
   .qa-form-actions .qa-btn{ flex: 1 1 auto; justify-content: center; text-align: center; }
   .qa-fld textarea, .qa-select{ font-size: 16px; }
   .qa-fld .cc-pick-btn{ font-size: 16px; }
+}
+
+/* ══ 41. 联系页入口卡：桌面（≥769，三列白卡）内容水平居中于卡内（2026-12-29 R7）════
+   依据用户截图：三张白卡里图标/标题/按钮原贴左，右侧大片空白；≤768 已是手机列表行样式，不受本段影响。 */
+@media (min-width: 769px){
+  #page-contact .purchase-card{ text-align: center !important; }
+  #page-contact .purchase-card .pc-icon{ margin: 0 auto 16px !important; }
+  #page-contact .purchase-card h3{ text-align: center !important; }
+  #page-contact .purchase-card .pc-btn{ margin-left: auto; margin-right: auto; }
 }

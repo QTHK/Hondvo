@@ -92,12 +92,22 @@
     }
   }
 
+  /* 钉在顶部的偏移：固定导航高度 + 圆角封顶条高度 + 间距（不再写死 84——
+     之前写死 84 < 导航 142，跳转后分组标题被导航挡住，用户点左导航看不到对应标题） */
+  function jumpOffset() {
+    var nav = document.querySelector('.hnav');
+    var cap = document.querySelector('#page-faq .faq-cap');
+    var nh = nav ? nav.getBoundingClientRect().height : 0;
+    var ch = cap ? cap.getBoundingClientRect().height : 0;
+    return nh + ch + 16;
+  }
+
   function scrollToId(id) {
     var target = id === 'visitor' ? document.getElementById('visitor') : document.getElementById('fq-group-' + id);
     if (!target) return;
     var page = document.getElementById('page-faq');
     if (page && page.scrollTo) {
-      var top = target.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop - 84;
+      var top = target.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop - jumpOffset();
       try { page.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
       catch (e) { page.scrollTop = Math.max(0, top); }
     } else {
@@ -123,13 +133,15 @@
       raf = 0;
       var y = page.scrollTop;
       var cur = '1';
+      /* 与跳转落点一致：标题到达封顶下 16px 时切换高亮（+1 防浮点误差，否则跳完仍高亮上一项） */
+      var th = jumpOffset() + 1;
       var secs = page.querySelectorAll('.faq-group');
       for (var i = 0; i < secs.length; i++) {
         var off = secs[i].offsetTop;
-        if (off - 130 <= y) cur = secs[i].getAttribute('data-faq-cat') || cur;
+        if (off - th <= y) cur = secs[i].getAttribute('data-faq-cat') || cur;
       }
       var vis = document.getElementById('visitor');
-      if (vis && vis.offsetTop - 130 <= y) cur = 'visitor';
+      if (vis && vis.offsetTop - th <= y) cur = 'visitor';
       setActive(cur);
     }
     page.addEventListener('scroll', function () {
