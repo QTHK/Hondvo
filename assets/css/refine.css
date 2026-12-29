@@ -4332,3 +4332,43 @@ body{ background: #F3F3F3 !important; }
   #page-contact .purchase-card:hover .pc-btn{ color: var(--brand, #D87830) !important; }
   #page-contact .purchase-card:hover .pc-btn::after{ transform: translateX(3px); }
 }
+
+/* ══ 39. 手机端细节修复（2026-12-29 第三轮）═════════════════════════════════ */
+
+/* 39.1 关于页 hero 贴边：3190 行 `padding-left/right:0 !important` 是为桌面 1180 列居中，
+   但 ≤1180 时 .about-hero-grid 铺满屏宽且无内边距 ⇒ H1/副标题/认证标签左缘=0（390/440/768/1180 实测），
+   下方 .inner-content 却有 20px 内边距。≤1324 改为与 .inner-content 同款左右内边距并取消 max-width，
+   与正文左缘对齐；≥1325 仍由 1180 列居中（桌面对齐不变）。 */
+@media (max-width: 768px){
+  #page-about .about-hero-grid{
+    max-width: none !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 1324px){
+  #page-about .about-hero-grid{
+    max-width: none !important;
+    /* 与 .inner-content 左缘同公式：1312px 以上容器两侧各让 6px（1324 时正文左缘 72.2） */
+    padding-left: calc(5vw + max(0px, (100vw - 1312px) / 2)) !important;
+    padding-right: calc(5vw + max(0px, (100vw - 1312px) / 2)) !important;
+  }
+}
+
+/* 39.2 移动抽屉顶部品牌头：替换原 --nav-h 留白（~102px 空白带），放 logo + HONDVO（同站头渐变字） */
+.hnav-drawer .sheet{ padding: 16px 22px 22px; }
+.hnav-drawer-brand{
+  display: flex; align-items: center; gap: 10px;
+  padding: 4px 6px 14px; margin-bottom: 6px;
+  border-bottom: 1px solid var(--border, #E3E8EF);
+}
+.hnav-drawer-brand img{ width: 30px; height: 27px; display: block; object-fit: contain; }
+.hnav-drawer-brand span{
+  font-size: 19px; font-weight: 800; letter-spacing: .04em; line-height: 1;
+  background: linear-gradient(100deg, #2C4463 0%, #5B7599 38%, #E89050 78%, #D87830 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  .hnav-drawer-brand span{ -webkit-text-fill-color: initial; color: #A34B10; }
+}

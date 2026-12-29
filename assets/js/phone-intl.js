@@ -60,6 +60,7 @@
     var g = LPN();
     if (!sel) return;
     if (!g || typeof g.getCountries !== 'function') return;   // 库未就绪 → 保留空，校验降级
+    decorateSelect(sel);                                       // 2026-12-29：外观改为自定义紧凑下拉（原生 select 保留）
 
     var lang = curLang();
     var prev = sel.value;                 // 语言切换时保留用户已选国家
@@ -101,6 +102,190 @@
     // 恢复用户先前选择；无效则回落默认（美国，与主市场一致）
     if (prev && all.indexOf(prev) >= 0) sel.value = prev;
     else if (all.indexOf('US') >= 0) sel.value = 'US';
+    syncPickerLabel(sel);
+  }
+
+  /* ── 自定义紧凑下拉（2026-12-29）────────────────────────────────────
+     背景：原生 <select> 有 245 个选项，桌面 Chrome / DevTools 手机模拟里原生弹层由系统绘制：
+     宽度按最长选项（福克兰群岛（马尔维纳斯群岛）+500）撑开、高度近半屏且不被模拟视口裁剪，
+     看起来像一块巨大的浮屏。这里**保留原生 select**（value / 校验 / 表单提交 / 语言重建逻辑全不动），
+     仅把它视觉隐藏，前面放一个按钮 + 贴控件宽度的 fixed 浮层（限高可滚、超出自动上翻、自动夹在视口内）。 */
+  var pickerPanel = null;   // 单例浮层（append 到 body，避免被 .modal-box 的 overflow 裁剪）
+  var pickerOwner = null;   // 当前打开的 select
+  var pickerBound = false;
+  var pickerOpenedAt = 0;   // 打开时刻：click 触发的滚动/回弹事件在 250ms 内不关闭（防抖）
+
+  function ensurePickerPanel() {
+    if (pickerPanel) return pickerPanel;
+    pickerPanel = document.createElement('div');
+    pickerPanel.id = 'cc-pick-panel';
+    pickerPanel.className = 'cc-pick-panel';
+    pickerPanel.setAttribute('role', 'listbox');
+    pickerPanel.hidden = true;
+    document.body.appendChild(pickerPanel);
+    return pickerPanel;
+  }
+
+  function syncPickerLabel(sel) {
+    if (!sel || !sel.parentNode || !sel.parentNode.classList || !sel.parentNode.classList.contains('cc-pick')) return;
+    var wrap = sel.parentNode;
+    var nameEl = wrap.querySelector('.cc-pick-name');
+    var codeEl = wrap.querySelector('.cc-pick-code');
+    if (!nameEl || !codeEl) return;
+    var o = sel.options[sel.selectedIndex];
+    var t = o ? o.textContent : '';
+    /* 拆成「国家名 + 区号」两段：窄屏只对国名做省略号截断，区号（如 +1）永远完整可见 */
+    var k = t.lastIndexOf(' +');
+    nameEl.textContent = k > 0 ? t.slice(0, k) : t;
+    codeEl.textContent = k > 0 ? t.slice(k + 1) : '';
+    var btn = wrap.querySelector('.cc-pick-btn');
+    if (btn) btn.title = t;
+  }
+
+  function closePicker(focusBack) {
+    if (!pickerPanel || pickerPanel.hidden) { pickerOwner = null; return; }
+    pickerPanel.hidden = true;
+    pickerPanel.textContent = '';
+    var owner = pickerOwner;
+    pickerOwner = null;
+    if (owner && owner.parentNode) {
+      var b = owner.parentNode.querySelector('.cc-pick-btn');
+      if (b) {
+        b.setAttribute('aria-expanded', 'false');
+        b.classList.remove('is-open');
+        if (focusBack) { try { b.focus({ preventScroll: true }); } catch (e) {} }
+      }
+    }
+  }
+
+  function positionPicker(btn) {
+    var r = btn.getBoundingClientRect();
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = Math.min(Math.max(r.width, Math.min(260, vw - 16)), vw - 16);
+    var left = Math.min(Math.max(8, r.left), vw - w - 8);
+    var below = vh - r.bottom - 12, above = r.top - 12;
+    var up = below < 200 && above > below;
+    var maxH = Math.min(340, Math.max(150, up ? above : below));
+    pickerPanel.style.width = w + 'px';
+    pickerPanel.style.left = Math.max(8, left) + 'px';
+    pickerPanel.style.maxHeight = maxH + 'px';
+    if (up) { pickerPanel.style.top = 'auto'; pickerPanel.style.bottom = (vh - r.top + 6) + 'px'; }
+    else { pickerPanel.style.bottom = 'auto'; pickerPanel.style.top = (r.bottom + 6) + 'px'; }
+  }
+
+  function openPicker(sel) {
+    if (!sel.parentNode || !sel.parentNode.classList.contains('cc-pick')) return;
+    var btn = sel.parentNode.querySelector('.cc-pick-btn');
+    if (!btn) return;
+    if (pickerOwner === sel && pickerPanel && !pickerPanel.hidden) { closePicker(); return; }
+    closePicker();
+    var panel = ensurePickerPanel();
+    panel.textContent = '';
+    var opts = sel.options, idx = sel.selectedIndex, chosen = null;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < opts.length; i++) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cc-pick-opt';
+      b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      b.setAttribute('data-value', opts[i].value);
+      b.textContent = opts[i].textContent;
+      if (i === idx) chosen = b;
+      frag.appendChild(b);
+    }
+    panel.appendChild(frag);
+    pickerOwner = sel;
+    btn.setAttribute('aria-expanded', 'true');
+    btn.classList.add('is-open');
+    pickerOpenedAt = Date.now();
+    panel.hidden = false;
+    positionPicker(btn);
+    if (chosen) {
+      var target = chosen.offsetTop - (panel.clientHeight - chosen.offsetHeight) / 2;
+      panel.scrollTop = Math.max(0, target);
+    }
+  }
+
+  function choosePickerOpt(optEl) {
+    var sel = pickerOwner;
+    if (!sel) return;
+    var v = optEl && optEl.getAttribute ? optEl.getAttribute('data-value') : '';
+    if (v) {
+      if (sel.value !== v) sel.value = v;
+      try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+    }
+    syncPickerLabel(sel);
+    closePicker(true);
+  }
+
+  function bindPickerGlobal() {
+    if (pickerBound) return;
+    pickerBound = true;
+    document.addEventListener('click', function (e) {
+      if (!pickerOwner) return;
+      var t = e.target;
+      if (pickerPanel && pickerPanel.contains(t)) {
+        var opt = t.closest ? t.closest('.cc-pick-opt') : null;
+        if (opt) choosePickerOpt(opt);
+        return;
+      }
+      if (t && t.closest && t.closest('.cc-pick-btn')) return;   // 按钮自己 toggle
+      closePicker();
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (!pickerOwner) return;
+      if (e.key === 'Escape') { e.preventDefault(); closePicker(true); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        var list = pickerPanel ? Array.prototype.slice.call(pickerPanel.querySelectorAll('.cc-pick-opt')) : [];
+        if (!list.length) return;
+        e.preventDefault();
+        var cur = list.indexOf(document.activeElement), ni = e.key === 'ArrowDown' ? Math.min(list.length - 1, cur + 1) : Math.max(0, cur - 1);
+        try { list[ni].focus({ preventScroll: false }); } catch (err) { list[ni].focus(); }
+      }
+    });
+    window.addEventListener('resize', function () { closePicker(); });
+    document.addEventListener('scroll', function (e) {
+      if (!pickerOwner || e.target === pickerPanel) return;
+      if (Date.now() - pickerOpenedAt < 250) return;   // 打开瞬间的滚动（点击时 scrollIntoView）不关闭
+      closePicker();
+    }, true);
+  }
+
+  function decorateSelect(sel) {
+    if (!sel) return;
+    bindPickerGlobal();
+    if (sel.getAttribute('data-cc-pick') === '1') { syncPickerLabel(sel); return; }
+    var wrap = document.createElement('span');
+    wrap.className = 'cc-pick';
+    sel.parentNode.insertBefore(wrap, sel);
+    wrap.appendChild(sel);
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cc-pick-btn';
+    btn.setAttribute('aria-haspopup', 'listbox');
+    btn.setAttribute('aria-expanded', 'false');
+    var lab = document.createElement('span');
+    lab.className = 'cc-pick-label';
+    var nameEl = document.createElement('span');
+    nameEl.className = 'cc-pick-name';
+    var codeEl = document.createElement('span');
+    codeEl.className = 'cc-pick-code';
+    lab.appendChild(nameEl);
+    lab.appendChild(codeEl);
+    var caret = document.createElement('i');
+    caret.className = 'cc-pick-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    btn.appendChild(lab);
+    btn.appendChild(caret);
+    wrap.appendChild(btn);
+    sel.setAttribute('data-cc-pick', '1');
+    sel.setAttribute('tabindex', '-1');
+    sel.setAttribute('aria-hidden', 'true');
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openPicker(sel); });
+    sel.addEventListener('change', function () { syncPickerLabel(sel); });
+    sel.addEventListener('focus', function () { try { btn.focus({ preventScroll: true }); } catch (e) {} });
+    syncPickerLabel(sel);
   }
 
   /* 为页面上**所有**电话组合（.phone-row .phone-cc）填充国家/地区下拉。

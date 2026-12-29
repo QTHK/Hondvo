@@ -3565,7 +3565,9 @@ function bindDrawer(){
     ["contact","page-contact"],
     ["careers","page-careers"]
   ];
-  sheet.innerHTML = ITEMS.map(([k,id])=>{
+  // 2026-12-29：抽屉顶部原为 --nav-h 留白（~102px 空带），改放品牌头（logo + HONDVO）
+  var brandHtml = `<div class="hnav-drawer-brand"><img src="images/logo-mark.webp" width="30" height="27" alt="" aria-hidden="true"><span>HONDVO</span></div>`;
+  sheet.innerHTML = brandHtml + ITEMS.map(([k,id])=>{
     return `<div class="group"><a href="#${id}">${d["nav_"+k]||""}</a></div>`;
   }).join("") + `<a href="#page-contact" class="cta">${d.cta||""}</a>`;
 }
