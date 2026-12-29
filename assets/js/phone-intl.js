@@ -134,8 +134,11 @@
     if (!nameEl || !codeEl) return;
     var o = sel.options[sel.selectedIndex];
     var t = o ? o.textContent : '';
-    /* 拆成「国家名 + 区号」两段：窄屏只对国名做省略号截断，区号（如 +1）永远完整可见 */
-    var k = t.lastIndexOf(' +');
+    /* 仅区号选择器（.phone-cc）拆「国家名 + 区号」两段：窄屏只省略国名、区号永远完整；
+       其它下拉（如需求类型 #ct-type）整段进 nameEl —— 选项文案里的 " + "（Mold + Injection…）
+       不能被误当成区号拆开 */
+    var isCC = sel.classList && sel.classList.contains('phone-cc');
+    var k = isCC ? t.lastIndexOf(' +') : -1;
     nameEl.textContent = k > 0 ? t.slice(0, k) : t;
     codeEl.textContent = k > 0 ? t.slice(k + 1) : '';
     var btn = wrap.querySelector('.cc-pick-btn');
@@ -210,10 +213,14 @@
   function choosePickerOpt(optEl) {
     var sel = pickerOwner;
     if (!sel) return;
-    var v = optEl && optEl.getAttribute ? optEl.getAttribute('data-value') : '';
-    if (v) {
-      if (sel.value !== v) sel.value = v;
-      try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+    /* 空值选项（需求类型「请选择」value=""）也允许选回：用 hasAttribute 判定而非真值判断 */
+    if (optEl && optEl.hasAttribute && optEl.hasAttribute('data-value')) {
+      var v = optEl.getAttribute('data-value');
+      if (sel.value !== v) {
+        sel.value = v;
+        try { sel.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+        try { sel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+      }
     }
     syncPickerLabel(sel);
     closePicker(true);
@@ -265,6 +272,20 @@
     btn.className = 'cc-pick-btn';
     btn.setAttribute('aria-haspopup', 'listbox');
     btn.setAttribute('aria-expanded', 'false');
+    /* 关联 <label for>：点击字段名聚焦按钮、读屏读出字段名（随语言切换自动更新） */
+    if (sel.id) {
+      var lblEl = document.querySelector('label[for="' + sel.id + '"]');
+      if (lblEl) {
+        if (!lblEl.id) lblEl.id = sel.id + '-label';
+        btn.setAttribute('aria-labelledby', lblEl.id);
+      }
+    }
+    if (!btn.getAttribute('aria-labelledby') && sel.getAttribute('aria-label')) {
+      btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+    }
+    /* 原生 required 若留在视觉隐藏的 select 上，提交时浏览器会先拦截 submit 事件并把气泡锚到不可见控件；
+       把必填语义转到按钮上，校验仍由 main.js submit() 的 typeChosen 负责（markFg + toast 原逻辑） */
+    if (sel.required) { sel.required = false; btn.setAttribute('aria-required', 'true'); }
     var lab = document.createElement('span');
     lab.className = 'cc-pick-label';
     var nameEl = document.createElement('span');
@@ -418,6 +439,11 @@
 
     if (LPN()) buildAllCountrySelects();
 
+    /* 站内其它原生 <select> 同样换皮（当前仅联系表单「需求类型」#ct-type；
+       询价弹窗里只有区号，已由 buildAllCountrySelects 处理） */
+    var typeSel = document.getElementById('ct-type');
+    if (typeSel) decorateSelect(typeSel);
+
     // 触发点：路由命中联系页 / 聚焦电话框 / 点开产品询盘
     function pageHit() { return (location.hash || '').indexOf('page-contact') !== -1; }
 
@@ -452,7 +478,12 @@
        `document.dispatchEvent(new CustomEvent('hondvo:lang', ...))`，
        自定义事件只向上冒泡到 document，**不会反向冒泡到 window**，
        挂在 window 上永远收不到 → 区号列表要刷新页面才对。 */
-    document.addEventListener('hondvo:lang', function () { if (LPN()) buildAllCountrySelects(); });
+    document.addEventListener('hondvo:lang', function () {
+      if (LPN()) buildAllCountrySelects();
+      /* 非区号下拉的选项文案被 i18n 原地改 textContent，按钮标签需同步为新语言 */
+      var ws = document.querySelectorAll('.cc-pick > select');
+      for (var i = 0; i < ws.length; i++) { try { syncPickerLabel(ws[i]); } catch (e) {} }
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -465,6 +496,7 @@
     validate: validate,
     buildCountrySelect: buildCountrySelect,
     buildAllCountrySelects: buildAllCountrySelects,
+    decorateSelect: decorateSelect,
     callingCode: callingCode,
     countryName: countryName,
     _lib: LPN

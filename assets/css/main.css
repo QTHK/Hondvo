@@ -3237,7 +3237,7 @@ body:has(#hnav-drawer.open) #mobile-cta { display: none !important; }
 /* ═══════════ 2026-12-29 区号自定义紧凑下拉（H）═══════════
    原生 select 保留在表单里（值/校验/提交不变），视觉隐藏；按钮 + fixed 浮层替代原生 245 项巨幅弹层 */
 .cc-pick{ position: relative; display: block; width: 100%; min-width: 0; }
-.cc-pick > select.phone-cc{
+.cc-pick > select{
   position: absolute !important; left: 0; top: 0; width: 100% !important; height: 100% !important;
   opacity: 0 !important; pointer-events: none !important;
   border: 0 !important; padding: 0 !important; margin: 0 !important;
@@ -3283,4 +3283,45 @@ body:has(#hnav-drawer.open) #mobile-cta { display: none !important; }
 @media (max-width: 900px){
   .cc-pick-btn{ font-size: 16px; }
   .cc-pick-opt{ font-size: 15px; padding: 12px 12px; }
+}
+
+/* ═══════════ 2026-12-29 需求类型下拉统一（I）═══════════
+   需求类型 #ct-type 与区号共用同一套自定义紧凑下拉（.cc-pick）。
+   1) 箭头由实心三角改为细线 chevron 并绝对定位（不再占 flex 位），按钮右侧统一留 34px 文字安全区
+   2) 在联系表单内按钮与 .fg input 同款：圆角 8 / 浅灰底 #FAFBFC / 15px（≤900 → 16px）/ 同高度
+   3) 错误态（.fg.invalid）高亮可见按钮，与输入框同款红框 */
+.cc-pick-btn{ position: relative; padding-right: 34px; }
+.cc-pick-caret{
+  position: absolute; right: 14px; top: 50%;
+  flex: none; width: 7px; height: 7px; margin: 0;
+  border: 0; border-right: 1.6px solid #6B7785; border-bottom: 1.6px solid #6B7785;
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+  transition: transform .2s ease;
+}
+.cc-pick-btn.is-open .cc-pick-caret{ transform: translateY(-25%) rotate(-135deg); }
+
+#contact-form .fg .cc-pick-btn{
+  height: 100%;
+  padding: 13px 34px 13px 16px;
+  border-radius: 8px;
+  border-color: #E2E7EC;
+  background: #FAFBFC;
+  font-size: 15px;
+  line-height: 1.2;
+}
+#contact-form .fg .cc-pick-btn .cc-pick-label{ line-height: 1.2; }
+#contact-form .fg .cc-pick-btn:hover{ border-color: #CBD5E1; background: #FFFFFF; }
+#contact-form .fg .cc-pick-btn:focus-visible,
+#contact-form .fg .cc-pick-btn.is-open{
+  border-color: var(--brand, #D87830);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(216, 120, 48, .12);
+}
+.fg.invalid .cc-pick-btn{
+  border-color: var(--error) !important;
+  box-shadow: 0 0 0 3px var(--error-14) !important;
+}
+@media (max-width: 900px){
+  #contact-form .fg .cc-pick-btn{ font-size: 16px !important; }
 }

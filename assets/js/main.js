@@ -2339,6 +2339,9 @@ document.addEventListener('DOMContentLoaded', function(){
       function resetForm(){
         f.name.value = ''; f.company.value = ''; f.phone.value = '';
         f.email.value = ''; f.type.selectedIndex = 0; f.desc.value = '';
+        /* 需求类型已换皮为自定义下拉：程序改 selectedIndex 不会触发 change，
+           需主动派发，否则重置后按钮仍显示上次选中的类型 */
+        try { f.type.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
       }
 
       /* 保留原字段名：subject / replyto 供后续邮件通知使用，
