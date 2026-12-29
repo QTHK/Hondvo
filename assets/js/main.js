@@ -3629,6 +3629,16 @@ function setupGlobalInteractions(){
     burger.classList.toggle("open");
   });
   drawer.addEventListener("click", e=>{ if(e.target.id==="hnav-drawer"){ drawer.classList.remove("open"); burger.classList.remove("open"); } });
+  // 2026-12-29：点击抽屉内的任一菜单项/底部 CTA 后，抽屉自动收边关闭（原行为：跳转后抽屉仍开着，遮住正文与主要操作）
+  const drawerSheet = document.getElementById("hnav-drawer-sheet");
+  if (drawerSheet) {
+    drawerSheet.addEventListener("click", e=>{
+      const item = e.target && e.target.closest ? e.target.closest("a,button") : null;
+      if (!item) return;
+      drawer.classList.remove("open");
+      burger.classList.remove("open");
+    });
+  }
 }
 
 /* ===== 导航高度同步（P1-18）=====
@@ -4338,4 +4348,55 @@ document.addEventListener("hondvo:lang", function () {
   } else {
     for (var k = 0; k < els.length; k++) build(els[k]);
   }
+})();
+
+/* ═══════════ 2026-12-29 移动端底部 CTA：滚动感知显示 ═══════════
+   需求：向下滚动时隐藏、向上滚动时重新出现，过渡自然不闪烁。
+   · 滚动容器有两个来源：SPA 各 .page 自身（overflow:hidden auto 内部滚动）与普通文档（window）；
+     在 document 捕获阶段统一收 scroll 事件（scroll 不冒泡，但捕获阶段可达）。
+   · rAF 节流 + 方向累积阈值 12px（触控回弹/惯性微抖不切换）+ CSS transform/opacity 过渡。 */
+(function () {
+  var cta = document.getElementById('mobile-cta');
+  if (!cta) return;
+  var lastY = null, acc = 0, hidden = false, raf = 0;
+  function activeScroller() {
+    var h = window.location.hash || '#page-home';
+    var el = null;
+    try { el = document.querySelector(h); } catch (e) { el = null; }
+    return (el && el.classList && el.classList.contains('page') && el.scrollHeight > el.clientHeight + 4) ? el : null;
+  }
+  function currentY() {
+    var p = activeScroller();
+    if (p) return p.scrollTop;
+    return window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+  function setHidden(v) {
+    if (v === hidden) return;
+    hidden = v;
+    cta.classList.toggle('is-hidden', hidden);
+  }
+  function apply() {
+    raf = 0;
+    var y = currentY();
+    if (lastY === null) { lastY = y; return; }
+    if (y <= 6) { lastY = y; acc = 0; setHidden(false); return; }
+    var d = y - lastY;
+    lastY = y;
+    if (d === 0) return;
+    /* 只在「可见且向下」或「已隐藏且向上」时累积；中途反向立即清零 */
+    if ((d > 0 && !hidden) || (d < 0 && hidden)) {
+      acc += d;
+      if (Math.abs(acc) >= 12) { setHidden(d > 0); acc = 0; }
+    } else {
+      acc = 0;
+    }
+  }
+  function onScroll() { if (!raf) raf = requestAnimationFrame(apply); }
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  window.addEventListener('hashchange', function () {
+    lastY = null; acc = 0; setHidden(false);
+    onScroll();
+  });
+  window.addEventListener('resize', function () { lastY = null; acc = 0; }, { passive: true });
+  lastY = currentY();
 })();

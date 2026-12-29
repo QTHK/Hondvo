@@ -4247,3 +4247,88 @@ body{ background: #F3F3F3 !important; }
 @media (max-width: 500px){
   #page-home .home-flow{ grid-template-columns: 1fr !important; }
 }
+
+/* ══ 38. 手机端联系页入口：白色卡片 → 灰底列表行（2026-12-29 第二轮，用户指定方案 1）══
+   仅 ≤768 生效；桌面 3 列白卡保持原样。
+   DOM 契约不动（.purchase-card[data-modal] 仍整行可点、.pc-btn 仍为「立即询价」锚点）。
+   标题与「立即询价 →」上下两行左对齐：实测 de/ru 等长译名在 320–414 无法塞进「图标+标题+右侧链接」单行，
+   两行结构在 8 语言下都不折字、不裁切。 */
+@media (max-width: 768px){
+  #page-contact .purchase-cards{
+    display: block !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    margin-bottom: clamp(20px, 3vw, 30px) !important;
+  }
+  #page-contact .purchase-card{
+    display: grid !important;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 1px;
+    align-items: center !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid #E3EAF1 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+    text-align: left !important;
+  }
+  #page-contact .purchase-card:first-child{ border-top: 1px solid #E3EAF1 !important; }
+  #page-contact .purchase-card:last-child{ border-bottom: 1px solid #E3EAF1 !important; }
+  #page-contact .purchase-card:hover{
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: #E3EAF1 !important;
+  }
+  #page-contact .purchase-card .pc-icon{
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 36px;
+    height: 36px;
+    margin: 0 !important;
+    border-radius: 10px;
+    background: #FBF0E6 !important;
+    color: var(--brand, #D87830) !important;
+  }
+  #page-contact .purchase-card .pc-icon svg{ width: 18px; height: 18px; }
+  #page-contact .purchase-card h3{
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 15.5px !important;
+    font-weight: 600 !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    color: var(--rf-ink) !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #page-contact .purchase-card .pc-btn{
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    background: transparent !important;
+    color: var(--brand-strong, #A34B10) !important;
+    border-radius: 0 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+  }
+  #page-contact .purchase-card .pc-btn::after{
+    content: "→";
+    font-size: 14px;
+    line-height: 1;
+    transition: transform .2s ease;
+  }
+  #page-contact .purchase-card:hover .pc-btn{ color: var(--brand, #D87830) !important; }
+  #page-contact .purchase-card:hover .pc-btn::after{ transform: translateX(3px); }
+}

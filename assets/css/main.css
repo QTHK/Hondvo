@@ -3217,3 +3217,19 @@ body:has(#hondvo-consent-mask:not([style*="none"])) .hnav-drawer .sheet { paddin
   .footer .col { min-width: 0; }
   .footer .col a { overflow-wrap: anywhere; }
 }
+
+/* ═══════════ 2026-12-29 第二轮移动端交互修复 ═══════════ */
+
+/* G1 抽屉打开期间：Cookie 设置浮标（z 100000）与底部 CTA（z 9980）都在抽屉遮罩（z 60）之上，
+   会盖住抽屉底部菜单项 ⇒ 抽屉打开时让两者暂时让位，关闭后自动恢复，互不干扰 */
+body:has(#hnav-drawer.open) #hondvo-manage,
+body:has(#hnav-drawer.open) #mobile-cta { display: none !important; }
+
+/* G2 底部 CTA 滚动感知：JS 只切换 .is-hidden；下滚滑出、上滚滑回，过渡柔和无闪烁 */
+@media (max-width: 768px) {
+  #mobile-cta { transition: transform .28s cubic-bezier(.22, .8, .24, 1), opacity .22s ease; will-change: transform; }
+  #mobile-cta.is-hidden { transform: translateY(110%); opacity: 0; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mobile-cta { transition: none; }
+}
